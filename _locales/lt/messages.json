@@ -1,1 +1,190 @@
-{}
+{
+    "ai_processing_unclassified_field": {
+        "message": "Neklasifikuotas tiekėjo turinio laukas užblokavo apdorojimą. Prieš bandydami dar kartą, atnaujinkite „ThunderAI\"."
+    },
+    "ai_processing_busy": {
+        "message": "Užklausa jau vykdoma. Palaukite, kol ji bus baigta – papildoma žinutė nebuvo išsiųsta."
+    },
+    "ai_processing": {
+        "message": "Turinys apdorojamas lokaliai…"
+    },
+    "ai_processing_chunks": {
+        "message": "Turinys apdorojamas… $CURRENT$ iš $TOTAL$ dalių",
+        "placeholders": {
+            "current": {
+                "content": "$1"
+            },
+            "total": {
+                "content": "$2"
+            }
+        }
+    },
+    "ai_processing_unavailable": {
+        "message": "„ThunderAI Privacy“ įjungtas, bet nepasiekiamas. Nieko neišsiųsta. Įjunkite arba perrašykite „ThunderAI Privacy“ arba išjunkite „Use ThunderAI Privacy“ „ThunderAI“ išplėstiniuose nustatymuose, jei nebenorite jo naudoti."
+    },
+    "ai_processing_incompatible": {
+        "message": "Turinio apdorojimo modulis naudoja nesuderinamą API. Kartu atnaujinkite „ThunderAI“ ir jo papildomą modulį. Šios operacijos metu niekas nebuvo išsiųsta."
+    },
+    "ai_processing_session_expired": {
+        "message": "Apdorojimo sesija nepasiekiama. Uždarykite šį pokalbį ir iš naujo paleiskite „ThunderAI“ užklausą."
+    },
+    "ai_processing_failed": {
+        "message": "Turinio apdorojimas nepavyko. Operacija buvo užblokuota."
+    },
+    "ai_processing_timeout": {
+        "message": "Turinio apdorojimo modulis neatsakė per skirtąjį laiką. Operacija užblokuota."
+    },
+    "ai_processing_cancelled": {
+        "message": "Turinio apdorojimas nutrauktas."
+    },
+    "ai_processing_invalid_result": {
+        "message": "Apdorojimo modulis grąžino netinkamą rezultatą. Operacija buvo užblokuota."
+    },
+    "ai_processing_invalid_sender": {
+        "message": "Turinio apdorojimas leidžiamas tik patikimuose plėtinio kontekstuose."
+    },
+    "ai_processing_chatgpt_web_unsupported": {
+        "message": "„ThunderAI Privacy“ nesuderinamas su „ChatGPT Web“, todėl užklausa neišsiųsta. Pasirinkite API ryšį arba „ThunderAI“ išplėstiniuose nustatymuose išjunkite „Use ThunderAI Privacy“."
+    },
+    "ai_processing_setting_locked": {
+        "message": "Šį nustatymą valdo jūsų organizacija."
+    },
+    "prefs_OptionText_ai_processing_enabled": {
+        "message": "Naudoti „ThunderAI Privacy“"
+    },
+    "prefs_OptionText_ai_processing_enabled_info": {
+        "message": "Prieš siunčiant duomenis DI paslaugos teikėjui, papildinys „ThunderAI Privacy“ vietoje užmaskuoja asmens duomenis, o gavus atsakymą juos atkuria. Šią funkciją galima įjungti atsisiuntus vietinį modelį. Kol ji įjungta, DI užklausos yra blokuojamos, jei „ThunderAI Privacy“ nepasiekiamas. Pakeitimai taikomi naujiems pokalbiams ir komandoms."
+    },
+    "prefs_OptionText_ai_processing_Privacy_not_present": {
+        "message": "Norėdami užmaskuoti asmens duomenis prieš siunčiant juos DI paslaugos teikėjui, įdiekite „ThunderAI Privacy“ papildinį."
+    },
+    "prefs_OptionText_ai_processing_Privacy_wrong_version": {
+        "message": "Įdiegtas „ThunderAI Privacy“ papildinys nesuderinamas su šia „ThunderAI“ versija. Atnaujinkite „ThunderAI Privacy“."
+    },
+    "prefs_OptionText_ai_processing_download_now": {
+        "message": "Atsisiųskite „ThunderAI Privacy“ dabar!"
+    },
+    "prefs_OptionText_ai_processing_model_missing": {
+        "message": "Pirmiausia atsisiųskite vietinį modelį, o tada jį įjunkite."
+    },
+    "prefs_OptionText_ai_processing_model_downloading": {
+        "message": "Atsisiunčiamas vietinis modelis… $PERCENT$%",
+        "placeholders": {
+            "percent": {
+                "content": "$1",
+                "example": "42"
+            }
+        }
+    },
+    "prefs_OptionText_ai_processing_download_model": {
+        "message": "Parsisiųsti modelį"
+    },
+    "prefs_OptionText_ai_processing_open_settings": {
+        "message": "Atidaryti „ThunderAI Privacy“ nustatymus"
+    },
+    "extensionDescription": {
+        "message": "Tobulinkite savo el. laiškus naudodami „ChatGPT“, „Google Gemini“, „Claude“ arba „Ollama“!"
+    },
+    "menu_title": {
+        "message": "ThunderAI"
+    },
+    "prompt_lang": {
+        "message": "Atsakyti kalba"
+    },
+    "prompt_reply": {
+        "message": "Atsakyti į šį el. laišką"
+    },
+    "prompt_reply_advanced": {
+        "message": "Atsakyti į šią temą"
+    },
+    "prompt_reply_custom_command": {
+        "message": "Atsakyti naudojant komandą…"
+    },
+    "prompt_rewrite_polite": {
+        "message": "Perrašyti mandagiai"
+    },
+    "prompt_rewrite_formal": {
+        "message": "Perrašyti formaliu stiliumi"
+    },
+    "prompt_classify": {
+        "message": "Klasifikuoti"
+    },
+    "prompt_translate_this": {
+        "message": "Versti"
+    },
+    "prompt_this": {
+        "message": "Naudoti pasirinktą tekstą kaip užklausą"
+    },
+    "prompt_selection_needed": {
+        "message": "Norint tęsti, reikia pažymėti tekstą!"
+    },
+    "customPrompts_managePrompts": {
+        "message": "Tvarkyti užklausas"
+    },
+    "more_info_string": {
+        "message": "Daugiau informacijos"
+    },
+    "prompt_string": {
+        "message": "DI užklausa"
+    },
+    "customPrompts_managePrompts_info_default": {
+        "message": "Numatytųjų užklausų redaguoti negalima. Pakeistai versijai sukurti naudokite „Dubliuoti ir redaguoti“, o norėdami paslėpti užklausą meniu – meniu tvarkos nustatymus."
+    },
+    "customPrompts_managePrompts_info_default_2": {
+        "message": "Užklausas galima importuoti ir eksportuoti. Esamos su tuo pačiu ID bus perrašytos, o su naujais ID – pridėtos."
+    },
+    "customPrompts_managePrompts_info_default_3": {
+        "message": "Jei viskas teisinga, po importavimo spustelėkite mygtuką „Įrašyti viską“."
+    },
+    "customPrompts_start_saving": {
+        "message": "Išsaugomos užklausos…"
+    },
+    "customPrompts_reindexing_list": {
+        "message": "Atnaujinamas sąrašo indeksavimas…"
+    },
+    "customPrompts_autosave_info": {
+        "message": "Kiekvienas pakeitimas išsaugomas iš karto."
+    },
+    "customPrompts_import_saved_now": {
+        "message": "Importuotos užklausos bus išsaugotos iš karto."
+    },
+    "customPrompts_import_completed_saved": {
+        "message": "Pasirinktinės užklausos importuotos ir išsaugotos!"
+    },
+    "customPrompts_save_error": {
+        "message": "Klaida išsaugant užklausas:"
+    },
+    "customPrompts_saved": {
+        "message": "Užklausos išsaugotos!"
+    },
+    "customPrompts_form_label_ID": {
+        "message": "ID"
+    },
+    "customPrompts_form_label_ID_rules": {
+        "message": "Privalo būti unikali, mažosiomis raidėmis ir be tarpų"
+    },
+    "customPrompts_form_label_ID_rules_prompt": {
+        "message": "Privalo būti unikali, mažosiomis raidėmis, be tarpų ir negali prasidėti „prompt_“"
+    },
+    "customPrompts_form_label_Name": {
+        "message": "Pavadinimas"
+    },
+    "customPrompts_form_label_Action": {
+        "message": "Veiksmas"
+    },
+    "customPrompts_form_label_need_selected": {
+        "message": "Reikia pasirinkti tekstą"
+    },
+    "customPrompts_form_label_need_signature": {
+        "message": "Visada pridėti parašą"
+    },
+    "customPrompts_form_label_need_custom_text": {
+        "message": "Prašyti papildomo teksto"
+    },
+    "customPrompts_form_label_enabled": {
+        "message": "Įjungta"
+    },
+    "customPrompts_form_label_use_diff_viewer": {
+        "message": "Įjungti teksto palyginimo peržiūros priemonę"
+    }
+}
