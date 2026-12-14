@@ -763,5 +763,28 @@
     },
     "menu_order_type_always": {
         "message": "Sempre"
+    },
+    "ai_processing_unclassified_field": {
+        "message": "Um campo de conteúdo do fornecedor não classificado bloqueou o processamento. Atualiza o ThunderAI antes de voltar a tentar."
+    },
+    "ai_processing_busy": {
+        "message": "Já existe um pedido em processamento. Aguarda que termine; a mensagem adicional não foi enviada."
+    },
+    "ai_processing": {
+        "message": "A processar o conteúdo localmente…"
+    },
+    "ai_processing_chunks": {
+        "message": "A processar o conteúdo… parte $CURRENT$ de $TOTAL$",
+        "placeholders": {
+            "current": {
+                "content": "$1"
+            },
+            "total": {
+                "content": "$2"
+            }
+        }
+    },
+    "ai_processing_unavailable": {
+        "message": "ThunderAI Privacy está ativa mas indisponível. Nada foi enviado para esta operação. Ative-a novamente, reinstale ThunderAI Privacy, ou desative \"Usar ThunderAI Privacy\" nas opções avançadas do ThunderAI's se não pretende voltar a usar."
     }
 }
