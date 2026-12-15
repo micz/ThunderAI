@@ -1,7 +1,7 @@
  # ![ThunderAI icon](images/icon-32px.png "ThunderAI") ThunderAI Release Notes
 
 
-<h2>Version 5.4.0 - ??/??/2026</h2>
+<h2>Version 5.3.1 - ??/??/2026</h2>
 <ul>
   <li>...</li>
 </ul>
