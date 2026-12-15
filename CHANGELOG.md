@@ -3,6 +3,7 @@
 
 <h2>Version 5.3.1 - ??/??/2026</h2>
 <ul>
+  <li>Markdown library updated.</li>
   <li>...</li>
 </ul>
 <h2>Version 5.3.0 - 28/11/2026</h2>
