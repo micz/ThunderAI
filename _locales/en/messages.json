@@ -4732,11 +4732,7 @@
   },
   "wizard_provider_tag_openai_comp_api": {
     "message": "Server address + model",
-    "description": "Setup wizard provider card tag line for OpenAI Compatible API"
-  },
-  "wizard_provider_tag_open_responses_api": {
-    "message": "Server address + model",
-    "description": "Setup wizard provider card tag line for Open Responses API"
+    "description": "Setup wizard provider card tag line for OpenAI Compatible API and Open Responses API"
   },
   "onboarding_wizard_banner_text": {
     "message": "New to ThunderAI? Let the setup wizard walk you through connecting your AI.",

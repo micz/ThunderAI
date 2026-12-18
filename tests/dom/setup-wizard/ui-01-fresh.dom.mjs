@@ -58,6 +58,16 @@ const NAME_KEY = {
     openai_comp_api: 'prefs_Connection_type_OpenAI_Comp_API',
     open_responses_api: 'prefs_Connection_type_Open_Responses_API',
 };
+// Two providers share the same tag line, so the key is not always derived from the id.
+const TAG_KEY = {
+    chatgpt_web: 'wizard_provider_tag_chatgpt_web',
+    chatgpt_api: 'wizard_provider_tag_chatgpt_api',
+    google_gemini_api: 'wizard_provider_tag_google_gemini_api',
+    anthropic_api: 'wizard_provider_tag_anthropic_api',
+    ollama_api: 'wizard_provider_tag_ollama_api',
+    openai_comp_api: 'wizard_provider_tag_openai_comp_api',
+    open_responses_api: 'wizard_provider_tag_openai_comp_api',
+};
 const FEATURES = ['add_tags', 'spamfilter', 'summarize', 'translate'];
 const STEPS = { provider: '#wiz_step_provider', connect: '#wiz_step_connect', tools: '#wiz_step_tools', done: '#wiz_step_done' };
 
@@ -99,7 +109,7 @@ k.test('seven-cards', S_WIZ, 'step 0 offers seven provider cards in the wizard\'
     assert.deepEqual(cards.map(c => c.dataset.provider), PROVIDERS);
     for (const id of PROVIDERS) {
         assert.equal(card(id).querySelector('.wiz_provider_name').textContent, msg(NAME_KEY[id]), id);
-        assert.equal(card(id).querySelector('.wiz_provider_tag').textContent, msg('wizard_provider_tag_' + id), id);
+        assert.equal(card(id).querySelector('.wiz_provider_tag').textContent, msg(TAG_KEY[id]), id);
     }
 });
 
