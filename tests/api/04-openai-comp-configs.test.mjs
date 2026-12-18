@@ -1,6 +1,7 @@
 // Spec 04 "OpenAI-Compatible (openai_comp_api)" and "Extra body data": the pre-configured
-// providers of js/api/openai_comp_configs.js are custom, DeepSeek, Grok, Mistral, OpenRouter and
-// Perplexity, `custom` being the default/manual entry. The presets carry id, name, chat_name,
+// providers of js/api/openai_comp_configs.js are custom, DeepSeek, Grok, Mistral and OpenRouter,
+// `custom` being the default/manual entry. Perplexity is no longer one: it dropped Chat
+// Completions and is an Open Responses preset now (15-open-responses-configs, #1059). The presets carry id, name, chat_name,
 // host, use_v1, and optionally `defaults`: suggested values of openai_comp option keys (Mistral:
 // chat_models_only on, #1044). There is deliberately no per-preset extra body data.
 //
@@ -16,8 +17,12 @@ installBrowserMock({ policy: null });
 const { k } = areaFile('04-openai-comp-configs');
 const { openAICompConfigs } = await import('../../js/api/openai_comp_configs.js');
 
-k.test('ids', 'the presets are custom, DeepSeek, Grok, Mistral, OpenRouter and Perplexity', () => {
-    assert.deepEqual(openAICompConfigs.map(c => c.id).sort(), ['custom', 'deepseek', 'grok', 'mistral', 'openrouter', 'perplexity']);
+k.test('ids', 'the presets are custom, DeepSeek, Grok, Mistral and OpenRouter', () => {
+    assert.deepEqual(openAICompConfigs.map(c => c.id).sort(), ['custom', 'deepseek', 'grok', 'mistral', 'openrouter']);
+});
+
+k.test('no-perplexity', 'no preset points at Perplexity any more (#1059)', () => {
+    assert.equal(openAICompConfigs.some(c => c.id === 'perplexity' || c.host.includes('perplexity.ai')), false);
 });
 
 k.test('fields', 'each preset carries id, name, chat_name, host, use_v1 and optionally defaults (no extra body data)', () => {

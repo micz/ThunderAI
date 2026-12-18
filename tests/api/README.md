@@ -2,7 +2,7 @@
 
 Level-1 tests of what ThunderAI sends to the AI providers and what it makes of their answers: request
 construction, response and stream parsing, the error contract, automatic retry, token usage, and the
-message protocol of the five model workers. The contract is
+message protocol of the six model workers. The contract is
 [`claude-spec/04-api-integrations.md`](../../claude-spec/04-api-integrations.md), as everywhere in the
 suite: each test file names the spec 04 sections it covers in its opening comment.
 
@@ -61,6 +61,7 @@ Helper modules have no `.test.mjs` suffix, so the level-1 glob never runs them.
 | `12-endpoint-guard` | "Custom endpoint policy": the Ollama and OpenAI Comp classes refuse an unusable or unapproved endpoint before `fetch()`; the worker takes `approved_insecure_origins` from its init; "Redirects": the Ollama worker's redirect text and its `endpoint_redirect` message |
 | `13-endpoint-redirects` | "Redirects": the stored redirects of `js/mzta-endpoint-redirects.js` (destination: another server's origin, or the new base on the same server whatever the endpoint; a GET never replacing a failure nor a POST success; write only on change, removal on a direct success or a field change, no credentials) |
 | `14-openai-comp-content` | "OpenAI-Compatible" [#1044]: `normalizeChatContent()` (string, thinking-only, mixed, text-only, unknown chunk, `null`), `findErrorMessage()` / `extractErrorMessage()` (each error shape, the raw-body fallback), `isStreamErrorFrame()`, `filterChatModels()` |
+| `15-open-responses-configs` | "Open Responses": the presets (custom, Perplexity, OpenRouter, Ollama, LM Studio) and their documented `/v1/responses` endpoints |
 | `20-anthropic-request` | "Anthropic / Claude": request body construction |
 | `21-anthropic-400-retry` | "Anthropic / Claude": one-shot retry on a 400 (its clone read within 5 s, a user abort during it), 400 error hints |
 | `22-gemini-request` | "Google Gemini" (the key in `x-goog-api-key`, never in the URL), "Extra body data" (two-level merge), includeThoughts |
@@ -69,12 +70,16 @@ Helper modules have no `.test.mjs` suffix, so the level-1 glob never runs them.
 | `25-openai-responses-request` | "OpenAI API": reasoning, text, sampling, limits, pass-through, extra-body gating |
 | `26-client-error-contract` | "Error contract between js/api/* and workers" (the classes); fetchModels through the retry; "`fetchModels()` and `fetchVersion()`" (an HTTP error with its `status` / `statusText`; a `200` with no model list or no Ollama version is an exception; OpenAI Comp's empty list, Ollama's `/api/tags` object) |
 | `27-config-validation` | "Configuration Validation" (with the custom endpoint check, no question asked), "Web Worker Pattern" (module worker per provider) |
+| `28-open-responses-request` | "Open Responses", "Extra body data", "Extra headers": only spec fields, instructions, sampling, max_output_tokens, reasoning (the extra body wins), stateless vs store, models list; 300 s timeout |
+| `29-open-responses-core` | "Shared Responses core" (`js/api/responses-core.js`), and the Open Responses connection test (`testResponse()`: a non-streamed `POST /responses`) |
 | `30`/`31-worker-anthropic-*` | "Web Worker Pattern", "Thinking output…", "Per-provider support", "Wiring in the workers", "Emitting to the chat window", "Workers and UI", "Error contract…" |
 | `32`/`33-worker-gemini-*` | the same, Gemini (turn 1 replays the capture) |
 | `34`/`35-worker-ollama-*` | the same, Ollama (system prompt once; turn 1 replays the capture) |
 | `36`/`37-worker-openai-comp-*` | the same, OpenAI-compatible (reasoning field priority, no-usage servers, Mistral's chunked content and whole-message frames, the error message shapes, an error frame mid-stream) |
 | `38`/`39-worker-openai-responses-*` | the same, OpenAI Responses (turn 1 replays the capture; reasoning item fallback; store off: the whole history) |
 | `40-worker-openai-responses-store` | "OpenAI API", "Chaining turns (`chatgpt_store`)": store on, previous_response_id |
+| `41`/`42-worker-open-responses-*` | the same, Open Responses (raw reasoning deltas, the reasoning item fallback, unknown and provider events and items ignored, Perplexity's search_results, `[DONE]` or not; `response.failed` in both shapes, `response.incomplete`, the `error` event, redirects, a refused endpoint) |
+| `43-worker-open-responses-store` | "Open Responses": store on, previous_response_id of the last completed response, a failed turn not chained, a stopped turn unchaining |
 | `99-harness-known-issues` | the known-issue shape |
 | `99-harness-fetch-model` | the fetch model (including an abort after the `Response`) and the realm themselves |
 
@@ -194,7 +199,7 @@ KNOWN = { '<file stem>': { '<case id>': REASONS.<name> } }
 // a reason:  spec 04 "<section>" [<provider>]: <what the spec says>; <what the code does>
 ```
 
-`<provider>` is one of `anthropic`, `google_gemini`, `ollama`, `openai_comp`, `openai_responses`, or
+`<provider>` is one of `anthropic`, `google_gemini`, `ollama`, `open_responses`, `openai_comp`, `openai_responses`, or
 `shared` (code every provider runs). `validateKnown()` (run by `99-harness-known-issues`) refuses a file
 that is not in `tests/api/`, a case id that is not a plain slug, a malformed reason, an unknown provider
 and a reason not in `REASONS`; an unused reason fails too. Each file ends with `k.coverage()`.

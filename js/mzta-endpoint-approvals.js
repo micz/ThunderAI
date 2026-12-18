@@ -36,7 +36,7 @@ const STORAGE_KEY = '_approved_insecure_origins';
 
 // The host fields an endpoint can come from: the global preferences, the per-feature
 // connections and the prompts' own connection fields all use these names.
-const HOST_FIELDS = ['ollama_host', 'openai_comp_host'];
+const HOST_FIELDS = ['ollama_host', 'openai_comp_host', 'open_responses_host'];
 
 function cleanOrigins(list) {
     if (!Array.isArray(list)) return [];

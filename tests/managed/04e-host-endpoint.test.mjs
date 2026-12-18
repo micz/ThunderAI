@@ -18,8 +18,10 @@ let approvals;
 before(async () => {
     ctx = await startBackground({ policy: {
         ollama_host: 'http://ollama.example.org:11434',
+        open_responses_host: 'http://responses.example.org:8000',
         _special_prompts_connection: {
             summarize: { api_type: 'openai_comp_api', openai_comp_host: 'http://gateway.example.org:8080/v1' },
+            translate: { api_type: 'open_responses_api', open_responses_host: 'http://lmstudio.example.org:1234' },
         },
     } });
     approvals = await import('../../js/mzta-endpoint-approvals.js');
@@ -43,6 +45,8 @@ test('a policy http: host on another machine is accepted, and approved without a
     const origins = await approvals.getApprovedInsecureOrigins();
     assert.ok(origins.includes('http://ollama.example.org:11434'), 'the global host');
     assert.ok(origins.includes('http://gateway.example.org:8080'), 'the per-feature connection host');
+    assert.ok(origins.includes('http://responses.example.org:8000'), 'the global Open Responses host');
+    assert.ok(origins.includes('http://lmstudio.example.org:1234'), 'the per-feature Open Responses host');
     assert.deepEqual(await approvals.getUserApprovedInsecureOrigins(), [], 'nothing stored as the user\'s');
     const access = await approvals.resolveEndpointAccess('http://ollama.example.org:11434/');
     assert.equal(access.ok, true);

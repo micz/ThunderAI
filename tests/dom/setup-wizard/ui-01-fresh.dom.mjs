@@ -1,6 +1,6 @@
 // The setup wizard on a fresh install (nothing stored, so no connection selected), no policy.
 //
-// Spec 05 "Setup Wizard (`pages/setup-wizard/`)": step 0 (six provider cards, names and tags;
+// Spec 05 "Setup Wizard (`pages/setup-wizard/`)": step 0 (seven provider cards, names and tags;
 // nothing preselected, nothing persisted by opening the page, "Continue" disabled until a card
 // is picked and enabled by that first click), the tint of the panel and the done badge, the
 // provider-dependent sequence walked by position (an API provider through "Pick your tools",
@@ -48,7 +48,7 @@ const S_ADV = 'spec 05 "Connection Settings Panel — Advanced Options Disclosur
 const S_TEST = 'spec 05 "Connection Settings Panel — Connection Test Status Strip"';
 const S_WEB = 'spec 04 "ChatGPT Web"';
 
-const PROVIDERS = ['chatgpt_web', 'chatgpt_api', 'google_gemini_api', 'anthropic_api', 'ollama_api', 'openai_comp_api'];
+const PROVIDERS = ['chatgpt_web', 'chatgpt_api', 'google_gemini_api', 'anthropic_api', 'ollama_api', 'openai_comp_api', 'open_responses_api'];
 const NAME_KEY = {
     chatgpt_web: 'prefs_Connection_type_ChatGPT_Web',
     chatgpt_api: 'prefs_Connection_type_ChatGPT_API',
@@ -56,6 +56,7 @@ const NAME_KEY = {
     anthropic_api: 'prefs_Connection_type_Anthropic_API',
     ollama_api: 'prefs_Connection_type_Ollama_API',
     openai_comp_api: 'prefs_Connection_type_OpenAI_Comp_API',
+    open_responses_api: 'prefs_Connection_type_Open_Responses_API',
 };
 const FEATURES = ['add_tags', 'spamfilter', 'summarize', 'translate'];
 const STEPS = { provider: '#wiz_step_provider', connect: '#wiz_step_connect', tools: '#wiz_step_tools', done: '#wiz_step_done' };
@@ -93,7 +94,7 @@ const GEMINI_MODELS = /^https:\/\/generativelanguage\.googleapis\.com\/v1beta\/m
 
 // ---- step 0, at load -------------------------------------------------------------------
 
-k.test('six-cards', S_WIZ, 'step 0 offers six provider cards in the wizard\'s order, named and tagged', () => {
+k.test('seven-cards', S_WIZ, 'step 0 offers seven provider cards in the wizard\'s order, named and tagged', () => {
     const cards = ctx.$$('.wiz_provider_card');
     assert.deepEqual(cards.map(c => c.dataset.provider), PROVIDERS);
     for (const id of PROVIDERS) {

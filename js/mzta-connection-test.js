@@ -26,6 +26,7 @@ import { GoogleGemini } from './api/google_gemini.js';
 import { Anthropic } from './api/anthropic.js';
 import { Ollama } from './api/ollama.js';
 import { OpenAIComp } from './api/openai_comp.js';
+import { OpenResponses } from './api/open_responses.js';
 import { prepareOriginURL } from './mzta-utils.js';
 import { MANAGED_SECRET_MARKER } from './mzta-managed.js';
 import {
@@ -107,6 +108,29 @@ const TESTABLE = {
     },
     requestPermission: async (p) => _requestHostPermission(_val(p + 'openai_comp_host')),
   },
+  open_responses_api: {
+    nameKey: 'prefs_Connection_type_Open_Responses_API',
+    keyId: 'open_responses_api_key',
+    hostId: 'open_responses_host',
+    // The test is a real request to /responses (testResponse()), never /models alone: a
+    // server whose /models answers while /responses does not must not read "Connected".
+    // That request needs a model.
+    modelId: 'open_responses_model',
+    missingModelKey: 'open_responses_empty_model',
+    makeClient: (p, approvedOrigins) => {
+      const use_v1_el = document.getElementById(p + 'open_responses_use_v1');
+      return new OpenResponses({
+        host: _val(p + 'open_responses_host'),
+        apiKey: _val(p + 'open_responses_api_key'),
+        model: _val(p + 'open_responses_model'),
+        use_v1: use_v1_el ? use_v1_el.checked : true,
+        extra_headers: _val(p + 'open_responses_extra_headers'),
+        approved_insecure_origins: approvedOrigins,
+      });
+    },
+    testMethod: 'testResponse',
+    requestPermission: async (p) => _requestHostPermission(_val(p + 'open_responses_host')),
+  },
 };
 
 // Mirrors the CORS "give permission" buttons: localhost hosts need <all_urls>,
@@ -187,6 +211,12 @@ export async function runConnectionTest(connType, idPrefix = '') {
     return { status: 'error', message: browser.i18n.getMessage('connTest_managed_api_key') };
   }
 
+  // A test that needs a model (a real chat request) ends here without one, before anything
+  // is asked or sent. Synchronous, like the endpoint check below.
+  if (entry.modelId && _val(idPrefix + entry.modelId).trim() === '') {
+    return { status: 'error', message: browser.i18n.getMessage(entry.missingModelKey) };
+  }
+
   // A custom endpoint that cannot be used at all (not a URL, credentials in it) ends here,
   // before anything is asked or sent [#1000]. Synchronous on purpose: see below. An empty
   // host is left to the permission step, which reports it as before.
@@ -244,8 +274,9 @@ export async function runConnectionTest(connType, idPrefix = '') {
   }
 
   if (data && data.ok) {
-    // Reached through a redirect [#1000]: the test is a GET, which every redirect keeps,
-    // so it cannot tell whether the chat (a POST) survives it: the strip says so.
+    // Reached through a redirect [#1000]: the test is a GET (a POST only for Open
+    // Responses), and a GET cannot tell whether the chat (a POST) survives it: the strip
+    // says so.
     const info = entry.hostId ? client.redirect_info : null;
     const redirectTo = info?.redirected === true ? redirectTarget(client.host, info.url, info.from) : '';
     return { status: 'ok', apiName, redirectTo };

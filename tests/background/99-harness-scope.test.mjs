@@ -144,10 +144,10 @@ test('the real file splits into statements that cover all its code, in order (on
     assert.equal(src.slice(at).trim(), '');
 });
 
-test('fake Worker: the five model workers only, as modules; anything else throws and is recorded', () => {
+test('fake Worker: the six model workers only, as modules; anything else throws and is recorded', () => {
     const ctl = installFakeWorker();
     for (const f of MODEL_WORKERS) new Worker(new URL('../../js/workers/' + f, import.meta.url), { type: 'module' });
-    assert.equal(ctl.created.length, 5);
+    assert.equal(ctl.created.length, 6);
     assert.throws(() => new Worker(new URL('../../js/workers/other.js', import.meta.url), { type: 'module' }), /unexpected worker/);
     assert.throws(() => new Worker(new URL('../../js/workers/' + MODEL_WORKERS[0], import.meta.url)), /unexpected worker/);
     assert.equal(ctl.unexpected.length, 2);

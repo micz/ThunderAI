@@ -1200,6 +1200,7 @@ const USAGE_DATA_SUPPORT = {
   anthropic_api: true,
   ollama_api: true,
   openai_comp_api: true,
+  open_responses_api: true,
 };
 
 // True when the given connection type can report token usage. An unknown or unset

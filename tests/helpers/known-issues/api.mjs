@@ -34,7 +34,7 @@ import { knownTest } from '../core/known-issues.mjs';
 const FILE = 'tests/helpers/known-issues/api.mjs';
 const AREA_DIR = new URL('../../api/', import.meta.url);
 
-export const PROVIDERS = ['anthropic', 'google_gemini', 'ollama', 'openai_comp', 'openai_responses', 'shared'];
+export const PROVIDERS = ['anthropic', 'google_gemini', 'ollama', 'open_responses', 'openai_comp', 'openai_responses', 'shared'];
 
 const REASON_RE = /^spec 04 "[^"]+" \[([a-z_]+)\]: \S/;
 

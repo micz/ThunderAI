@@ -31,6 +31,7 @@ export const MODEL_WORKERS = [
     'model-worker-google_gemini.js',
     'model-worker-ollama.js',
     'model-worker-openai_comp.js',
+    'model-worker-open_responses.js',
     'model-worker-anthropic.js',
 ];
 

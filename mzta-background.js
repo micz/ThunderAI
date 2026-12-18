@@ -2821,6 +2821,44 @@ async function openChatGPT(promptText, action, curr_tabId, prompt_name = '', do_
             await ready4.openWindow(win_options4);
         }
         break;  // openai_comp_api - END
+        case 'open_responses_api':
+        {
+            // We are using the Open Responses API
+    
+            let rand_call_id_or = '_open_responses_api_' + generateCallID();
+
+    
+            const ready_or = addReadyListener("open_responses_api_ready_"+rand_call_id_or, (message, createdTab) => {
+                let mailMessageId_or = -1;
+                if(mailMessage) mailMessageId_or = mailMessage.id;
+
+                // check if the config is present, or give a message error
+                if (prefs.open_responses_host == '') {
+                    browser.tabs.sendMessage(createdTab.id, { command: "api_error", error: browser.i18n.getMessage('open_responses_empty_host')});
+                    ready_or.cleanup();
+                    return;
+                }
+                if (prefs.open_responses_model == '') {
+                    browser.tabs.sendMessage(createdTab.id, { command: "api_error", error: browser.i18n.getMessage('open_responses_empty_model')});
+                    ready_or.cleanup();
+                    return;
+                }
+
+                browser.tabs.sendMessage(createdTab.id, { command: "api_send", prompt: promptText, action: action, tabId: curr_tabId, mailMessageId: mailMessageId_or, do_custom_text: do_custom_text, prompt_info: prompt_info});
+                taLog.log('[Open Responses API] Connection succeded!');
+                ready_or.cleanup();
+            });
+
+            let win_options_or = {
+                url: browser.runtime.getURL('api_webchat/index.html?llm='+prefs.connection_type+'&call_id='+rand_call_id_or+'&ph_def_val='+(prefs.placeholders_use_default_value?'1':'0')+'&prompt_id='+encodeURIComponent(prompt_info.id) + '&prompt_name=' + encodeURIComponent(i18nConditionalGet(prompt_info.name))),
+                type: "popup",
+            }
+
+            applyWindowPositionAndSize(win_options_or, prefs);
+
+            await ready_or.openWindow(win_options_or);
+        }
+        break;  // open_responses_api - END
 
         case 'anthropic_api':
         {

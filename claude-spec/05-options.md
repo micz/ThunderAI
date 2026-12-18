@@ -25,6 +25,7 @@ Stored flat in `prefs_default` with `{provider}_{key}` naming:
 chatgpt_api_key, chatgpt_model, chatgpt_developer_messages, chatgpt_temperature, chatgpt_store, chatgpt_reasoning_summary, chatgpt_reasoning_effort, chatgpt_extra_body, chatgpt_max_output_tokens, chatgpt_verbosity, chatgpt_text_format, chatgpt_text_format_schema_name, chatgpt_text_format_schema, chatgpt_top_p, chatgpt_truncation, chatgpt_prompt_cache_key, chatgpt_service_tier, chatgpt_safety_identifier, chatgpt_include_encrypted_reasoning
 ollama_host, ollama_api_key, ollama_model, ollama_num_ctx, ollama_temperature, ollama_think, ollama_format_json, ollama_keep_alive, ollama_system_prompt, ollama_extra_options
 openai_comp_host, openai_comp_model, openai_comp_api_key, openai_comp_use_v1, openai_comp_chat_name, openai_comp_temperature, openai_comp_reasoning_effort, openai_comp_chat_models_only, openai_comp_extra_body, openai_comp_extra_headers
+open_responses_host, open_responses_model, open_responses_api_key, open_responses_use_v1, open_responses_chat_name, open_responses_instructions, open_responses_temperature, open_responses_top_p, open_responses_max_output_tokens, open_responses_reasoning_effort, open_responses_reasoning_summary, open_responses_store, open_responses_extra_body, open_responses_extra_headers
 google_gemini_api_key, google_gemini_model, google_gemini_system_instruction, google_gemini_thinking_budget, google_gemini_temperature, google_gemini_max_output_tokens, google_gemini_top_p, google_gemini_top_k, google_gemini_extra_body
 anthropic_api_key, anthropic_model, anthropic_version, anthropic_max_tokens, anthropic_system_prompt, anthropic_temperature, anthropic_top_p, anthropic_top_k, anthropic_stop_sequences, anthropic_extended_thinking_budget, anthropic_effort
 ```
@@ -34,7 +35,7 @@ free-text field. The UI validates advisorily (`warn_InvalidJson` → red border)
 persists the value regardless, so the consumer must tolerate malformed input: `parseExtraBody()`
 (`js/api/api-utils.js`) falls back to `{}`. See
 [Extra body data](04-api-integrations.md#extra-body-data).
-`openai_comp_extra_headers` holds raw JSON too (an object of string header values), with the same
+`openai_comp_extra_headers` and `open_responses_extra_headers` hold raw JSON too (an object of string header values), with the same
 advisory validation and the same tolerance at request time: see
 [Extra headers](04-api-integrations.md#extra-headers).
 
@@ -199,7 +200,7 @@ its panel is always visible, so it prints `prefs_Connection_type_none` instead o
 | `dynamic_menu_order_alphabet` | `true` | Internal migration flag only; no UI. **Not declared in `prefs_default`** — unlike every other preference, its default (`true`) is hardcoded in the `browser.storage.local.get()` call in `js/mzta-prompts.js`, not in `options/mzta-options-default.js`. **Because that default means "not yet run", the flag has to be carried across by `migratePrefsToLocal()`** — reading it from an area the migration did not populate would re-run `migrateMenuOrderAlphabetic()` and overwrite the user's custom menu ordering. Set to `false` by `migrateMenuOrderAlphabetic()` on first boot after upgrade to bootstrap position-based ordering. It is therefore also one of the two deliberate **bypasses** of `js/mzta-prefs.js` — see [Preference access](#preference-access-jsmzta-prefsjs). See `claude-spec/02-prompts.md` for details. |
 | `placeholders_use_default_value` | `false` | Use placeholder defaults when empty |
 | `hide_thinking` | `true` | Controls the initial state of the thinking `<details>` block prepended above the answer: `true` = collapsed by default, `false` = open by default. The user can always toggle with a click; thinking content is never discarded. |
-| `chat_show_usage_data` | `true` | Show the token counts the API reports as a chip in each answer's action bar in the chat window, whose detail popover also shows the context used and the session total. **Row visibility is conditional**: `disable_ChatShowUsageData()` in `options/mzta-options.js` hides `#chat_show_usage_data_tr` unless at least one *currently configured* integration reports usage — the global `connection_type` or any `special_prompts_with_integration` prefix resolved through `getConnectionType()`, tested with `supportsUsageData()` from `js/mzta-utils.js`. A web-only setup never sees the row. The nested `#chat_show_usage_data_openai_comp_note` is shown only when one of those types is `openai_comp_api`, because availability then depends on the specific server. Both are `display:none` in the markup so there is no flash before the function runs, and the function is called at load, on every `connection_type` change, and from the `storage.onChanged` handler that also refreshes the feature rows. |
+| `chat_show_usage_data` | `true` | Show the token counts the API reports as a chip in each answer's action bar in the chat window, whose detail popover also shows the context used and the session total. **Row visibility is conditional**: `disable_ChatShowUsageData()` in `options/mzta-options.js` hides `#chat_show_usage_data_tr` unless at least one *currently configured* integration reports usage — the global `connection_type` or any `special_prompts_with_integration` prefix resolved through `getConnectionType()`, tested with `supportsUsageData()` from `js/mzta-utils.js`. A web-only setup never sees the row. The nested `#chat_show_usage_data_openai_comp_note` is shown only when one of those types is `openai_comp_api`, because availability then depends on the specific server; `#chat_show_usage_data_open_responses_note` likewise for `open_responses_api`. Both are `display:none` in the markup so there is no flash before the function runs, and the function is called at load, on every `connection_type` change, and from the `storage.onChanged` handler that also refreshes the feature rows. |
 | `diff_granularity` | `'words'` | Comparison unit the proofreading change picker **opens with**: `'words'` or `'sentences'`. The picker's own toolbar toggle changes it for the current review; there is no per-prompt override — see [07-diff-picker.md](07-diff-picker.md). Rendered as a `<select>` in the advanced section; needs an explicit entry in `restoreOptions()`'s `select-one` branch, since a select restoring to `''` would render blank. |
 | `max_prompt_length` | `30000` | Max prompt string length |
 | `special_command_timeout` | `120000` | Timeout (ms) for special commands (`js/mzta-special-commands.js`). Active companion progress renews the processing budget; provider dispatch starts a fresh response budget. Stalled initialization/queueing also times out. Without active processing, it bounds the whole request. **Always shown**, because a special prompt can use an API even when the global connection is ChatGPT Web; it does not time out ChatGPT Web automation itself. |
@@ -1085,7 +1086,12 @@ The two optional registry fields:
   configured"* with *"reachable but no models pulled"* — it answers with an empty list in
   the second case and not at all in the first. `/api/version` answers whatever is installed,
   so a success means exactly "reachable and speaking Ollama". `fetchModels()` still uses
-  `/api/tags`: it is what populates the model dropdown.
+  `/api/tags`: it is what populates the model dropdown. **Open Responses sets it to
+  `'testResponse'`**, a real non-streamed `POST /responses` with the selected model, because
+  `/models` is not part of its spec and answering it proves nothing about `/responses`; its entry
+  also names a `modelId` and a `missingModelKey`, so a test with no model ends before any
+  permission is asked or anything is sent, with `open_responses_empty_model` (see
+  [04-api-integrations.md](04-api-integrations.md#open-responses-open_responses_api)).
 
 A successful Ollama test also re-runs `updateOllamaModelCapabilityUI()`, because granting the
 host permission through the test is often what makes `/api/show` reachable in the first place
@@ -1093,10 +1099,10 @@ host permission through the test is often what makes `/api/show` reachable in th
 
 ### Connection Settings Panel — Custom Endpoint Address
 
-The address of the two custom endpoints (`{prefix}ollama_host`, `{prefix}openai_comp_host`) follows
+The address of the three custom endpoints (`{prefix}ollama_host`, `{prefix}openai_comp_host`, `{prefix}open_responses_host`) follows
 the rules of [04-api-integrations.md "Custom endpoint policy"](04-api-integrations.md#custom-endpoint-policy)
 [#1000]. Each host field has two notes under it, in every panel `injectConnectionUI()` builds
-(options page, feature pages, custom prompts, setup wizard). The two integrations are
+(options page, feature pages, custom prompts, setup wizard). The three integrations are
 `ENDPOINT_INTEGRATIONS`.
 
 - **The red note** (`#{prefix}{integration}_host_endpoint_note`, `.endpoint_note`, `[hidden]` when
@@ -1158,7 +1164,8 @@ naturally. The leading `::before` is an inline-block icon drawn as a CSS mask fi
 `currentColor` (alert-circle, or check-circle with `.is_ok`), so it stays next to the first word
 of the text and follows the red/green state colour.
 
-**OpenAI Comp label row.** The label cell of the OpenAI Comp models field is a
+**OpenAI Comp label row.** (The Open Responses models field has the same row, with
+`btnOpenResponsesForceModel` and `btnOpenResponsesClearModelsList`.) The label cell of the OpenAI Comp models field is a
 `.models_label_row` flex row: the label on the left and, in `.models_label_actions`, two small
 ghost buttons separated by a `.models_action_divider`, "+ Add manually"
 (`btnOpenAICompForceModel`, `.models_action_add`, accent colour, prompts for a model name) and
@@ -1259,10 +1266,10 @@ the entry points below.
   scale is deliberately one step down from the feature pages to suit the narrow card:
   16px step title / 12px subtitle / 13px provider name / 11.5px descriptions.
 
-**Step 0 — Choose your AI:** six provider cards built in JS from a local `PROVIDERS` array, in
-this order: ChatGPT Web, OpenAI API, Google Gemini, Claude, Ollama, OpenAI Compatible
-(`chatgpt_web`, `chatgpt_api`, `google_gemini_api`, `anthropic_api`, `ollama_api`,
-`openai_comp_api`). The wizard's own `CONN_TYPES` is derived from it; it is not the options page's
+**Step 0 — Choose your AI:** seven provider cards built in JS from a local `PROVIDERS` array, in
+this order: ChatGPT Web, OpenAI API, Google Gemini, Claude, Ollama, OpenAI Compatible, Open
+Responses (`chatgpt_web`, `chatgpt_api`, `google_gemini_api`, `anthropic_api`, `ollama_api`,
+`openai_comp_api`, `open_responses_api`). The wizard's own `CONN_TYPES` is derived from it; it is not the options page's
 `CONN_TYPES`, whose order differs. Names reuse `prefs_Connection_type_*`, tags use the
 `wizard_provider_tag_*` keys. Selecting a card sets the hidden select's value and dispatches
 `change` (so the shared UI reacts and `connection_type` persists via the same
@@ -1737,7 +1744,7 @@ unchanged so `updateDescription()` keeps working.
 
 The note itself is **untinted**: only the body text carries the provider colour, as a 3px
 `--tint-accent` left bar on the `.conntype_<provider> .info_specific` spans
-(`prefsInfoDesc_1/2/3/4/7/8`). The provider's links sit in one row, `#mzta_info_links`,
+(`prefsInfoDesc_1/2/3/4/7/8`, `prefsInfoDesc_open_responses`). The provider's links sit in one row, `#mzta_info_links`,
 **moved inside the active provider's span** by `updateDescription()`, so it stays within the
 accent bar. The row holds two links: `#mzta_info_guide` (`prefs_full_guide`) and
 `#mzta_info_extra`, a second page for the providers that have one. They are **chips centred on
@@ -1753,8 +1760,9 @@ toggles the `tint_*` class on `#miczDescription`, and fills `#mzta_info_links` a
 the active span (idempotent — it only re-appends when the parent differs).
 - `#mzta_info_guide` points at `getMiczItUrl(CONN_GUIDE_PATH[conntype])`, the provider's setup
   guide on micz.it (`thunderbird-addon-thunderai/guides/<provider>/`: `chatgpt-web`, `openai-api`,
-  `ollama`, `openai-compatible-api`, `google-gemini`, `claude-api`). Every provider has one,
-  translated in all the languages of `getMiczItUrl()`, so it is always shown.
+  `ollama`, `openai-compatible-api`, `google-gemini`, `claude-api`), translated in all the
+  languages of `getMiczItUrl()`. Open Responses has no guide page yet: with no `CONN_GUIDE_PATH`
+  entry its link (and, with no extra link either, the whole row) is hidden.
 - `#mzta_info_extra` comes from `CONN_EXTRA_LINK[conntype]` (its text from the entry's message,
   plus ` ›`), and is hidden for the providers without an entry. **ChatGPT Web** gets
   `prefs_status_page` (the same lowercase text as the link in the ChatGPT Web window; the chip

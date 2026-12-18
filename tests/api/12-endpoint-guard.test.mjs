@@ -33,6 +33,7 @@ assertNoBrowser();
 const { k, net } = areaFile('12-endpoint-guard');
 const { Ollama } = await import('../../js/api/ollama.js');
 const { OpenAIComp } = await import('../../js/api/openai_comp.js');
+const { OpenResponses } = await import('../../js/api/open_responses.js');
 const { ENDPOINT_PROBLEM } = await import('../../js/mzta-endpoint-policy.js');
 
 const LAN = 'http://192.168.1.10:11434';
@@ -47,6 +48,11 @@ const CLIENTS = {
     openai_comp: {
         make: (host, approved) => new OpenAIComp({ host, model: 'm', approved_insecure_origins: approved }),
         calls: c => [c.fetchResponse([], 0, { maxRetries: 0 }), c.fetchModels({ maxRetries: 0 })],
+        modelsUrl: host => host + '/v1/models',
+    },
+    open_responses: {
+        make: (host, approved) => new OpenResponses({ host, model: 'm', approved_insecure_origins: approved }),
+        calls: c => [c.fetchResponse([], null, { maxRetries: 0 }), c.fetchModels({ maxRetries: 0 }), c.testResponse({ maxRetries: 0 })],
         modelsUrl: host => host + '/v1/models',
     },
 };
