@@ -125,5 +125,4 @@ Updates to this policy are published with new versions of the add-on on addons.t
 
 ## Contact
 
-Mic (m@micz.it)
 https://github.com/micz/ThunderAI/issues
