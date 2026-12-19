@@ -28,7 +28,7 @@ name: jsdiff
 changelog: https://github.com/kpdecker/jsdiff/blob/master/release-notes.md
 
 file: api_webchat/markdown-it.min.js
-source: https://cdn.jsdelivr.net/npm/markdown-it@15.1.0/dist/browser/markdown-it.umd.min.js
+source: https://cdn.jsdelivr.net/npm/markdown-it@15.1.1/dist/browser/markdown-it.umd.min.js
 name: markdown-it
 changelog: https://github.com/markdown-it/markdown-it/blob/master/CHANGELOG.md
 
