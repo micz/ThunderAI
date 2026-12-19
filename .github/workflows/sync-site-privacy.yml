@@ -1,0 +1,55 @@
+name: Sync site privacy policy
+
+# Keeps the privacy page of the site (https://micz.it/thunderbird-addon-thunderai/privacy/) the
+# same as PRIVACY.md. This workflow sends nothing but the commit: a repository_dispatch with
+# event_type "thunderai-privacy" to the site repository (micz/micz.github.io), whose
+# thunderai-privacy.yml reads PRIVACY.md at that commit, copies it and opens a PR there (or
+# updates the open one). The page is published when that PR is merged.
+#
+# client_payload: { ref: commit sha, url: commit url }
+#
+# Only dev is watched: pull requests are retargeted to dev, and hotfixes made on main reach dev
+# when main is merged back, so every change of PRIVACY.md passes through dev once.
+# By hand (Actions > Sync site privacy policy > Run workflow): sends the selected branch.
+#
+# PRIVACY.md is also the text of the privacy policy on addons.thunderbird.net
+# ("Manage Authors & License"), which is still updated by hand.
+#
+# REQUIRED SECRET: SITE_DISPATCH_TOKEN (the same token as sync-site-languages.yml and
+# update-release-badges.yml).
+on:
+  push:
+    branches: [dev]
+    paths:
+      - PRIVACY.md
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # The site reads the file at the commit sent: only the last run matters.
+  group: sync-site-privacy
+  cancel-in-progress: true
+
+jobs:
+  notify:
+    # On a fork there is no token for the site: nothing to do there.
+    if: github.repository == 'micz/ThunderAI'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Notify the site
+        env:
+          GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+          SITE_REPO: micz/micz.github.io
+        run: |
+          set -euo pipefail
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Secret SITE_DISPATCH_TOKEN is not set (see the comment at the top of this workflow)"; exit 1
+          fi
+          URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$GITHUB_SHA"
+          jq -n --arg ref "$GITHUB_SHA" --arg url "$URL" \
+            '{ event_type: "thunderai-privacy", client_payload: { ref: $ref, url: $url } }' \
+            | gh api --method POST "repos/$SITE_REPO/dispatches" --input -
+          echo "Sent thunderai-privacy ($GITHUB_SHA) to $SITE_REPO"
