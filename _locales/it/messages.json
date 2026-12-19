@@ -3967,14 +3967,6 @@
     "endpoint_error_credentials": {
         "message": "L'indirizzo del server contiene un nome utente o una password. Per la tua sicurezza ThunderAI non li accetta nell'indirizzo: rimuovili e usa il campo della chiave API se il server ne richiede una."
     },
-    "endpoint_insecure_confirm": {
-        "message": "Il server $origin$ usa una connessione non cifrata (http://).\n\nIl contenuto delle tue email e la tua chiave API viaggerebbero in rete come testo in chiaro: chiunque si trovi sulla rete tra te e il server potrebbe leggerli o modificarli. Usa https:// ogni volta che il server lo supporta.\n\nVuoi consentire comunque la connessione non cifrata a questo server?",
-        "placeholders": {
-            "origin": {
-                "content": "$1"
-            }
-        }
-    },
     "endpoint_insecure_not_confirmed": {
         "message": "Non è stato inviato nulla a $origin$: questo server usa una connessione non cifrata (http://) che non è stata consentita. Per consentirla, apri le impostazioni di ThunderAI di questa connessione e fai clic su \"Prova ora\" o \"Aggiorna elenco\". Altrimenti usa un indirizzo https://.",
         "placeholders": {
@@ -4015,18 +4007,6 @@
                 "content": "$1"
             }
         }
-    },
-    "prefs_insecure_origins_title": {
-        "message": "Server non cifrati consentiti"
-    },
-    "prefs_insecure_origins_info": {
-        "message": "Server che hai consentito di raggiungere tramite una connessione non cifrata (http://). Rimuovine uno per ricevere di nuovo la richiesta la prossima volta che viene usato."
-    },
-    "prefs_insecure_origins_empty": {
-        "message": "Nessuno"
-    },
-    "prefs_insecure_origins_remove": {
-        "message": "Rimuovi"
     },
     "placeholder_calendar_categories": {
         "message": "Categorie esistenti del calendario di Thunderbird (array JSON; [] quando Sparks non è disponibile)"
