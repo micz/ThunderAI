@@ -59,7 +59,8 @@ import { taLogger } from './mzta-logger.js';
 import {
     ENDPOINT_PROBLEM,
     maskUrlCredentials,
-    parseEndpoint
+    parseEndpoint,
+    upgradeInsecureEndpoint
 } from './mzta-endpoint-policy.js';
 import { extraHeaderProblem } from './api/api-utils.js';
 
@@ -458,6 +459,7 @@ export const mztaManaged = {
                     this.logger.warn('Policy: "' + key + '" is ' + JSON.stringify(raw_value) +
                         ', the format before 5.1.0: read as ' + JSON.stringify(value) + '.');
                 }
+                value = upgradePolicyHost('"' + key + '"', key, value, this.logger);
             }
             const expected = typeof prefs_default[key];
             const actual = typeof value;
@@ -972,6 +974,14 @@ function validateOrgPrompts(raw, orgId, logger) {
         // policy copied from the documentation (which shows full ids) still works.
         const id = rawId.startsWith(prefix) ? rawId : prefix + rawId;
 
+        // Plain http:// to another machine is never used, not even from the policy [#1062].
+        const hosts = {};
+        for (const field of ENDPOINT_HOST_FIELDS) {
+            if (prompt[field] === undefined) continue;
+            hosts[field] = upgradePolicyHost('organization prompt "' + rawId + '" "' + field + '"',
+                field, prompt[field], logger);
+        }
+
         if (seen.has(id)) {
             logger.warn('Policy: organization prompt id "' + id +
                 '" appears more than once, later occurrence skipped.');
@@ -981,6 +991,7 @@ function validateOrgPrompts(raw, orgId, logger) {
         // A copy, so nothing downstream can mutate what the policy said.
         out.push({
             ...prompt,
+            ...hosts,
             id: id,
             // Marks the fourth prompt set. Read-only content the user does not own:
             // pages that persist prompts by rewriting a whole store must exclude these.
@@ -1109,8 +1120,30 @@ function integrationOfField(name) {
     return '';
 }
 
-// The address rules of js/mzta-endpoint-policy.js, except the unencrypted-server one: a
-// policy host counts as approved (js/mzta-endpoint-approvals.js).
+// The host fields of the custom endpoints, in every place a policy can set them.
+const ENDPOINT_HOST_FIELDS = ['ollama_host', 'openai_comp_host'];
+
+/**
+ * A policy host on plain http:// to another machine, upgraded to https:// [#1062]: nothing
+ * leaves the machine unencrypted, whoever set the address, so the administrator's choice gets
+ * no exemption. Upgraded rather than refused, so the fleet keeps the server the policy names;
+ * the warning tells the administrator to fix the policy, and how to reach a server that does
+ * not speak TLS. Any other value, and any other field, is returned unchanged.
+ */
+function upgradePolicyHost(where, name, value, logger) {
+    if (!name.endsWith('_host') || typeof value !== 'string') return value;
+    const upgraded = upgradeInsecureEndpoint(value);
+    if (upgraded !== value) {
+        logger.warn('Policy: ' + where + ' is ' + maskUrlCredentials(JSON.stringify(value)) +
+            ': plain http:// is allowed only for a server on this computer (localhost, 127.0.0.0/8, [::1]), ' +
+            'read as ' + maskUrlCredentials(JSON.stringify(upgraded)) + '. Set an https:// address in the ' +
+            'policy; a server that does not support HTTPS needs a reverse proxy with TLS in front of it.');
+    }
+    return upgraded;
+}
+
+// The address rules of js/mzta-endpoint-policy.js. Plain http:// to another machine never
+// gets here: upgradePolicyHost() has upgraded it to https:// already.
 function hostProblem(value) {
     const parsed = parseEndpoint(value);
     if (parsed.ok) return '';
@@ -1418,6 +1451,7 @@ function validateSpecialPromptsConnection(raw, values, locked, logger) {
                 logger.warn('Policy: ' + fwhere + ' is ' + JSON.stringify(legacy) + ', the format ' +
                     'before 5.1.0: read as ' + JSON.stringify(value) + '.');
             }
+            value = upgradePolicyHost(fwhere, name, value, logger);
             const problem = connectionFieldProblem(integration, key, value, options[key]);
             if (problem !== '') {
                 logger.warn('Policy: ' + fwhere + ' ' + problem + ', skipped.');

@@ -105,7 +105,7 @@ test('openai_comp_extra_headers: every rule of the extra headers, warned about w
 test('the same rules apply to a _special_prompts_connection field', async () => {
     const r = await restart({ policy: {
         _special_prompts_connection: {
-            summarize: { api_type: 'ollama_api', ollama_host: 'http://ollama.example.org:11434',
+            summarize: { api_type: 'ollama_api', ollama_host: 'https://ollama.example.org:11434',
                 ollama_think: false, ollama_keep_alive: 'forever' },
             translate: { api_type: 'chatgpt_api', chatgpt_verbosity: 'high', chatgpt_top_p: '2' },
         },

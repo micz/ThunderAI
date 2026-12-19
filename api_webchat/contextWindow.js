@@ -27,7 +27,6 @@
 import { Ollama } from '../js/api/ollama.js';
 import { GoogleGemini } from '../js/api/google_gemini.js';
 import { Anthropic } from '../js/api/anthropic.js';
-import { getApprovedInsecureOrigins } from '../js/mzta-endpoint-approvals.js';
 import { saveEndpointRedirect } from '../js/mzta-endpoint-redirects.js';
 
 function positive(value) {
@@ -58,10 +57,9 @@ async function resolveOllama(prefs) {
     const configured = positive(prefs.ollama_num_ctx);
     if (configured !== null) return configured;
 
-    // The chat window confirmed the endpoint before the first message: only the approved
-    // origins are needed here, never a new question.
-    const api = new Ollama({ host: prefs.ollama_host, api_key: prefs.ollama_api_key, model: prefs.ollama_model,
-        approved_insecure_origins: await getApprovedInsecureOrigins() });
+    // The chat window checked the endpoint before the first message; the class checks it
+    // again before every probe [#1062].
+    const api = new Ollama({ host: prefs.ollama_host, api_key: prefs.ollama_api_key, model: prefs.ollama_model });
     const model = prefs.ollama_model;
 
     // Each probe reports whether the server redirected it [#1000]: saved for the note

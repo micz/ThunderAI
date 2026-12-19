@@ -153,10 +153,15 @@ still applies.
   | `openai_comp_reasoning_effort` | one of the options of its select: `''`, `none`, `low`, `medium`, `high` (another value goes through the extra body data) |
   | `openai_comp_extra_headers` | `''`, or a JSON object every entry of which `extraHeaderProblem()` accepts: stricter than `parseExtraHeaders()`, which drops a bad entry and keeps the rest. The warning names the header, never the value (`_logValue()` masks the whole value) |
 
-  A policy host on plain `http:` to another machine is accepted, and counts as approved: its
-  origin is in `getApprovedInsecureOrigins()`, so the user is never asked about it (see
+  A policy host gets no exemption from the encryption rule [#1062]: plain `http:` to another
+  machine is **upgraded** to `https:` (only the scheme changes) by `upgradePolicyHost()`, before the
+  rules above, with a warning naming the field, the value read (credentials masked) and how to
+  reach a server that does not speak TLS (see
   [04-api-integrations.md "Custom endpoint policy"](04-api-integrations.md#custom-endpoint-policy)).
-  The same goes for a global `*_host` and for the `*_host` of an organization prompt.
+  Upgraded rather than refused, so the fleet keeps the server the policy names. The same goes for a
+  global `*_host` (in pass 2, after `normalizeLegacyConnectionValue()`) and for the `ollama_host` /
+  `openai_comp_host` of an organization prompt (`validateOrgPrompts()`, whose fields are otherwise
+  not validated). Plain `http:` to a loopback host is kept as it is.
 
   The settings UI enforces none of these; it saves what is typed and the request builders
   cope. A user's typo breaks that user's feature. A policy typo breaks it for the whole fleet,

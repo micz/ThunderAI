@@ -35,6 +35,7 @@ export const FUNCTIONS = {
     migratePrefsToLocal: 'js/mzta-prefs-migration.js',
     isSyncDrained: 'js/mzta-prefs-migration.js',
     migrateOllamaThinkLevel: 'js/mzta-prefs-migration.js',
+    migrateInsecureEndpoints: 'js/mzta-prefs-migration.js',
     migrateCustomPromptsStorage: 'js/mzta-utils.js',
     migrateDefaultPromptsPropStorage: 'js/mzta-utils.js',
     migrateCalendarNoSelection: 'js/mzta-prompts.js',

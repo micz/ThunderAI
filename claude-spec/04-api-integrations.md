@@ -926,7 +926,7 @@ For special prompts (`mzta_specialCommand`), required fields are validated in `i
 
 Validation is skipped when `use_specific_api = true` (i.e., the prompt's own `api_type` overrides the global setting — credentials come from the prompt config, not global prefs).
 
-The host of a custom endpoint (`ollama`, `openai_comp`) is then checked in every case, global or the prompt's own, after the `{integration}_{key}` values are resolved and before the worker is created: `resolveEndpointAccess(host)` without `ask` (see [Custom endpoint policy](#custom-endpoint-policy)). Refused, it throws the same `isConfigError` error, with its localized message (`endpoint_error_*`, or `endpoint_insecure_not_confirmed` for an unencrypted server not yet allowed). Allowed, the init message carries `approved_insecure_origins`.
+The host of a custom endpoint (`ollama`, `openai_comp`) is then checked in every case, global or the prompt's own, after the `{integration}_{key}` values are resolved and before the worker is created: `resolveEndpointAccess(host)` (see [Custom endpoint policy](#custom-endpoint-policy)). Refused, it throws the same `isConfigError` error, with its localized message (`endpoint_error_*`, or `endpoint_insecure_not_confirmed` for plain `http:` to another machine).
 
 The `isConfigError` flag on the thrown error tells callers in `mzta-background.js` to display the error in the panel **without saving it to storage** — so the user can fix settings and retry cleanly.
 
@@ -1409,58 +1409,74 @@ Claude and Gemini get none of this: their redirects are followed silently, with 
 ## Custom endpoint policy
 
 The two connections whose address the user types, Ollama and OpenAI Compatible, follow these rules
-before any request is sent to them [#1000]:
+before any request is sent to them [#1000, #1062]. **Everything that leaves this machine goes over an
+encrypted channel**: plain `http:` is for loopback only, and nothing can approve an unencrypted
+remote server, neither the user nor the enterprise policy.
 
 | Address | Result |
 |---|---|
 | not a URL, or empty | refused (`endpoint_error_invalid`) |
-| a scheme other than `http:` / `https:` (`ftp://`, `file://`, `localhost:11434`) | refused (`endpoint_error_scheme`) |
+| a scheme other than `http:` / `https:` (`ws://`, `wss://`, `ftp://`, `file://`, `localhost:11434`) | refused (`endpoint_error_scheme`), never rewritten |
 | a user name or a password in it (`https://user:pass@host/`, `https://user@host/`, `http://:pass@localhost/`) | refused (`endpoint_error_credentials`), on any host |
 | `https:` | allowed |
 | `http:` to a loopback host: `localhost` (any case, with or without the trailing dot), any `127.0.0.0/8` address, `[::1]` | allowed |
-| `http:` to any other host, `0.0.0.0`, the private LAN ranges and `*.local` included | allowed only once the user approved its **origin** (`URL.origin`), or the policy sets it |
+| `http:` to any other host, `0.0.0.0`, the private LAN ranges and `*.local` included | **upgraded** to `https:` where it is entered or read (below); refused (`endpoint_insecure_not_confirmed`) if it reaches a request anyway |
 
 - **The rules**, in `js/mzta-endpoint-policy.js`: pure functions with no WebExtension or DOM
   dependency, since the API classes run in the workers. These are `parseEndpoint()`,
-  `isLoopbackHost()`, `needsInsecureConfirmation()`, `endpointOrigin()`, `checkEndpoint(value,
-  approvedOrigins)` and `maskUrlCredentials()`. Credentials are never logged:
-  `mztaPrefs._logValue()` and `mztaManaged._logValue()` mask the user info of every `*_host` value
-  that is a string (any other value is logged as it is), and so does the options page's own
-  "Saving option" log line for a `*_host` field.
-- **The approvals**, in `js/mzta-endpoint-approvals.js`, for the pages and the background only:
-  - The user's approvals live in `storage.local` under `_approved_insecure_origins`, an array of
-    origins in the order they were approved. `getUserApprovedInsecureOrigins()`,
-    `approveInsecureOrigin()` and `revokeInsecureOrigin()` manage it.
-  - `getApprovedInsecureOrigins()` adds the `http:` origins of every host the enterprise policy
-    sets: the global `*_host`, the `_special_prompts_connection` fields and the organization
-    prompts. The administrator chose them, so the user is never asked about them.
-  - Approvals are per origin, not per provider or per field. A different host, port or scheme is
-    asked about again. Nothing is approved automatically: an existing remote `http:` setup gets the
-    question, or the message, on its first request after the update.
-- **`resolveEndpointAccess(host, {ask})`** is the one entry point. It returns
-  `{ok: true, approvedOrigins}` or `{ok: false, problem, message}`, with `message` localized. With
-  `ask` an unapproved `http:` origin gets a native `confirm()` (`endpoint_insecure_confirm`), which
-  stores the origin when accepted. Only an explicit user action asks: "Test now", "Update list" and
-  opening the API chat window. Without `ask`, the request is refused with
-  `endpoint_insecure_not_confirmed`, which tells the user where to allow the server.
+  `isLoopbackHost()`, `isInsecureRemoteEndpoint()`, `upgradeInsecureEndpoint()`, `checkEndpoint()`
+  and `maskUrlCredentials()`. `upgradeInsecureEndpoint(value)` returns the address with its `http:`
+  scheme replaced by `https:` when `isInsecureRemoteEndpoint()` (a usable `http:` URL to a
+  non-loopback host), trimmed and otherwise as typed (an explicit port stays:
+  `http://192.168.1.10:11434` becomes `https://192.168.1.10:11434`), and any other value unchanged.
+  `checkEndpoint(value)` takes no approval list: a remote `http:` address is always `INSECURE`.
+  Credentials are never logged: `mztaPrefs._logValue()` and `mztaManaged._logValue()` mask the user
+  info of every `*_host` value that is a string (any other value is logged as it is), and so does the
+  options page's own "Saving option" log line for a `*_host` field.
+- **Where a remote `http:` address is upgraded**, so the user's setup keeps pointing at the same
+  server:
+  - **the host fields** of every connection panel (options page, feature pages, custom prompts,
+    setup wizard), when the field is left: see [05-options.md](05-options.md), "Custom Endpoint
+    Address". A note under the field says so (`endpoint_upgraded_note`);
+  - **the enterprise policy**, when it is read: the global `*_host`, the `_special_prompts_connection`
+    fields and the `*_host` of the organization prompts (`upgradePolicyHost()` in
+    `js/mzta-managed.js`, with a warning for the administrator); see
+    [08b-managed-connections.md](08b-managed-connections.md);
+  - **the saved values**, at every start: `migrateInsecureEndpoints()` (`js/mzta-prefs-migration.js`,
+    called from `mzta-background.js` after `migrateCustomPromptIdCollisions()`) rewrites the global
+    `ollama_host` / `openai_comp_host` and the host fields of `_custom_prompt`, `_special_prompts`
+    and `_default_prompts_properties`, and removes `_approved_insecure_origins`, the list of approved
+    unencrypted servers of older versions. No one-shot flag: one read of named keys (never an
+    enumeration), a write only for a key that changed, so a steady-state start writes nothing and an
+    address that comes back later (an import, a restored backup) is upgraded at the next start.
+    Never fatal: it catches and logs its own failure, and runs again at the next start.
+
+  The upgrade changes only the scheme. A server that does not speak TLS then fails with the usual
+  connection error; the messages that can say so add how to reach it: put it behind a reverse proxy
+  with TLS (Caddy, nginx…) or reach it through `localhost` (`endpoint_upgraded_note`,
+  `endpoint_insecure_note`, `endpoint_insecure_not_confirmed`, and `endpoint_tls_hint` after
+  `connTest_error_network` when the connection test cannot reach an `https:` server on another
+  machine).
+- **`resolveEndpointAccess(host)`**, in `js/mzta-endpoint-access.js` (pages and background only, for
+  the localized message), is the one entry point. Synchronous, it returns `{ok: true}` or
+  `{ok: false, problem, message}`, with `message` localized by `endpointProblemMessage()`. It never
+  asks anything.
 - **Where it is checked**, always before anything is sent:
 
-  | Caller | `ask` | Refused |
-  |---|---|---|
-  | API chat window (`api_webchat/controller.js`), on a non-empty host | yes | the message in the transcript, input locked; no `init` to the worker, no `_ready_` to the background, so nothing is ever sent |
-  | Background special commands (`initWorker()`, see [Configuration Validation](#configuration-validation)) | no: nobody may be looking (incoming mail) | `isConfigError` with the message |
-  | Connection test (`runConnectionTest()`), on a non-empty host: `parseEndpoint()` before the host permission, `resolveEndpointAccess()` after it (`permissions.request()` must be the click's first `await`) | yes | the test's error |
-  | "Update list" (Ollama, OpenAI Comp) | yes | the red status under the button |
-  | Host field (`checkEndpointField()`): page load, `change`, approvals changed; see [05-options.md](05-options.md) | no | the red note under the field |
-  | Ollama capability probe, context-window lookup | no | the probe fails like an unreachable server |
+  | Caller | Refused |
+  |---|---|
+  | API chat window (`api_webchat/controller.js`), on a non-empty host | the message in the transcript, input locked; no `init` to the worker, no `_ready_` to the background, so nothing is ever sent |
+  | Background special commands (`initWorker()`, see [Configuration Validation](#configuration-validation)) | `isConfigError` with the message |
+  | Connection test (`runConnectionTest()`), on a non-empty host, before the host permission (`permissions.request()` must stay the click's first `await`, which the synchronous check allows) | the test's error; nothing asked or sent |
+  | "Update list" (Ollama, OpenAI Comp) | the red status under the button |
+  | Host field (`checkEndpointField()`): page load, `change`; see [05-options.md](05-options.md) | the red note under the field |
+  | Ollama capability probe, context-window lookup | the class refuses it: the probe fails like an unreachable server |
 
-- **The classes are the last line of defence.** `Ollama` and `OpenAIComp` take
-  `approved_insecure_origins` in their constructor, and every request method runs `checkEndpoint()`
-  before `fetch()`. A refused endpoint returns the network-failure shape with `endpoint_problem`, and
-  an English `error` from `endpointProblemText()`, since a worker has no `browser.i18n`. The workers
-  pass the init message's `approved_insecure_origins` to the class. A worker only knows what the
-  window or the background approved when it was created, so an approval revoked while a chat window
-  is open applies to the next window.
+- **The classes are the last line of defence.** `Ollama` and `OpenAIComp` run `checkEndpoint()` in
+  every request method before `fetch()`. A refused endpoint returns the network-failure shape with
+  `endpoint_problem`, and an English `error` from `endpointProblemText()`, since a worker has no
+  `browser.i18n`. They take no approval list: an `approved_insecure_origins` passed by an older
+  caller, to the constructor or in a worker's `init` message, is ignored.
 
 ## Optional Permissions
 

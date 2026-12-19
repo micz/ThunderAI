@@ -55,11 +55,11 @@ import {
 } from '../../js/mzta-prompts.js';
 import { mztaPrefs } from '../../js/mzta-prefs.js';
 import { mztaManaged } from '../../js/mzta-managed.js';
+import { resolveEndpointAccess } from '../../js/mzta-endpoint-access.js';
 import {
-    resolveEndpointAccess,
-    getApprovedInsecureOrigins
-} from '../../js/mzta-endpoint-approvals.js';
-import { ENDPOINT_PROBLEM } from '../../js/mzta-endpoint-policy.js';
+    ENDPOINT_PROBLEM,
+    upgradeInsecureEndpoint
+} from '../../js/mzta-endpoint-policy.js';
 import {
     ENDPOINT_REDIRECTS_KEY,
     clearEndpointRedirect,
@@ -1223,19 +1223,23 @@ export async function injectConnectionUI({
   document.getElementById(getPrefixedId("openai_comp_host")).addEventListener("change", () => warn_OpenAIComp_HostEmpty(modelId_prefix));
   for (const integration of ENDPOINT_INTEGRATIONS) {
     const hostInput = document.getElementById(getPrefixedId(`${integration}_host`));
+    // A plain http:// address of another machine becomes https:// as the field is left
+    // [#1062]. In the capture phase of the document, so the value is rewritten before any
+    // listener of the field itself runs: the pages save on the field's own "change", and
+    // the notes below read the new value.
+    document.addEventListener("change", (event) => {
+      if (event.target === hostInput) upgradeEndpointField(hostInput);
+    }, true);
     hostInput.addEventListener("change", () => checkEndpointField(modelId_prefix, integration));
     hostInput.addEventListener("change", () => onEndpointHostChange(modelId_prefix, integration));
   }
-  // The notes under the two host fields follow the storage [#1000]: an approval given with
-  // "Test now" or "Update list" (here or on another page) clears the red one, a redirect
-  // found by any request shows the amber one.
+  // The amber note under the two host fields follows the storage [#1000]: a redirect found
+  // by any request (here or on another page) shows at once.
   browser.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local') return;
-    const approvals = Object.prototype.hasOwnProperty.call(changes, '_approved_insecure_origins');
-    const redirects = Object.prototype.hasOwnProperty.call(changes, ENDPOINT_REDIRECTS_KEY);
+    if (!Object.prototype.hasOwnProperty.call(changes, ENDPOINT_REDIRECTS_KEY)) return;
     for (const integration of ENDPOINT_INTEGRATIONS) {
-      if (approvals) checkEndpointField(modelId_prefix, integration);
-      if (redirects) showEndpointRedirectNote(modelId_prefix, integration);
+      showEndpointRedirectNote(modelId_prefix, integration);
     }
   });
   document.getElementById(getPrefixedId("google_gemini_api_key")).addEventListener("change", () => warn_GoogleGemini_APIKeyEmpty(modelId_prefix));
@@ -1520,9 +1524,9 @@ export async function injectConnectionUI({
     // it), so the models cannot be fetched with it from here.
     if (isManagedSecret(document.getElementById(getPrefixedId("ollama_api_key")).value)) return;
     const fetchUI = modelsFetchUI(modelId_prefix, 'btnUpdateOllamaModels', 'ollama');
-    // Asked before anything is sent: an unusable address, or an unencrypted server the
-    // user does not allow, ends here [#1000].
-    const access = await resolveEndpointAccess(document.getElementById(getPrefixedId("ollama_host")).value, { ask: true });
+    // Checked before anything is sent: an unusable address, or plain http:// to another
+    // machine, ends here [#1000, #1062].
+    const access = resolveEndpointAccess(document.getElementById(getPrefixedId("ollama_host")).value);
     if (!access.ok) {
       fetchUI.error(access.message);
       return;
@@ -1531,7 +1535,6 @@ export async function injectConnectionUI({
     let ollama = new Ollama({
       host: document.getElementById(getPrefixedId("ollama_host")).value,
       api_key: document.getElementById(getPrefixedId("ollama_api_key")).value,
-      approved_insecure_origins: access.approvedOrigins,
     });
     warn_Ollama_HostEmpty(modelId_prefix);
     let data = await fetchModelsWithTimeout(ollama);
@@ -1580,9 +1583,9 @@ export async function injectConnectionUI({
     // it), so the models cannot be fetched with it from here.
     if (isManagedSecret(document.getElementById(getPrefixedId("openai_comp_api_key")).value)) return;
     const fetchUI = modelsFetchUI(modelId_prefix, 'btnUpdateOpenAICompModels', 'openai_comp');
-    // Asked before anything is sent: an unusable address, or an unencrypted server the
-    // user does not allow, ends here [#1000].
-    const access = await resolveEndpointAccess(document.getElementById(getPrefixedId("openai_comp_host")).value, { ask: true });
+    // Checked before anything is sent: an unusable address, or plain http:// to another
+    // machine, ends here [#1000, #1062].
+    const access = resolveEndpointAccess(document.getElementById(getPrefixedId("openai_comp_host")).value);
     if (!access.ok) {
       fetchUI.error(access.message);
       return;
@@ -1593,7 +1596,6 @@ export async function injectConnectionUI({
       apiKey: document.getElementById(getPrefixedId("openai_comp_api_key")).value,
       use_v1: document.getElementById(getPrefixedId("openai_comp_use_v1")).checked,
       extra_headers: document.getElementById(getPrefixedId("openai_comp_extra_headers")).value,
-      approved_insecure_origins: access.approvedOrigins,
     });
     warn_OpenAIComp_HostEmpty(modelId_prefix);
     let data = await fetchModelsWithTimeout(openai_comp);
@@ -2814,29 +2816,58 @@ const ENDPOINT_INTEGRATIONS = ['ollama', 'openai_comp'];
 // of the field removes the stored redirect of that previous address.
 const endpointHostShown = new Map();
 
+// The value each host field was upgraded to by upgradeEndpointField(), by field id: the
+// red note's place says so while the field still holds that value.
+const endpointHostUpgraded = new Map();
+
+// Rewrites a plain http:// address of another machine to https:// [#1062]: nothing leaves
+// this machine unencrypted, and the user is told under the field (checkEndpointField()).
+// Only the scheme changes: a server that does not speak TLS then fails with the usual
+// connection error. A field the policy locked is never touched: the policy's own hosts are
+// upgraded when the policy is read (js/mzta-managed.js).
+function upgradeEndpointField(hostInput) {
+  // Every change starts afresh: an https:// address typed as such is no upgrade, even when
+  // it is the one the previous upgrade produced.
+  endpointHostUpgraded.delete(hostInput.id);
+  if (hostInput.dataset.mztaManaged === '1') return;
+  const upgraded = upgradeInsecureEndpoint(hostInput.value);
+  if (upgraded === hostInput.value) return;
+  hostInput.value = upgraded;
+  endpointHostUpgraded.set(hostInput.id, upgraded);
+}
+
 // The address in a custom endpoint field (Ollama, OpenAI Compatible), checked when the
-// page loads its values, when the user leaves the field and when the approvals change
-// [#1000]. An address that cannot be used (credentials in it, a scheme other than
-// http/https) is explained under the field, and so is an unencrypted (http:) server on
-// another machine not yet allowed. Nothing is asked here: the confirmation comes from
-// "Test now", "Update list" and the chat window (js/mzta-endpoint-approvals.js).
-// Saving is never blocked: the requests are, until the address is usable.
-async function checkEndpointField(modelId_prefix, integration) {
+// page loads its values and when the user leaves the field [#1000, #1062]. An address that
+// cannot be used (credentials in it, a scheme other than http/https, plain http:// to
+// another machine, a value saved by an older version) is explained under the field, in red.
+// An address just upgraded to https:// by upgradeEndpointField() is explained in the same
+// place, in amber. Nothing is ever asked here. Saving is never blocked: the requests are,
+// until the address is usable.
+function checkEndpointField(modelId_prefix, integration) {
   const getPrefixedId = (id) => `${modelId_prefix ? `${modelId_prefix}` : ''}${id}`;
   const hostInput = document.getElementById(getPrefixedId(`${integration}_host`));
   const note = document.getElementById(getPrefixedId(`${integration}_host_endpoint_note`));
-  // A host the policy locked is the administrator's choice, approved without asking: it
-  // is never checked here, not even after the field was re-enabled by hand.
+  // A host the policy locked is the administrator's choice, checked when the policy is
+  // read: it is never checked here, not even after the field was re-enabled by hand.
   if (!hostInput || !note || hostInput.dataset.mztaManaged === '1') return;
   let message = '';
+  let warning = false;
+  // A value changed by code since the upgrade (a prompt loaded into the form) is no upgrade.
+  if (endpointHostUpgraded.has(hostInput.id) && endpointHostUpgraded.get(hostInput.id) !== hostInput.value) {
+    endpointHostUpgraded.delete(hostInput.id);
+  }
   if (hostInput.value.trim() !== '') {
-    const access = await resolveEndpointAccess(hostInput.value);
+    const access = resolveEndpointAccess(hostInput.value);
     if (!access.ok) {
       message = access.problem === ENDPOINT_PROBLEM.INSECURE
         ? browser.i18n.getMessage('endpoint_insecure_note') : access.message;
+    } else if (endpointHostUpgraded.has(hostInput.id)) {
+      message = browser.i18n.getMessage('endpoint_upgraded_note');
+      warning = true;
     }
   }
   note.textContent = message;
+  note.classList.toggle('endpoint_note_warning', warning);
   note.hidden = (message === '');
 }
 
@@ -3055,9 +3086,9 @@ export async function updateOllamaModelCapabilityUI(modelId_prefix = '') {
   // the CORS button or the connection test, and the next change picks the capabilities up.
   let modelInfo = null;
   try {
-    // Never a question here, for the same reason as above: an unencrypted server not yet
-    // allowed is simply not asked, and the panel degrades like a failed probe.
-    const ollama = new Ollama({ host: host, api_key: apiKey, approved_insecure_origins: await getApprovedInsecureOrigins() });
+    // Plain http:// to another machine is refused by the class itself [#1062]: the panel
+    // degrades like a failed probe.
+    const ollama = new Ollama({ host: host, api_key: apiKey });
     const info = await ollama.fetchModelInfo(model);
     await saveEndpointRedirect(ollama.host, ollama.redirect_info);
     if (info && info.ok) modelInfo = info.response;

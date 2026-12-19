@@ -27,6 +27,8 @@
  *  accessor and this can simply be deleted in a future release.
  */
 
+import { upgradeInsecureEndpoint } from './mzta-endpoint-policy.js';
+
 /*
  *  Keys that are NOT preferences and that this migration must not touch, because
  *  js/mzta-utils.js owns their own sync -> local migration (issue #129) and runs right
@@ -218,5 +220,92 @@ export async function migrateOllamaThinkLevel() {
         // Never fatal: the constructor normalization means a failed migration costs
         // a blank-looking select, not a broken request.
         console.error("[ThunderAI] migrateOllamaThinkLevel error: " + e);
+    }
+}
+
+// The custom endpoint host fields, in the global preferences and in the prompt payloads
+// (a prompt's own connection, a feature's connection in _special_prompts).
+const ENDPOINT_HOST_FIELDS = ['ollama_host', 'openai_comp_host'];
+
+// The approvals of unencrypted servers kept by versions before #1062.
+const LEGACY_INSECURE_ORIGINS_KEY = '_approved_insecure_origins';
+
+// Upgrades the host fields of one stored object in place. True when one changed.
+function upgradeHostFields(obj) {
+    if (obj === null || typeof obj !== 'object') return false;
+    let changed = false;
+    for (const field of ENDPOINT_HOST_FIELDS) {
+        const value = obj[field];
+        if (typeof value !== 'string') continue;
+        const upgraded = upgradeInsecureEndpoint(value);
+        if (upgraded !== value) {
+            obj[field] = upgraded;
+            changed = true;
+        }
+    }
+    return changed;
+}
+
+/**
+ * No more unencrypted remote servers [#1062]: every saved plain http:// address of another
+ * machine becomes https:// (only the scheme changes; loopback addresses stay as they are),
+ * and the list of approved unencrypted servers is removed: nothing reads it any more.
+ *
+ * The addresses live in the global ollama_host / openai_comp_host and in the three prompt
+ * payloads: a custom prompt's own connection (_custom_prompt), a feature's connection
+ * (_special_prompts) and, should one ever hold one, _default_prompts_properties. A stored
+ * address the request path would refuse anyway (js/mzta-endpoint-policy.js) is upgraded
+ * here so the user's setup keeps pointing at the same server.
+ *
+ * No one-shot flag: it runs at every start, so an address that comes back later (an import,
+ * a profile restored from a backup) is upgraded too. One read of six named keys, never an
+ * enumeration of storage.local, and a write only for a key that actually changed, so a
+ * steady-state start writes nothing.
+ */
+export async function migrateInsecureEndpoints() {
+    try {
+        const stored = await browser.storage.local.get([
+            ...ENDPOINT_HOST_FIELDS,
+            '_custom_prompt',
+            '_special_prompts',
+            '_default_prompts_properties',
+            LEGACY_INSECURE_ORIGINS_KEY,
+        ]);
+        const updates = {};
+        for (const field of ENDPOINT_HOST_FIELDS) {
+            if (typeof stored[field] !== 'string') continue;
+            const upgraded = upgradeInsecureEndpoint(stored[field]);
+            if (upgraded !== stored[field]) updates[field] = upgraded;
+        }
+        for (const key of ['_custom_prompt', '_special_prompts']) {
+            if (!Array.isArray(stored[key])) continue;
+            let changed = false;
+            for (const prompt of stored[key]) {
+                if (upgradeHostFields(prompt)) changed = true;
+            }
+            if (changed) updates[key] = stored[key];
+        }
+        const props = stored._default_prompts_properties;
+        if (props !== null && typeof props === 'object' && !Array.isArray(props)) {
+            let changed = false;
+            for (const entry of Object.values(props)) {
+                if (upgradeHostFields(entry)) changed = true;
+            }
+            if (changed) updates._default_prompts_properties = props;
+        }
+        if (Object.keys(updates).length > 0) {
+            await browser.storage.local.set(updates);
+            // Never the addresses: they may carry a user name and a password.
+            console.log("[ThunderAI] Plain http:// addresses of other computers upgraded to https:// in: " +
+                Object.keys(updates).join(', '));
+        }
+        if (Object.prototype.hasOwnProperty.call(stored, LEGACY_INSECURE_ORIGINS_KEY)) {
+            await browser.storage.local.remove(LEGACY_INSECURE_ORIGINS_KEY);
+        }
+    } catch (e) {
+        // Never fatal: the request path refuses a remote http:// address anyway, so a failed
+        // run costs a refused request with its message, never an unencrypted one. It runs
+        // again at the next start.
+        console.error("[ThunderAI] migrateInsecureEndpoints error: " + e);
     }
 }

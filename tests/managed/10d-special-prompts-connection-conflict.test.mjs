@@ -77,6 +77,6 @@ test('the accepted entries are overlaid', async () => {
     const list = await ctx.prompts.getSpecialPrompts();
     for (const id of ['prompt_translate_this', 'prompt_get_task']) {
         assert.equal(byId(list, id).api_type, 'ollama_api', id);
-        assert.equal(byId(list, id).ollama_host, 'http://ollama.example.org:11434', id);
+        assert.equal(byId(list, id).ollama_host, 'https://ollama.example.org:11434', id);
     }
 });
