@@ -9,7 +9,7 @@ This policy covers the ThunderAI add-on for Thunderbird only.
 - ThunderAI does not collect any data for itself. It has no telemetry, analytics or tracking, and the developer receives none of your data.
 - ThunderAI sends email content only to the AI service that you choose and configure. It sends it when you run a prompt, or when you have turned on an automatic feature (see "Automatic features").
 - Your settings, prompts and API keys are stored locally in your Thunderbird profile.
-- The developer does not sell, share or disclose your data to anyone.
+- The developer has no access to your data in any way.
 
 ## What data is sent
 
@@ -17,7 +17,8 @@ When a prompt runs, ThunderAI sends the AI service the prompt text together with
 
 - the body and subject of the email, or the text you selected;
 - email metadata such as the author, recipients and date, when the prompt uses them;
-- any additional text you type when a prompt asks for it, and the messages you write in the chat window.
+- any additional text you type when a prompt asks for it, and the messages you write in the chat window;
+- the text in your clipboard, for the prompt that creates a calendar event from it. ThunderAI reads the clipboard only when you run that prompt.
 
 What is sent depends on the prompt. You can view and edit every prompt in the add-on settings.
 
@@ -90,7 +91,7 @@ A feature runs only after you turn it on, and only for the accounts and with the
 Some emails are never sent:
 
 - drafts, templates, the outbox and sent messages are skipped;
-- for the spam filter, senders on the skip list or block list are decided locally, without asking the AI.
+- for the spam filter, senders on the skip list or block list, or in your address book when you turn on that option, are decided locally, without asking the AI. ThunderAI only reads your address books, never changes them, and does not send their contents to the AI service.
 
 How the data is handled depends on the service you connect to.
 
@@ -113,6 +114,10 @@ This data is never sent to the developer or to anyone else. You can delete it fr
 ## Permissions
 
 ThunderAI asks for access to websites (such as chatgpt.com, openai.com, anthropic.com, or any address for a custom server) only to reach the AI service you configured. These permissions are optional and are requested only when you choose an integration that needs them.
+
+ThunderAI always needs to read your messages and to write into the messages you compose. It asks for the other permissions only when you turn on a feature that needs them: changing and creating tags, moving spam, reading your address books, reading the clipboard.
+
+The full list of permissions, with what each one is used for: https://micz.it/thunderbird-addon-thunderai/permissions/
 
 ## Changes to this policy
 
