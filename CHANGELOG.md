@@ -3,6 +3,7 @@
 
 <h2>Version 5.3.1 - ??/??/2026</h2>
 <ul>
+  <li><i>[Ollama API, OpenAI Comp API]</i> <b>Breaking change:</b> data sent to another computer now always travels over an encrypted connection. A plain <i>http://</i> address of another computer (a LAN address, <i>*.local</i>, <i>0.0.0.0</i>…) is changed to <i>https://</i>, both in the saved settings and when you type it. You can no longer allow unencrypted servers, and the policy cannot either. Plain <i>http://</i> keeps working for a server on this computer (<i>localhost</i>, <i>127.0.0.1</i>, <i>[::1]</i>). If your server does not support HTTPS, put it behind a reverse proxy with TLS (such as Caddy or nginx), or reach it through <i>localhost</i> [<a href="https://github.com/micz/ThunderAI/issues/1062">#1062</a>].</li>
   <li>Markdown library updated.</li>
   <li>...</li>
 </ul>
