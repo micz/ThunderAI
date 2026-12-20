@@ -3855,6 +3855,12 @@
     "endpoint_insecure_note": {
         "message": "Conexión no cifrada (http://) a otro equipo: ThunderAI no permite enviar nada a este servidor. Usa una dirección https://. Si el servidor no admite HTTPS, colócalo detrás de un proxy inverso con TLS, o accede a él a través de localhost."
     },
+    "endpoint_upgraded_note": {
+        "message": "La dirección se ha cambiado a https://: ThunderAI solo permite enviar datos a otro equipo a través de una conexión cifrada. Si el servidor no admite HTTPS, colócalo detrás de un proxy inverso con TLS, o accede a él a través de localhost."
+    },
+    "endpoint_tls_hint": {
+        "message": "Si el servidor no admite HTTPS, colócalo detrás de un proxy inverso con TLS, o accede a él a través de localhost."
+    },
     "api_error_redirect": {
         "message": "El servidor ha respondido con una redirección que no se ha podido seguir: introduce directamente en la configuración la dirección final del servidor."
     },

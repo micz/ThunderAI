@@ -4090,6 +4090,12 @@
     "endpoint_insecure_note": {
         "message": "Unverschlüsselte Verbindung (http://) zu einem anderen Computer: ThunderAI erlaubt nicht, etwas an diesen Server zu senden. Verwenden Sie eine https://-Adresse. Wenn der Server kein HTTPS unterstützt, stellen Sie ihn hinter einen Reverse-Proxy mit TLS oder erreichen Sie ihn über localhost."
     },
+    "endpoint_upgraded_note": {
+        "message": "Die Adresse wurde in https:// geändert: ThunderAI erlaubt das Senden von Daten an einen anderen Computer nur über eine verschlüsselte Verbindung. Wenn der Server kein HTTPS unterstützt, stellen Sie ihn hinter einen Reverse-Proxy mit TLS oder erreichen Sie ihn über localhost."
+    },
+    "endpoint_tls_hint": {
+        "message": "Wenn der Server kein HTTPS unterstützt, stellen Sie ihn hinter einen Reverse-Proxy mit TLS oder erreichen Sie ihn über localhost."
+    },
     "api_error_redirect": {
         "message": "Der Server hat mit einer Weiterleitung geantwortet, der nicht gefolgt werden konnte: Geben Sie die endgültige Adresse des Servers direkt in den Einstellungen ein."
     },

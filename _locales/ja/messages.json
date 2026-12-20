@@ -3967,6 +3967,12 @@
     "endpoint_insecure_note": {
         "message": "別のコンピューターへの暗号化されていない接続（http://）：ThunderAIはこのサーバーへの送信を許可しません。https:// のアドレスを使用してください。サーバーがHTTPSに対応していない場合は、TLS対応のリバースプロキシの背後に置くか、localhost経由で接続してください。"
     },
+    "endpoint_upgraded_note": {
+        "message": "アドレスを https:// に変更しました：ThunderAIは、暗号化された接続でのみ別のコンピューターへのデータ送信を許可します。サーバーがHTTPSに対応していない場合は、TLS対応のリバースプロキシの背後に置くか、localhost経由で接続してください。"
+    },
+    "endpoint_tls_hint": {
+        "message": "サーバーがHTTPSに対応していない場合は、TLS対応のリバースプロキシの背後に置くか、localhost経由で接続してください。"
+    },
     "api_error_redirect": {
         "message": "サーバーがたどることのできないリダイレクトで応答しました。設定にサーバーの最終的なアドレスを直接入力してください。"
     },
