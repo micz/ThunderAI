@@ -4888,7 +4888,7 @@
     }
   },
   "endpoint_insecure_note": {
-    "message": "Unencrypted connection (http://) to another computer: ThunderAI sends nothing to this server. Use an https:// address. If the server does not support HTTPS, put it behind a reverse proxy with TLS (such as Caddy or nginx), or reach it through localhost.",
+    "message": "Unencrypted connection (http://) to another computer: ThunderAI does not allow to send anything to this server. Use an https:// address. If the server does not support HTTPS, put it behind a reverse proxy with TLS, or reach it through localhost.",
     "description": "Note under the server address field of a connection panel, shown while the address is a server on another computer reached over plain http://, which is never allowed (for instance a value saved by an older version). Keep 'https://', 'http://', 'localhost', 'TLS', 'Caddy' and 'nginx' as they are."
   },
   "endpoint_upgraded_note": {
