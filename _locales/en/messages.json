@@ -4892,7 +4892,7 @@
     "description": "Note under the server address field of a connection panel, shown while the address is a server on another computer reached over plain http://, which is never allowed (for instance a value saved by an older version). Keep 'https://', 'http://', 'localhost', 'TLS', 'Caddy' and 'nginx' as they are."
   },
   "endpoint_upgraded_note": {
-    "message": "The address was changed to https://: ThunderAI sends data to another computer only over an encrypted connection. If the server does not support HTTPS, put it behind a reverse proxy with TLS (such as Caddy or nginx), or reach it through localhost.",
+    "message": "The address was changed to https://: ThunderAI allows to send data to another computer only over an encrypted connection. If the server does not support HTTPS, put it behind a reverse proxy with TLS, or reach it through localhost.",
     "description": "Note under the server address field of a connection panel (Ollama, OpenAI Compatible), shown after the user entered a plain http:// address of another computer, which ThunderAI rewrote to https:// on its own. Keep 'https://', 'localhost', 'TLS', 'Caddy' and 'nginx' as they are."
   },
   "endpoint_tls_hint": {
