@@ -4080,7 +4080,7 @@
         "message": "Die Serveradresse enthält einen Benutzernamen oder ein Passwort. Zu Ihrer Sicherheit akzeptiert ThunderAI diese nicht in der Adresse: Entfernen Sie sie und verwenden Sie das Feld für den API-Schlüssel, falls der Server einen benötigt."
     },
     "endpoint_insecure_not_confirmed": {
-        "message": "An $origin$ wurde nichts gesendet: Dieser Server verwendet eine unverschlüsselte Verbindung (http://), die nicht zugelassen wurde. Um sie zuzulassen, öffnen Sie die ThunderAI-Einstellungen dieser Verbindung und klicken Sie auf \"Jetzt testen\" oder \"Liste aktualisieren\". Andernfalls verwenden Sie eine https://-Adresse.",
+        "message": "An $origin$ wurde nichts gesendet: ThunderAI erlaubt eine unverschlüsselte Verbindung (http://) nur zu einem Server auf diesem Computer (localhost). Ändern Sie die Adresse in den ThunderAI-Einstellungen auf https://. Wenn der Server kein HTTPS unterstützt, stellen Sie ihn hinter einen Reverse-Proxy mit TLS oder erreichen Sie ihn über localhost.",
         "placeholders": {
             "origin": {
                 "content": "$1"
@@ -4088,7 +4088,7 @@
         }
     },
     "endpoint_insecure_note": {
-        "message": "Unverschlüsselte Verbindung (http://) noch nicht zugelassen: ThunderAI sendet nichts an diesen Server, bis Sie sie zulassen. Klicken Sie auf \"Jetzt testen\" oder \"Liste aktualisieren\", um sie zuzulassen, oder verwenden Sie eine https://-Adresse."
+        "message": "Unverschlüsselte Verbindung (http://) zu einem anderen Computer: ThunderAI erlaubt nicht, etwas an diesen Server zu senden. Verwenden Sie eine https://-Adresse. Wenn der Server kein HTTPS unterstützt, stellen Sie ihn hinter einen Reverse-Proxy mit TLS oder erreichen Sie ihn über localhost."
     },
     "api_error_redirect": {
         "message": "Der Server hat mit einer Weiterleitung geantwortet, der nicht gefolgt werden konnte: Geben Sie die endgültige Adresse des Servers direkt in den Einstellungen ein."

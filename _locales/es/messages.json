@@ -3845,7 +3845,7 @@
         "message": "La dirección del servidor contiene un nombre de usuario o una contraseña. Por tu seguridad, ThunderAI no los acepta en la dirección: elimínalos y usa el campo de la clave API si el servidor la necesita."
     },
     "endpoint_insecure_not_confirmed": {
-        "message": "No se ha enviado nada a $origin$: este servidor usa una conexión no cifrada (http://) que no se ha permitido. Para permitirla, abre la configuración de ThunderAI de esta conexión y haz clic en \"Probar ahora\" o \"Actualizar lista\". Si no, usa una dirección https://.",
+        "message": "No se ha enviado nada a $origin$: ThunderAI solo permite usar una conexión no cifrada (http://) para un servidor en este equipo (localhost). Cambia la dirección en la configuración de ThunderAI a https://. Si el servidor no admite HTTPS, colócalo detrás de un proxy inverso con TLS, o accede a él a través de localhost.",
         "placeholders": {
             "origin": {
                 "content": "$1"
@@ -3853,7 +3853,7 @@
         }
     },
     "endpoint_insecure_note": {
-        "message": "Conexión no cifrada (http://) aún no permitida: ThunderAI no envía nada a este servidor hasta que la permitas. Haz clic en \"Probar ahora\" o \"Actualizar lista\" para permitirla, o usa una dirección https://."
+        "message": "Conexión no cifrada (http://) a otro equipo: ThunderAI no permite enviar nada a este servidor. Usa una dirección https://. Si el servidor no admite HTTPS, colócalo detrás de un proxy inverso con TLS, o accede a él a través de localhost."
     },
     "api_error_redirect": {
         "message": "El servidor ha respondido con una redirección que no se ha podido seguir: introduce directamente en la configuración la dirección final del servidor."
