@@ -4896,7 +4896,7 @@
     "description": "Note under the server address field of a connection panel (Ollama, OpenAI Compatible), shown after the user entered a plain http:// address of another computer, which ThunderAI rewrote to https:// on its own. Keep 'https://', 'localhost', 'TLS', 'Caddy' and 'nginx' as they are."
   },
   "endpoint_tls_hint": {
-    "message": "If the server does not support HTTPS, put it behind a reverse proxy with TLS (such as Caddy or nginx), or reach it through localhost.",
+    "message": "If the server does not support HTTPS, put it behind a reverse proxy with TLS, or reach it through localhost.",
     "description": "Added after connTest_error_network when the connection test of a custom API server (Ollama, OpenAI Compatible) on another computer over https:// could not reach it: the server may not speak HTTPS. Keep 'HTTPS', 'TLS', 'Caddy', 'nginx' and 'localhost' as they are."
   },
   "api_error_redirect": {
