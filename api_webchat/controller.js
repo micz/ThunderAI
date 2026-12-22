@@ -41,7 +41,7 @@ import {
     createProviderWorker,
     ProcessingWorker
 } from '../js/mzta-processing-worker.js';
-import { resolveEndpointAccess } from '../js/mzta-endpoint-approvals.js';
+import { resolveEndpointAccess } from '../js/mzta-endpoint-access.js';
 import { saveEndpointRedirect } from '../js/mzta-endpoint-redirects.js';
 import {
     isCredentialHeader,
@@ -197,14 +197,14 @@ if (worker) {
             }
         }
 
-        // A custom endpoint is checked before anything is sent to it [#1000]. This window
-        // is in front of the user, so an unencrypted remote server not yet confirmed is
-        // asked about here; refused, the window stays inert: no init, no ready message.
+        // A custom endpoint is checked before anything is sent to it [#1000, #1062]: an
+        // unusable address, or plain http:// to another machine, is refused and the window
+        // stays inert: no init, no ready message. Nothing is ever asked.
         // An empty host is left to the background's own check, which says so.
-        let endpointAccess = { ok: true, approvedOrigins: [] };
+        let endpointAccess = { ok: true };
         const endpointHost = prefs_api[`${integration_prefix}_host`];
         if (Object.prototype.hasOwnProperty.call(options_config, 'host') && (endpointHost ?? '').trim() !== '') {
-            endpointAccess = await resolveEndpointAccess(endpointHost, { ask: true });
+            endpointAccess = resolveEndpointAccess(endpointHost);
         }
 
         let i18nStrings = {};
@@ -301,7 +301,6 @@ if (worker) {
             // still extracts and debug-logs the usage, but emits nothing.
             chat_show_usage_data: show_usage,
             api_stream_idle_timeout: prefs_api.api_stream_idle_timeout,
-            approved_insecure_origins: endpointAccess.ok ? endpointAccess.approvedOrigins : [],
         };
 
         for (const key in options_config) {

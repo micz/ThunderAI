@@ -61,7 +61,6 @@ await w.send({
         open_responses_extra_body: '',
         open_responses_extra_headers: '',
     }, { do_debug: true, chat_show_usage_data: true, i18nStrings: { open_responses_api_request_failed: 'Open Responses API request failed' } }),
-    approved_insecure_origins: [],
 });
 
 const usageTokens = u => ({ input: u.input_tokens, output: u.output_tokens, total: u.total_tokens, cached: u.cached_input_tokens, reasoning: u.reasoning_tokens });

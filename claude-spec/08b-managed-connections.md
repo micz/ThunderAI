@@ -157,10 +157,15 @@ still applies.
   | `*_top_p` | `''` or a number from 0 to 1 |
   | `chatgpt_max_output_tokens`, `open_responses_max_output_tokens` | `0` (not set) or at least 16 |
 
-  A policy host on plain `http:` to another machine is accepted, and counts as approved: its
-  origin is in `getApprovedInsecureOrigins()`, so the user is never asked about it (see
+  A policy host gets no exemption from the encryption rule [#1062]: plain `http:` to another
+  machine is **upgraded** to `https:` (only the scheme changes) by `upgradePolicyHost()`, before the
+  rules above, with a warning naming the field, the value read (credentials masked) and how to
+  reach a server that does not speak TLS (see
   [04-api-integrations.md "Custom endpoint policy"](04-api-integrations.md#custom-endpoint-policy)).
-  The same goes for a global `*_host` and for the `*_host` of an organization prompt.
+  Upgraded rather than refused, so the fleet keeps the server the policy names. The same goes for a
+  global `*_host` (in pass 2, after `normalizeLegacyConnectionValue()`) and for the `ollama_host` /
+  `openai_comp_host` of an organization prompt (`validateOrgPrompts()`, whose fields are otherwise
+  not validated). Plain `http:` to a loopback host is kept as it is.
 
   The settings UI enforces none of these; it saves what is typed and the request builders
   cope. A user's typo breaks that user's feature. A policy typo breaks it for the whole fleet,

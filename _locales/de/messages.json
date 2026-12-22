@@ -4079,16 +4079,8 @@
     "endpoint_error_credentials": {
         "message": "Die Serveradresse enthält einen Benutzernamen oder ein Passwort. Zu Ihrer Sicherheit akzeptiert ThunderAI diese nicht in der Adresse: Entfernen Sie sie und verwenden Sie das Feld für den API-Schlüssel, falls der Server einen benötigt."
     },
-    "endpoint_insecure_confirm": {
-        "message": "Der Server $origin$ verwendet eine unverschlüsselte Verbindung (http://).\n\nDer Inhalt Ihrer E-Mails und Ihr API-Schlüssel würden als Klartext über das Netzwerk übertragen: Jeder im Netzwerk zwischen Ihnen und dem Server könnte sie lesen oder verändern. Verwenden Sie https://, wann immer der Server es unterstützt.\n\nMöchten Sie die unverschlüsselte Verbindung zu diesem Server trotzdem zulassen?",
-        "placeholders": {
-            "origin": {
-                "content": "$1"
-            }
-        }
-    },
     "endpoint_insecure_not_confirmed": {
-        "message": "An $origin$ wurde nichts gesendet: Dieser Server verwendet eine unverschlüsselte Verbindung (http://), die nicht zugelassen wurde. Um sie zuzulassen, öffnen Sie die ThunderAI-Einstellungen dieser Verbindung und klicken Sie auf \"Jetzt testen\" oder \"Liste aktualisieren\". Andernfalls verwenden Sie eine https://-Adresse.",
+        "message": "An $origin$ wurde nichts gesendet: ThunderAI erlaubt eine unverschlüsselte Verbindung (http://) nur zu einem Server auf diesem Computer (localhost). Ändern Sie die Adresse in den ThunderAI-Einstellungen auf https://. Wenn der Server kein HTTPS unterstützt, stellen Sie ihn hinter einen Reverse-Proxy mit TLS oder erreichen Sie ihn über localhost.",
         "placeholders": {
             "origin": {
                 "content": "$1"
@@ -4096,7 +4088,13 @@
         }
     },
     "endpoint_insecure_note": {
-        "message": "Unverschlüsselte Verbindung (http://) noch nicht zugelassen: ThunderAI sendet nichts an diesen Server, bis Sie sie zulassen. Klicken Sie auf \"Jetzt testen\" oder \"Liste aktualisieren\", um sie zuzulassen, oder verwenden Sie eine https://-Adresse."
+        "message": "Unverschlüsselte Verbindung (http://) zu einem anderen Computer: ThunderAI erlaubt nicht, etwas an diesen Server zu senden. Verwenden Sie eine https://-Adresse. Wenn der Server kein HTTPS unterstützt, stellen Sie ihn hinter einen Reverse-Proxy mit TLS oder erreichen Sie ihn über localhost."
+    },
+    "endpoint_upgraded_note": {
+        "message": "Die Adresse wurde in https:// geändert: ThunderAI erlaubt das Senden von Daten an einen anderen Computer nur über eine verschlüsselte Verbindung. Wenn der Server kein HTTPS unterstützt, stellen Sie ihn hinter einen Reverse-Proxy mit TLS oder erreichen Sie ihn über localhost."
+    },
+    "endpoint_tls_hint": {
+        "message": "Wenn der Server kein HTTPS unterstützt, stellen Sie ihn hinter einen Reverse-Proxy mit TLS oder erreichen Sie ihn über localhost."
     },
     "api_error_redirect": {
         "message": "Der Server hat mit einer Weiterleitung geantwortet, der nicht gefolgt werden konnte: Geben Sie die endgültige Adresse des Servers direkt in den Einstellungen ein."
@@ -4127,18 +4125,6 @@
                 "content": "$1"
             }
         }
-    },
-    "prefs_insecure_origins_title": {
-        "message": "Zugelassene unverschlüsselte Server"
-    },
-    "prefs_insecure_origins_info": {
-        "message": "Server, die Sie über eine unverschlüsselte Verbindung (http://) zugelassen haben. Entfernen Sie einen, um bei der nächsten Verwendung erneut gefragt zu werden."
-    },
-    "prefs_insecure_origins_empty": {
-        "message": "Keine"
-    },
-    "prefs_insecure_origins_remove": {
-        "message": "Entfernen"
     },
     "placeholder_calendar_categories": {
         "message": "Vorhandene Thunderbird-Kalenderkategorien (JSON-Array; [] wenn Sparks nicht verfügbar ist)"

@@ -4962,18 +4962,9 @@
     "message": "The server address contains a user name or password. For your security ThunderAI does not accept them in the address: remove them, and use the API key field if the server needs one.",
     "description": "Error for a custom API server address (Ollama, OpenAI Compatible) with credentials in it, such as https://user:password@host/. Shown in the same places as endpoint_error_invalid; nothing was sent."
   },
-  "endpoint_insecure_confirm": {
-    "message": "The server $origin$ uses an unencrypted connection (http://).\n\nThe content of your emails and your API key would travel over the network as plain text: anyone on the network between you and the server could read or change them. Use https:// whenever the server supports it.\n\nDo you want to allow the unencrypted connection to this server anyway?",
-    "description": "Confirmation dialog shown once per server, when a custom API server (Ollama, OpenAI Compatible) on another computer is reached over plain http://. $origin$ is the server, e.g. 'http://192.168.1.10:11434'. Keep the line breaks.",
-    "placeholders": {
-        "origin": {
-            "content": "$1"
-        }
-    }
-  },
   "endpoint_insecure_not_confirmed": {
-    "message": "Nothing was sent to $origin$: this server uses an unencrypted connection (http://) that has not been allowed. To allow it, open the ThunderAI settings of this connection and click \"Test now\" or \"Update list\". Otherwise use an https:// address.",
-    "description": "Error when a request to a custom API server over plain http:// was blocked because the user has not allowed that server yet (or declined). Shown in the API chat window, for the automatic features and in the connection test. $origin$ is the server, e.g. 'http://192.168.1.10:11434'. \"Test now\" and \"Update list\" must match connTest_link_test and Models_Fetch.",
+    "message": "Nothing was sent to $origin$: ThunderAI allows to use an unencrypted connection (http://) only for a server on this computer (localhost). Change the address in the ThunderAI settings to https://. If the server does not support HTTPS, put it behind a reverse proxy with TLS, or reach it through localhost.",
+    "description": "Error when a request to a custom API server (Ollama, OpenAI Compatible) on another computer over plain http:// was blocked: plain http:// is only allowed to this computer. Shown in the API chat window, for the automatic features, in the connection test and next to the Update list button. $origin$ is the server, e.g. 'http://192.168.1.10:11434'. Keep 'https://', 'http://', 'localhost', 'TLS', 'Caddy' and 'nginx' as they are.",
     "placeholders": {
         "origin": {
             "content": "$1"
@@ -4981,8 +4972,16 @@
     }
   },
   "endpoint_insecure_note": {
-    "message": "Unencrypted connection (http://) not allowed yet: ThunderAI sends nothing to this server until you allow it. Click \"Test now\" or \"Update list\" to allow it, or use an https:// address.",
-    "description": "Note under the server address field of a connection panel, shown while the address is a server on another computer reached over plain http:// that the user has not allowed (never asked, or declined). \"Test now\" and \"Update list\" must match connTest_link_test and Models_Fetch."
+    "message": "Unencrypted connection (http://) to another computer: ThunderAI does not allow to send anything to this server. Use an https:// address. If the server does not support HTTPS, put it behind a reverse proxy with TLS, or reach it through localhost.",
+    "description": "Note under the server address field of a connection panel, shown while the address is a server on another computer reached over plain http://, which is never allowed (for instance a value saved by an older version). Keep 'https://', 'http://', 'localhost', 'TLS', 'Caddy' and 'nginx' as they are."
+  },
+  "endpoint_upgraded_note": {
+    "message": "The address was changed to https://: ThunderAI allows to send data to another computer only over an encrypted connection. If the server does not support HTTPS, put it behind a reverse proxy with TLS, or reach it through localhost.",
+    "description": "Note under the server address field of a connection panel (Ollama, OpenAI Compatible), shown after the user entered a plain http:// address of another computer, which ThunderAI rewrote to https:// on its own. Keep 'https://', 'localhost', 'TLS', 'Caddy' and 'nginx' as they are."
+  },
+  "endpoint_tls_hint": {
+    "message": "If the server does not support HTTPS, put it behind a reverse proxy with TLS, or reach it through localhost.",
+    "description": "Added after connTest_error_network when the connection test of a custom API server (Ollama, OpenAI Compatible) on another computer over https:// could not reach it: the server may not speak HTTPS. Keep 'HTTPS', 'TLS', 'Caddy', 'nginx' and 'localhost' as they are."
   },
   "api_error_redirect": {
     "message": "The server answered with a redirect that could not be followed: enter the final address of the server directly in the settings.",
@@ -5018,22 +5017,6 @@
             "content": "$1"
         }
     }
-  },
-  "prefs_insecure_origins_title": {
-    "message": "Allowed unencrypted servers",
-    "description": "Options page, advanced section: title of the list of custom API servers the user allowed to reach over plain http://."
-  },
-  "prefs_insecure_origins_info": {
-    "message": "Servers you allowed to be reached over an unencrypted connection (http://). Remove one to be asked again the next time it is used.",
-    "description": "Options page, advanced section: explanation under prefs_insecure_origins_title."
-  },
-  "prefs_insecure_origins_empty": {
-    "message": "None",
-    "description": "Options page, advanced section: shown in the list of allowed unencrypted servers when it is empty."
-  },
-  "prefs_insecure_origins_remove": {
-    "message": "Remove",
-    "description": "Options page, advanced section: button next to an allowed unencrypted server, which withdraws the permission."
   },
   "placeholder_calendar_categories": {
     "message": "Existing Thunderbird calendar categories (JSON array; [] when Sparks is unavailable)",

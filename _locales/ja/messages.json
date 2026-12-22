@@ -3956,16 +3956,8 @@
     "endpoint_error_credentials": {
         "message": "サーバーアドレスにユーザー名またはパスワードが含まれています。セキュリティのため、ThunderAIはアドレス内の認証情報を受け付けません。削除し、サーバーで必要な場合はAPIキーの欄を使用してください。"
     },
-    "endpoint_insecure_confirm": {
-        "message": "サーバー $origin$ は暗号化されていない接続（http://）を使用しています。\n\nメールの内容とAPIキーは平文のままネットワーク上を送信されるため、あなたとサーバーの間のネットワーク上の誰でもそれらを読み取ったり改ざんしたりできます。サーバーが対応している場合は、常に https:// を使用してください。\n\nそれでもこのサーバーへの暗号化されていない接続を許可しますか？",
-        "placeholders": {
-            "origin": {
-                "content": "$1"
-            }
-        }
-    },
     "endpoint_insecure_not_confirmed": {
-        "message": "$origin$ には何も送信されませんでした。このサーバーは許可されていない暗号化されていない接続（http://）を使用しています。許可するには、この接続のThunderAI設定を開いて「今すぐテスト」または「リストを更新」をクリックしてください。または https:// のアドレスを使用してください。",
+        "message": "$origin$ には何も送信されませんでした。ThunderAIでは、暗号化されていない接続（http://）はこのコンピューター上のサーバー（localhost）に対してのみ使用できます。ThunderAI設定でアドレスを https:// に変更してください。サーバーがHTTPSに対応していない場合は、TLS対応のリバースプロキシの背後に置くか、localhost経由で接続してください。",
         "placeholders": {
             "origin": {
                 "content": "$1"
@@ -3973,7 +3965,13 @@
         }
     },
     "endpoint_insecure_note": {
-        "message": "暗号化されていない接続（http://）はまだ許可されていません。許可するまで、ThunderAIはこのサーバーに何も送信しません。許可するには「今すぐテスト」または「リストを更新」をクリックするか、https:// のアドレスを使用してください。"
+        "message": "別のコンピューターへの暗号化されていない接続（http://）：ThunderAIはこのサーバーへの送信を許可しません。https:// のアドレスを使用してください。サーバーがHTTPSに対応していない場合は、TLS対応のリバースプロキシの背後に置くか、localhost経由で接続してください。"
+    },
+    "endpoint_upgraded_note": {
+        "message": "アドレスを https:// に変更しました：ThunderAIは、暗号化された接続でのみ別のコンピューターへのデータ送信を許可します。サーバーがHTTPSに対応していない場合は、TLS対応のリバースプロキシの背後に置くか、localhost経由で接続してください。"
+    },
+    "endpoint_tls_hint": {
+        "message": "サーバーがHTTPSに対応していない場合は、TLS対応のリバースプロキシの背後に置くか、localhost経由で接続してください。"
     },
     "api_error_redirect": {
         "message": "サーバーがたどることのできないリダイレクトで応答しました。設定にサーバーの最終的なアドレスを直接入力してください。"
@@ -4004,18 +4002,6 @@
                 "content": "$1"
             }
         }
-    },
-    "prefs_insecure_origins_title": {
-        "message": "許可された暗号化されていないサーバー"
-    },
-    "prefs_insecure_origins_info": {
-        "message": "暗号化されていない接続（http://）での接続を許可したサーバーです。削除すると、次回使用時に再度確認されます。"
-    },
-    "prefs_insecure_origins_empty": {
-        "message": "なし"
-    },
-    "prefs_insecure_origins_remove": {
-        "message": "削除"
     },
     "placeholder_calendar_categories": {
         "message": "既存の Thunderbird カレンダーカテゴリー（JSON 配列。Sparks が利用できない場合は []）"

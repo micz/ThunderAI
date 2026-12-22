@@ -3967,16 +3967,8 @@
     "endpoint_error_credentials": {
         "message": "L'indirizzo del server contiene un nome utente o una password. Per la tua sicurezza ThunderAI non li accetta nell'indirizzo: rimuovili e usa il campo della chiave API se il server ne richiede una."
     },
-    "endpoint_insecure_confirm": {
-        "message": "Il server $origin$ usa una connessione non cifrata (http://).\n\nIl contenuto delle tue email e la tua chiave API viaggerebbero in rete come testo in chiaro: chiunque si trovi sulla rete tra te e il server potrebbe leggerli o modificarli. Usa https:// ogni volta che il server lo supporta.\n\nVuoi consentire comunque la connessione non cifrata a questo server?",
-        "placeholders": {
-            "origin": {
-                "content": "$1"
-            }
-        }
-    },
     "endpoint_insecure_not_confirmed": {
-        "message": "Non è stato inviato nulla a $origin$: questo server usa una connessione non cifrata (http://) che non è stata consentita. Per consentirla, apri le impostazioni di ThunderAI di questa connessione e fai clic su \"Prova ora\" o \"Aggiorna elenco\". Altrimenti usa un indirizzo https://.",
+        "message": "Non è stato inviato nulla a $origin$: ThunderAI consente di utilizzare una connessione non cifrata (http://) solo per un server su questo computer (localhost). Modifica l'indirizzo nelle impostazioni di ThunderAI in https://. Se il server non supporta HTTPS, mettilo dietro un reverse proxy con TLS oppure raggiungilo tramite localhost.",
         "placeholders": {
             "origin": {
                 "content": "$1"
@@ -3984,7 +3976,7 @@
         }
     },
     "endpoint_insecure_note": {
-        "message": "Connessione non cifrata (http://) non ancora consentita: ThunderAI non invia nulla a questo server finché non la consenti. Fai clic su \"Prova ora\" o \"Aggiorna elenco\" per consentirla, oppure usa un indirizzo https://."
+        "message": "Connessione non cifrata (http://) verso un altro computer: ThunderAI non consente di inviare dati a questo server. Usa un indirizzo https://. Se il server non supporta HTTPS, mettilo dietro un reverse proxy con TLS oppure raggiungilo tramite localhost."
     },
     "api_error_redirect": {
         "message": "Il server ha risposto con un reindirizzamento che non è stato possibile seguire: inserisci direttamente nelle impostazioni l'indirizzo finale del server."
@@ -4015,18 +4007,6 @@
                 "content": "$1"
             }
         }
-    },
-    "prefs_insecure_origins_title": {
-        "message": "Server non cifrati consentiti"
-    },
-    "prefs_insecure_origins_info": {
-        "message": "Server che hai consentito di raggiungere tramite una connessione non cifrata (http://). Rimuovine uno per ricevere di nuovo la richiesta la prossima volta che viene usato."
-    },
-    "prefs_insecure_origins_empty": {
-        "message": "Nessuno"
-    },
-    "prefs_insecure_origins_remove": {
-        "message": "Rimuovi"
     },
     "placeholder_calendar_categories": {
         "message": "Categorie esistenti del calendario di Thunderbird (array JSON; [] quando Sparks non è disponibile)"
@@ -4081,5 +4061,11 @@
     },
     "translate_error_no_message_id": {
         "message": "Non è stato possibile leggere il messaggio: la traduzione sarebbe stata generata solo dall'oggetto."
+    },
+    "endpoint_upgraded_note": {
+        "message": "L'indirizzo è stato modificato in https://: ThunderAI consente di inviare dati a un altro computer solo tramite una connessione cifrata. Se il server non supporta HTTPS, mettilo dietro un reverse proxy con TLS oppure raggiungilo tramite localhost."
+    },
+    "endpoint_tls_hint": {
+        "message": "Se il server non supporta HTTPS, mettilo dietro un reverse proxy con TLS oppure raggiungilo tramite localhost."
     }
 }

@@ -60,7 +60,6 @@ const wire = events => events.map(e => sse(e, e.type)).join('');
 await w.send({
     ...initMessage({ open_responses_host: HOST, open_responses_api_key: 'sk-or-FAKE-0000', open_responses_model: 'openai/gpt-5.5', open_responses_store: false },
         { chat_show_usage_data: false, i18nStrings: { open_responses_api_request_failed: FAILED, error_connection_interrupted: INTERRUPTED, error_stream_idle_timeout: IDLE } }),
-    approved_insecure_origins: [],
 });
 
 const errorOf = t => t.posted().filter(m => m.type === 'error');
@@ -178,19 +177,17 @@ k.test('redirect-failed', 'a followed redirect ending in a 405: endpoint_redirec
     assert.equal(err.rateLimited, false);
 });
 
-k.test('endpoint-refused', 'an unencrypted remote host not approved: nothing is sent, one error', async () => {
+k.test('endpoint-refused', 'plain http to a remote host: nothing is sent, one error', async () => {
     const w2 = w;   // the same instance: re-initialised on a refused endpoint, then back
     await w2.send({ ...initMessage({ open_responses_host: 'http://llm.example.test:8000', open_responses_model: 'm' },
-        { chat_show_usage_data: false, i18nStrings: { open_responses_api_request_failed: FAILED, error_connection_interrupted: INTERRUPTED, error_stream_idle_timeout: IDLE } }),
-        approved_insecure_origins: [] });
+        { chat_show_usage_data: false, i18nStrings: { open_responses_api_request_failed: FAILED, error_connection_interrupted: INTERRUPTED, error_stream_idle_timeout: IDLE } }) });
     const turn = startTurn(w2, 'q');
     await assert.rejects(turn.done);
     assert.equal(net.calls.length, 0, 'no request');
     const [err] = errorOf(turn);
     assert.match(err.payload, /Open Responses API request not sent/);
     await w2.send({ ...initMessage({ open_responses_host: HOST, open_responses_api_key: 'sk-or-FAKE-0000', open_responses_model: 'openai/gpt-5.5', open_responses_store: false },
-        { chat_show_usage_data: false, i18nStrings: { open_responses_api_request_failed: FAILED, error_connection_interrupted: INTERRUPTED, error_stream_idle_timeout: IDLE } }),
-        approved_insecure_origins: [] });
+        { chat_show_usage_data: false, i18nStrings: { open_responses_api_request_failed: FAILED, error_connection_interrupted: INTERRUPTED, error_stream_idle_timeout: IDLE } }) });
 });
 
 k.test('response-failed', 'response.failed (spec: the error on response.error): one error with its message, no tokensDone', async () => {

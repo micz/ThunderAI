@@ -1101,25 +1101,35 @@ host permission through the test is often what makes `/api/show` reachable in th
 
 The address of the three custom endpoints (`{prefix}ollama_host`, `{prefix}openai_comp_host`, `{prefix}open_responses_host`) follows
 the rules of [04-api-integrations.md "Custom endpoint policy"](04-api-integrations.md#custom-endpoint-policy)
-[#1000]. Each host field has two notes under it, in every panel `injectConnectionUI()` builds
+[#1000, #1062]. Each host field has two notes under it, in every panel `injectConnectionUI()` builds
 (options page, feature pages, custom prompts, setup wizard). The three integrations are
 `ENDPOINT_INTEGRATIONS`.
 
+- **The upgrade to `https://`** (`upgradeEndpointField()`): when the field is left (`change`), a
+  plain `http://` address of another machine is rewritten to `https://` with
+  `upgradeInsecureEndpoint()` (only the scheme changes; a loopback `http://` address, an `https://`
+  one, another scheme and an unusable value are kept as typed). The listener is registered on
+  `document` in the **capture phase**, so it runs before every listener of the field itself: the
+  page saves the upgraded value on its own `change` (options page, feature pages), or reads it later
+  (custom prompts, setup wizard), and the notes below read it too. The field remembers the value it
+  was upgraded to (`endpointHostUpgraded`, by field id); every `change` starts afresh, so an
+  `https://` address typed as such is no upgrade, and neither is a value set by code since. A field
+  the policy locked (`data-mzta-managed="1"`) is never touched: the policy's hosts are upgraded when
+  the policy is read ([08b-managed-connections.md](08b-managed-connections.md)).
 - **The red note** (`#{prefix}{integration}_host_endpoint_note`, `.endpoint_note`, `[hidden]` when
   empty), filled by `checkEndpointField(modelId_prefix, integration)`: a non-empty address goes
-  through `resolveEndpointAccess(host)` **without `ask`**, so the field never shows a dialog. When the
-  address cannot be used the note says why: the localized `endpoint_error_*` message, or
-  `endpoint_insecure_note` for an unencrypted server on another machine not yet allowed. It runs:
+  through `resolveEndpointAccess(host)`, which never asks anything. When the address cannot be used
+  the note says why: the localized `endpoint_error_*` message, or `endpoint_insecure_note` for plain
+  `http://` to another machine (a value saved by an older version before the start-up migration ran,
+  or one set by code). Right after an upgrade, the same element shows `endpoint_upgraded_note` in
+  amber (the `endpoint_note_warning` class) while the field holds the upgraded value. It runs:
   - at page load, for the restored values: `updateEndpointNotes(modelId_prefix)`, called by
     `updateWarnings()` (options page, feature pages, custom prompts when a prompt is loaded into
-    the form) and by the setup wizard after its `restoreOptions()`. A user with a remote `http:`
-    Ollama not yet allowed sees the note at once;
-  - on `change` of the field;
-  - on every `storage.local` change of `_approved_insecure_origins`, so the note goes away as soon
-    as the user allows the server with "Test now" or "Update list" (here or on another page).
+    the form) and by the setup wizard after its `restoreOptions()`;
+  - on `change` of the field, after the upgrade.
 
-  Saving is never blocked; the requests are. A field the policy locked (`data-mzta-managed="1"`) is
-  skipped: its host is approved without asking.
+  Saving is never blocked; the requests are. A field the policy locked is skipped: its host was
+  checked when the policy was read.
 - **The amber note** (`#{prefix}{integration}_host_redirect_note`, `.endpoint_note.endpoint_note_warning`,
   the `--warnColor` of `mzta-design.css`), filled by `showEndpointRedirectNote()` from the stored
   redirect of the address in the field (`getEndpointRedirect()`, see
@@ -1139,16 +1149,17 @@ the rules of [04-api-integrations.md "Custom endpoint policy"](04-api-integratio
   (`clearEndpointRedirect()`, the value the field held when its notes were last filled) and hides
   the note; the storage change then shows the entry of the new address, if it has one. An address
   that only gained or lost spaces or trailing slashes is the same host, and keeps both. No buttons.
-- **"Test now" and "Update list"** check the address with `resolveEndpointAccess(host, {ask: true})`
-  before anything is sent: an unencrypted server on another machine not yet allowed gets the
-  `endpoint_insecure_confirm` dialog, once per origin. "Test now" asks it after the host permission:
+- **"Test now" and "Update list"** check the address with `resolveEndpointAccess(host)` before
+  anything is sent, and never ask anything: plain `http://` to another machine is refused like any
+  unusable address. "Test now" checks it before the host permission, synchronously:
   `permissions.request()` is only allowed from a user input handler, so it must be the first `await`
-  of the click, before anything reads the storage; an unusable address (not a URL, credentials in
-  it) is refused before it with the synchronous `parseEndpoint()`, so it asks for nothing. Refused, their own error shows the message,
-  and nothing is sent. An empty host keeps its previous behaviour (the disabled button; the
+  of the click, before anything reads the storage; a refused address therefore asks for nothing.
+  Refused, their own error shows the message, and nothing is sent. When the test cannot reach an
+  `https://` server on another machine, `endpoint_tls_hint` follows `connTest_error_network`: the
+  server may not speak TLS. An empty host keeps its previous behaviour (the disabled button; the
   connection test's permission error). After the request, both save its redirect outcome.
-- **The Ollama capability probe** never asks: an unencrypted server not yet allowed is simply not
-  probed, like an unreachable one. It saves its redirect outcome too.
+- **The Ollama capability probe** never asks: plain `http://` to another machine is refused by the
+  class, and the panel degrades like an unreachable server. It saves its redirect outcome too.
 
 ### Connection Settings Panel — "Update list" Model Fetch Buttons
 
@@ -1883,14 +1894,6 @@ its `#no_privacy` notice), `do_debug`, the allowed unencrypted servers and the s
   migration flag), `#message_storage_migrating` (`storage_migration_in_progress`) is shown under it;
   after a failed attempt (the flag `'failed'`), `#message_storage_migration_failed`
   (`storage_migration_failed`) instead.
-- **Allowed unencrypted servers.** `#insecure_origins_list` lists the user's own approvals
-  (`getUserApprovedInsecureOrigins()`, see
-  [04-api-integrations.md "Custom endpoint policy"](04-api-integrations.md#custom-endpoint-policy)),
-  one origin per line with a "Remove" button (`revokeInsecureOrigin()`), or
-  `prefs_insecure_origins_empty`. Removed, the next request to that server is blocked until it is
-  allowed again. The hosts the policy sets are not listed: they are never asked about. The list is
-  rendered at load and again on every `storage.local` change of `_approved_insecure_origins`, so an
-  approval given in the connection panel of the same page shows at once.
 
 ### Owl for Exchange Warning (`#owl_warning`)
 
@@ -2108,10 +2111,9 @@ case for nearly every user and is swallowed silently.
   enumerated (`get(null)`) only by the move of the legacy records (once per add-on version), by
   `taStorage.clear()` / `clearAllRecords()` and by `taStorage.reconcileWithMirror()`; the one-shot
   `migratePrefsToLocal()` read runs before the marker exists and only tests key presence.
-- **The approved unencrypted servers** (`_approved_insecure_origins` in `storage.local`, see
-  [04-api-integrations.md "Custom endpoint policy"](04-api-integrations.md#custom-endpoint-policy))
-  are not a preference: no `prefs_default` entry, no policy key, read and written only by
-  `js/mzta-endpoint-approvals.js`. The leading underscore keeps it out of every preference scan.
+- **`_approved_insecure_origins`**, the approved unencrypted servers of versions before #1062, is
+  no longer read or written: `migrateInsecureEndpoints()` removes it at start-up (see
+  [04-api-integrations.md "Custom endpoint policy"](04-api-integrations.md#custom-endpoint-policy)).
 - **The redirects of the custom endpoints** (`_endpoint_redirects` in `storage.local`, see
   [04-api-integrations.md "Redirects"](04-api-integrations.md#redirects)) are not a preference
   either: one entry per configured host, read and written only by `js/mzta-endpoint-redirects.js`,

@@ -28,7 +28,7 @@ import { mztaPrefs } from './mzta-prefs.js';
      createProviderWorker,
      ProcessingWorker
  } from './mzta-processing-worker.js';
- import { resolveEndpointAccess } from './mzta-endpoint-approvals.js';
+ import { resolveEndpointAccess } from './mzta-endpoint-access.js';
  import { saveEndpointRedirect } from './mzta-endpoint-redirects.js';
 
  // Fallback timeout (ms) for a special command if the special_command_timeout
@@ -203,18 +203,16 @@ import { mztaPrefs } from './mzta-prefs.js';
             workerInitMessage[prefKey] = value;
         }
 
-        // A custom endpoint is checked before the worker exists [#1000]. Nobody may be
-        // looking (the automatic processing of incoming mail), so nothing is asked here:
-        // an unencrypted server not yet confirmed fails like a missing setting, and the
-        // message sends the user to the settings, where the confirmation is asked.
+        // A custom endpoint is checked before the worker exists [#1000, #1062]: an unusable
+        // address, or plain http:// to another machine, fails like a missing setting, and
+        // the message tells the user what to change in the settings.
         if (Object.prototype.hasOwnProperty.call(options_config, 'host')) {
-            const access = await resolveEndpointAccess(workerInitMessage[`${integration}_host`]);
+            const access = resolveEndpointAccess(workerInitMessage[`${integration}_host`]);
             if (!access.ok) {
                 const err = new Error(access.message);
                 err.isConfigError = true;
                 throw err;
             }
-            workerInitMessage.approved_insecure_origins = access.approvedOrigins;
         }
 
         this.worker = await createProviderWorker(new URL(this.worker_path, import.meta.url), {

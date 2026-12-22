@@ -35,7 +35,7 @@ const OVERRIDE_KEY = /^(api_type|(chatgpt|ollama|openai_comp|google_gemini|anthr
 const overrideOf = p => Object.fromEntries(Object.entries(p).filter(([k]) => OVERRIDE_KEY.test(k)));
 const SECRETS = ['sk-org-SECRET-spam', 'sk-ant-org-SECRET-sum'];
 const POLICY_VALUES = ['https://ai-gateway.example.org', 'gpt-4o-mini', 'claude-org-sum', 'llama-org',
-                       'http://ollama.example.org:11434'];
+                       'https://ollama.example.org:11434'];
 
 let ctx;
 

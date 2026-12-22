@@ -4055,16 +4055,8 @@
     "endpoint_error_credentials": {
         "message": "L'adresse du serveur contient un nom d'utilisateur ou un mot de passe. Pour votre sécurité, ThunderAI ne les accepte pas dans l'adresse : supprimez-les, et utilisez le champ de la clé API si le serveur en a besoin."
     },
-    "endpoint_insecure_confirm": {
-        "message": "Le serveur $origin$ utilise une connexion non chiffrée (http://).\n\nLe contenu de vos e-mails et votre clé API circuleraient sur le réseau en clair : n'importe qui sur le réseau entre vous et le serveur pourrait les lire ou les modifier. Utilisez https:// chaque fois que le serveur le prend en charge.\n\nVoulez-vous quand même autoriser la connexion non chiffrée à ce serveur ?",
-        "placeholders": {
-            "origin": {
-                "content": "$1"
-            }
-        }
-    },
     "endpoint_insecure_not_confirmed": {
-        "message": "Rien n'a été envoyé à $origin$ : ce serveur utilise une connexion non chiffrée (http://) qui n'a pas été autorisée. Pour l'autoriser, ouvrez les paramètres ThunderAI de cette connexion et cliquez sur « Tester maintenant » ou « Mettre à jour la liste ». Sinon, utilisez une adresse https://.",
+        "message": "Rien n'a été envoyé à $origin$ : ThunderAI n'autorise une connexion non chiffrée (http://) que pour un serveur sur cet ordinateur (localhost). Remplacez l'adresse par https:// dans les paramètres ThunderAI. Si le serveur ne prend pas en charge HTTPS, placez-le derrière un proxy inverse avec TLS, ou accédez-y via localhost.",
         "placeholders": {
             "origin": {
                 "content": "$1"
@@ -4072,7 +4064,13 @@
         }
     },
     "endpoint_insecure_note": {
-        "message": "Connexion non chiffrée (http://) pas encore autorisée : ThunderAI n'envoie rien à ce serveur tant que vous ne l'avez pas autorisée. Cliquez sur « Tester maintenant » ou « Mettre à jour la liste » pour l'autoriser, ou utilisez une adresse https://."
+        "message": "Connexion non chiffrée (http://) vers un autre ordinateur : ThunderAI n'autorise l'envoi d'aucune donnée à ce serveur. Utilisez une adresse https://. Si le serveur ne prend pas en charge HTTPS, placez-le derrière un proxy inverse avec TLS, ou accédez-y via localhost."
+    },
+    "endpoint_upgraded_note": {
+        "message": "L'adresse a été changée en https:// : ThunderAI n'autorise l'envoi de données vers un autre ordinateur que via une connexion chiffrée. Si le serveur ne prend pas en charge HTTPS, placez-le derrière un proxy inverse avec TLS, ou accédez-y via localhost."
+    },
+    "endpoint_tls_hint": {
+        "message": "Si le serveur ne prend pas en charge HTTPS, placez-le derrière un proxy inverse avec TLS, ou accédez-y via localhost."
     },
     "api_error_redirect": {
         "message": "Le serveur a répondu par une redirection qui n'a pas pu être suivie : saisissez directement l'adresse finale du serveur dans les paramètres."
@@ -4103,18 +4101,6 @@
                 "content": "$1"
             }
         }
-    },
-    "prefs_insecure_origins_title": {
-        "message": "Serveurs non chiffrés autorisés"
-    },
-    "prefs_insecure_origins_info": {
-        "message": "Serveurs que vous avez autorisés à être joints par une connexion non chiffrée (http://). Retirez-en un pour que la question vous soit de nouveau posée lors de sa prochaine utilisation."
-    },
-    "prefs_insecure_origins_empty": {
-        "message": "Aucun"
-    },
-    "prefs_insecure_origins_remove": {
-        "message": "Retirer"
     },
     "placeholder_calendar_categories": {
         "message": "Catégories d'agenda existantes de Thunderbird (tableau JSON ; [] lorsque Sparks n'est pas disponible)"

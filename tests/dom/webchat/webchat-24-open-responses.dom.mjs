@@ -1,10 +1,10 @@
-// The chat window of an Open Responses connection [#1059], on a local server not encrypted that the
-// user allowed, with instructions, the store option and extra headers set.
+// The chat window of an Open Responses connection [#1059], on a server of another machine over https,
+// with instructions, the store option and extra headers set.
 //
 // Spec 01 "Web Workers (`js/workers/`)" (the worker of the connection type), "Component structure"
-// (the init message carries every open_responses_* preference and the approved origins of a custom
-// endpoint, the header names the API and is tinted with the connection type, the chat name of the
-// connection names the AI, the startup notice lists the settings in use) and spec 04 "Open
+// (the init message carries every open_responses_* preference and no approval list [#1062], the
+// header names the API and is tinted with the connection type, the chat name of the connection
+// names the AI, the startup notice lists the settings in use) and spec 04 "Open
 // Responses (open_responses_api)" (the open_responses_api_request_failed string for the worker's
 // errors).
 
@@ -20,7 +20,7 @@ import {
     turns,
 } from '../../webchat/webchat-page.mjs';
 
-const HOST = 'http://gpu-box.example:11434';
+const HOST = 'https://gpu-box.example:11434';
 const { ctx, worker } = await openWebchat({
     llm: 'open_responses_api',
     call_id: 'c24',
@@ -33,7 +33,6 @@ const { ctx, worker } = await openWebchat({
         open_responses_instructions: 'Reply in Italian.',
         open_responses_store: true,
         open_responses_extra_headers: JSON.stringify({ 'x-session': 'abc' }),
-        _approved_insecure_origins: [HOST],
         chat_show_usage_data: false,
     },
 });
@@ -53,14 +52,14 @@ k.test('worker-file', S_WORKERS, 'the window runs model-worker-open_responses.js
     assert.deepEqual(worker.unexpected, []);
 });
 
-k.test('init-prefs', S_COMP, 'the init message carries the open_responses_* preferences and the approved origin of the host', () => {
+k.test('init-prefs', S_COMP, 'the init message carries the open_responses_* preferences, and no approval list', () => {
     const m = init();
     assert.equal(m.open_responses_host, HOST);
     assert.equal(m.open_responses_model, 'qwen3:8b');
     assert.equal(m.open_responses_instructions, 'Reply in Italian.');
     assert.equal(m.open_responses_store, true);
     assert.equal(m.open_responses_use_v1, true, 'a default');
-    assert.deepEqual(m.approved_insecure_origins, [HOST]);
+    assert.equal('approved_insecure_origins' in m, false);
 });
 
 k.test('init-strings', S_OR, 'the worker gets open_responses_api_request_failed for its error texts', () => {

@@ -120,9 +120,6 @@ self.onmessage = async function(event) {
                     config[newKey] = event.data[key];
                 }
             }
-            // Checked again by the class before every request: a worker has no UI to ask
-            // with, so it only knows the origins the window or the background approved.
-            config.approved_insecure_origins = event.data.approved_insecure_origins;
             // NEVER log `config` (or any header map built from it): it carries
             // ollama_api_key. Log individual non-secret fields if a debug trace is
             // ever needed here.

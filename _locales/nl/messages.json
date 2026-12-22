@@ -540,9 +540,6 @@
     "prefs_ollama_format_json": {
         "message": "Forceer JSON output"
     },
-    "prefs_insecure_origins_remove": {
-        "message": "Verwijder"
-    },
     "ai_processing": {
         "message": "Lokaal verwerken content…"
     },

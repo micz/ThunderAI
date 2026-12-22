@@ -40,7 +40,6 @@ const texts = body => body.input.map(m => m.content.map(c => c.text).join(''));
 await w.send({
     ...initMessage({ open_responses_host: HOST, open_responses_api_key: 'pplx-FAKE-0000', open_responses_model: 'openai/gpt-5.5', open_responses_store: true },
         { chat_show_usage_data: false, i18nStrings: { open_responses_api_request_failed: 'Open Responses API request failed' } }),
-    approved_insecure_origins: [],
 });
 
 k.test('turn1-no-previous', 'turn 1: the message, store: true, no previous_response_id yet', async () => {

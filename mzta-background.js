@@ -114,7 +114,8 @@ import { sanitizeBlockHtml } from './js/mzta-richtext.js';
 import {
     migratePrefsToLocal,
     isSyncDrained,
-    migrateOllamaThinkLevel
+    migrateOllamaThinkLevel,
+    migrateInsecureEndpoints
 } from './js/mzta-prefs-migration.js';
 import { mztaManaged, MANAGED_SECRET_MARKER } from './js/mzta-managed.js';
 import {
@@ -242,6 +243,12 @@ if (_prefs_migration_ok) await migrateOllamaThinkLevel();
 // Not guarded and with no flag: it runs at every start, since a new version can ship an id a user
 // already has, and it reads only _custom_prompt, which the #129 pair above has already moved.
 await migrateCustomPromptIdCollisions().catch(e => console.error("[ThunderAI] migrateCustomPromptIdCollisions error: " + e));
+// Upgrades every saved plain http:// address of another machine to https:// and removes the
+// approvals of unencrypted servers of older versions [#1062] (claude-spec/04-api-integrations.md
+// "Custom endpoint policy"). Not guarded and with no flag: it runs at every start, writes only
+// what changed, and catches its own failures. After the #129 pair, so the prompt payloads it
+// reads are already in storage.local.
+await migrateInsecureEndpoints();
 // Moves the per-message data (spam reports, summaries, translations) from the msg: records of
 // storage.local to their mirror keys and to IndexedDB (claude-spec/01-architecture.md "Per-Message
 // Data Storage"). Not guarded by _prefs_migration_ok: it owns its state, the add-on version it last

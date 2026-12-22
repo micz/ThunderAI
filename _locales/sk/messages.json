@@ -1,1 +1,3900 @@
-{}
+{
+    "ai_processing_unclassified_field": {
+        "message": "Spracovanie zablokovalo nezaradené pole obsahu poskytovateľa. Pred opakovaním aktualizujte ThunderAI."
+    },
+    "ai_processing_busy": {
+        "message": "Požiadavka sa už spracúva. Počkajte na jej dokončenie; ďalšia správa nebola odoslaná."
+    },
+    "ai_processing": {
+        "message": "Obsah sa spracúva lokálne…"
+    },
+    "ai_processing_chunks": {
+        "message": "Spracúva sa obsah… časť $CURRENT$ z $TOTAL$",
+        "placeholders": {
+            "current": {
+                "content": "$1"
+            },
+            "total": {
+                "content": "$2"
+            }
+        }
+    },
+    "ai_processing_unavailable": {
+        "message": "ThunderAI Privacy je zapnutý, ale nedostupný. Pri tejto operácii sa nič neodoslalo. Povoľte alebo preinštalujte ThunderAI Privacy, prípadne vypnite možnosť „Používať ThunderAI Privacy“ v rozšírených nastaveniach ThunderAI, ak ho už nechcete používať."
+    },
+    "ai_processing_incompatible": {
+        "message": "Nástroj na spracovanie obsahu používa nekompatibilné API. Aktualizujte ThunderAI aj jeho sprievodný doplnok. Pri tejto operácii sa nič neodoslalo."
+    },
+    "ai_processing_session_expired": {
+        "message": "Relácia spracovania je nedostupná. Zatvorte tento čet a znova spustite príkaz ThunderAI."
+    },
+    "ai_processing_failed": {
+        "message": "Spracovanie obsahu zlyhalo. Operácia bola zablokovaná."
+    },
+    "ai_processing_timeout": {
+        "message": "Vypršal časový limit spracovania obsahu. Operácia bola zablokovaná."
+    },
+    "ai_processing_cancelled": {
+        "message": "Spracovanie obsahu bolo zrušené."
+    },
+    "ai_processing_invalid_result": {
+        "message": "Nástroj na spracovanie vrátil neplatný výsledok. Operácia bola zablokovaná."
+    },
+    "ai_processing_invalid_sender": {
+        "message": "Spracovanie obsahu je povolené iba v dôveryhodných kontextoch rozšírenia."
+    },
+    "ai_processing_chatgpt_web_unsupported": {
+        "message": "ThunderAI Privacy nefunguje s webovým rozhraním ChatGPT, preto sa tento príkaz neodoslal. Použite pripojenie cez API alebo vypnite možnosť „Používať ThunderAI Privacy“ v rozšírených nastaveniach ThunderAI."
+    },
+    "ai_processing_setting_locked": {
+        "message": "Toto nastavenie spravuje vaša organizácia."
+    },
+    "prefs_OptionText_ai_processing_enabled": {
+        "message": "Používať ThunderAI Privacy"
+    },
+    "prefs_OptionText_ai_processing_enabled_info": {
+        "message": "Doplnok ThunderAI Privacy lokálne maskuje osobné údaje pred odoslaním poskytovateľovi AI a obnovuje ich v odpovedi. Možno ho zapnúť po stiahnutí lokálneho modelu. Ak je zapnutý a ThunderAI Privacy nie je dostupný, požiadavky AI sa zablokujú. Zmeny platia pre nové čety a príkazy."
+    },
+    "prefs_OptionText_ai_processing_Privacy_not_present": {
+        "message": "Ak chcete maskovať osobné údaje pred ich odoslaním poskytovateľovi AI, nainštalujte doplnok ThunderAI Privacy."
+    },
+    "prefs_OptionText_ai_processing_Privacy_wrong_version": {
+        "message": "Nainštalovaný doplnok ThunderAI Privacy nie je kompatibilný s touto verziou ThunderAI. Aktualizujte ThunderAI Privacy."
+    },
+    "prefs_OptionText_ai_processing_download_now": {
+        "message": "Stiahnite si ThunderAI Privacy!"
+    },
+    "prefs_OptionText_ai_processing_model_missing": {
+        "message": "Pred zapnutím stiahnite lokálny model."
+    },
+    "prefs_OptionText_ai_processing_model_downloading": {
+        "message": "Sťahuje sa lokálny model… $PERCENT$%",
+        "placeholders": {
+            "percent": {
+                "content": "$1",
+                "example": "42"
+            }
+        }
+    },
+    "prefs_OptionText_ai_processing_download_model": {
+        "message": "Stiahnuť model"
+    },
+    "prefs_OptionText_ai_processing_open_settings": {
+        "message": "Otvoriť nastavenia ThunderAI Privacy"
+    },
+    "extensionDescription": {
+        "message": "Vylepšujte svoje e-maily pomocou ChatGPT, Google Gemini, Claude alebo Ollama!"
+    },
+    "menu_title": {
+        "message": "ThunderAI"
+    },
+    "prompt_lang": {
+        "message": "Odpovedz v jazyku"
+    },
+    "prompt_reply": {
+        "message": "Odpovedať na tento e-mail"
+    },
+    "prompt_reply_advanced": {
+        "message": "Odpovedať na toto vlákno"
+    },
+    "prompt_reply_custom_command": {
+        "message": "Odpovedať podľa pokynu..."
+    },
+    "prompt_rewrite_polite": {
+        "message": "Upraviť zdvorilo"
+    },
+    "prompt_rewrite_formal": {
+        "message": "Upraviť formálne"
+    },
+    "prompt_classify": {
+        "message": "Klasifikovať"
+    },
+    "prompt_translate_this": {
+        "message": "Preložiť"
+    },
+    "prompt_this": {
+        "message": "Použiť ako príkaz"
+    },
+    "prompt_selection_needed": {
+        "message": "Ak chcete pokračovať, označte text!"
+    },
+    "customPrompts_managePrompts": {
+        "message": "Správa príkazov"
+    },
+    "more_info_string": {
+        "message": "Viac informácií"
+    },
+    "prompt_string": {
+        "message": "Príkaz"
+    },
+    "customPrompts_managePrompts_info_default": {
+        "message": "Predvolené príkazy nie je možné upravovať. Na vytvorenie upravenej verzie použite „Duplikovať a upraviť“. Ak chcete príkaz skryť z ponúk, použite nastavenia poradia ponuky."
+    },
+    "customPrompts_managePrompts_info_default_2": {
+        "message": "Príkazy môžete importovať a exportovať. Existujúce príkazy s rovnakým ID sa prepíšu. Príkazy s novými ID sa pridajú."
+    },
+    "customPrompts_managePrompts_info_default_3": {
+        "message": "Ak je všetko v poriadku, po importe kliknite na tlačidlo „Uložiť všetko“."
+    },
+    "customPrompts_start_saving": {
+        "message": "Ukladajú sa príkazy..."
+    },
+    "customPrompts_reindexing_list": {
+        "message": "Obnovuje sa index zoznamu..."
+    },
+    "customPrompts_autosave_info": {
+        "message": "Každá zmena sa okamžite uloží."
+    },
+    "customPrompts_import_saved_now": {
+        "message": "Importované príkazy sa okamžite uložia."
+    },
+    "customPrompts_import_completed_saved": {
+        "message": "Vlastné príkazy boli importované a uložené!"
+    },
+    "customPrompts_save_error": {
+        "message": "Chyba pri ukladaní príkazov:"
+    },
+    "customPrompts_saved": {
+        "message": "Príkazy boli uložené!"
+    },
+    "customPrompts_form_label_ID": {
+        "message": "ID"
+    },
+    "customPrompts_form_label_ID_rules": {
+        "message": "Musí byť jedinečné, písané malými písmenami a bez medzier"
+    },
+    "customPrompts_form_label_ID_rules_prompt": {
+        "message": "Musí byť jedinečné, písané malými písmenami, bez medzier a nesmie začínať na prompt_"
+    },
+    "customPrompts_form_label_Name": {
+        "message": "Názov"
+    },
+    "customPrompts_form_label_Action": {
+        "message": "Akcia"
+    },
+    "customPrompts_form_label_need_selected": {
+        "message": "Vyžadovať označenie textu"
+    },
+    "customPrompts_form_label_need_signature": {
+        "message": "Vždy pridať podpis"
+    },
+    "customPrompts_form_label_need_custom_text": {
+        "message": "Vyžiadať doplňujúci text"
+    },
+    "customPrompts_form_label_enabled": {
+        "message": "Zapnuté"
+    },
+    "customPrompts_form_label_use_diff_viewer": {
+        "message": "Zapnúť zobrazenie porovnania textov"
+    },
+    "customPrompts_form_label_use_diff_viewer_title": {
+        "message": "Dostupné, ak je akcia nastavená na „Nahradiť text“."
+    },
+    "customPrompts_form_required_fields": {
+        "message": "Povinné polia"
+    },
+    "customPrompts_btnEdit": {
+        "message": "Upraviť"
+    },
+    "customPrompts_btnCancel": {
+        "message": "Zrušiť"
+    },
+    "customPrompts_btnOK": {
+        "message": "OK"
+    },
+    "customPrompts_btnDelete": {
+        "message": "Odstrániť"
+    },
+    "customPrompts_btnDelete_confirmText": {
+        "message": "Naozaj chcete odstrániť túto položku?"
+    },
+    "customPrompts_unsaved_changes": {
+        "message": "Máte neuložené zmeny!"
+    },
+    "btnSaveAll_string": {
+        "message": "Uložiť všetko"
+    },
+    "btnNew_string": {
+        "message": "Pridať nový"
+    },
+    "customPrompts_add_to_menu": {
+        "message": "Pridať do ponuky"
+    },
+    "customPrompts_add_to_menu_always": {
+        "message": "Vždy"
+    },
+    "customPrompts_add_to_menu_reading": {
+        "message": "Čítanie e-mailu"
+    },
+    "customPrompts_add_to_menu_composing": {
+        "message": "Písanie e-mailu"
+    },
+    "customPrompts_close_button": {
+        "message": "Tlačidlo Zatvoriť"
+    },
+    "customPrompts_do_reply": {
+        "message": "Vytvoriť odpoveď"
+    },
+    "customPrompts_substitute_text": {
+        "message": "Nahradiť text"
+    },
+    "customPrompts_insert_at_cursor": {
+        "message": "Vložiť na pozíciu kurzora"
+    },
+    "chatgpt_win_working": {
+        "message": "Spracúva sa..."
+    },
+    "chatgpt_win_job_completed": {
+        "message": "Dokončené!"
+    },
+    "chatgpt_win_job_completed_select": {
+        "message": "Označte text, ktorý chcete použiť, a kliknite na tlačidlo."
+    },
+    "chatgpt_win_get_answer": {
+        "message": "Použiť označenú odpoveď"
+    },
+    "chatgpt_win_insert_at_cursor": {
+        "message": "Vložiť na pozíciu kurzora"
+    },
+    "chatgpt_win_close": {
+        "message": "Zatvoriť"
+    },
+    "webchat_save_as_summary": {
+        "message": "Uložiť ako súhrn"
+    },
+    "chatgpt_textarea_not_found_error": {
+        "message": "Zdá sa, že načítanie stránky ChatGPT trvá príliš dlho. Ak sa načíta, kliknite na tlačidlo vpravo. Ak problém pretrváva, skontrolujte stav služby."
+    },
+    "chatgpt_btn_retry": {
+        "message": "Skúsiť znova"
+    },
+    "chatgpt_win_retrying": {
+        "message": "Opakuje sa pokus…"
+    },
+    "chatgpt_composer_click_to_continue": {
+        "message": "Pole správy ChatGPT sa nepodarilo nájsť. Kliknite doň a pokračujte."
+    },
+    "chatgpt_sendbutton_not_found_error": {
+        "message": "Kliknutím na tlačidlo odoslania odošlite príkaz."
+    },
+    "chatgpt_user_not_logged_in": {
+        "message": "Nie ste prihlásení do ChatGPT. Prihláste sa svojimi prihlasovacími údajmi, zatvorte okno ChatGPT a zopakujte pôvodnú akciu. Následne zostanete prihlásení."
+    },
+    "chatgpt_win_model_warning": {
+        "message": "Z nejakého dôvodu nie je možné overiť, či je načítaný správny model. Zatiaľ môžete pokračovať stlačením modrého tlačidla."
+    },
+    "chatgpt_win_custom_text": {
+        "message": "Sem vložte doplňujúci text príkazu."
+    },
+    "chatgpt_win_send": {
+        "message": "Odoslať"
+    },
+    "chatgpt_force_completion": {
+        "message": "Vynútiť dokončenie"
+    },
+    "chatgpt_force_completion_title": {
+        "message": "Kliknite sem, ak ChatGPT dokončil svoju prácu, ale tlačidlo „Použiť poslednú odpoveď“ sa nezobrazilo."
+    },
+    "msg_prompt_too_long": {
+        "message": "Zadaný text je príliš dlhý. Musíte ho skrátiť."
+    },
+    "prefs_OptionText_release_notes": {
+        "message": "Poznámky k vydaniu"
+    },
+    "prefs_status_page": {
+        "message": "stav služby"
+    },
+    "prefs_OptionText_chatgpt_win_text": {
+        "message": "Rozmery okna četu AI"
+    },
+    "prefs_OptionText_chatgpt_win_height": {
+        "message": "Výška"
+    },
+    "prefs_OptionText_chatgpt_win_width": {
+        "message": "Šírka"
+    },
+    "prefs_OptionText_default_sign_name": {
+        "message": "Predvolené meno v podpise"
+    },
+    "prefs_OptionText_default_chatgpt_lang": {
+        "message": "Predvolený jazyk odpovedí"
+    },
+    "prefs_OptionText_reply_all": {
+        "message": "Odpovedať všetkým"
+    },
+    "prefs_OptionText_reply_sender": {
+        "message": "Odpovedať odosielateľovi"
+    },
+    "prefs_OptionText_reply_type": {
+        "message": "Typ odpovede"
+    },
+    "prefs_OptionText_reply_type_Info": {
+        "message": "Predvolený typ odpovede pri odpovedaní na e-mail. Druhý typ môžete zvoliť neskôr v dialógovom okne odpovede."
+    },
+    "prefs_OptionText_btnManagePrompts": {
+        "message": "Spravovať vlastné príkazy"
+    },
+    "prefs_OptionText_btnManageCustomDataPH": {
+        "message": "Spravovať zástupné premenné údajov"
+    },
+    "prefs_storage_title": {
+        "message": "Úložisko"
+    },
+    "prefs_storage_info": {
+        "message": "Úložisko slúži na ukladanie informácií o hodnotení spamu, súhrnoch a prekladoch jednotlivých správ."
+    },
+    "prefs_storage_size": {
+        "message": "Veľkosť úložiska"
+    },
+    "prefs_storage_clear_button": {
+        "message": "Vymazať úložisko"
+    },
+    "prefs_storage_clear_confirm": {
+        "message": "Naozaj chcete vymazať všetky uložené údaje (súhrny, hlásenia spamu, preklady)? Túto akciu nemožno vrátiť späť."
+    },
+    "prefs_storage_clear_done": {
+        "message": "Odstránené záznamy: $COUNT$.",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "storage_migration_in_progress": {
+        "message": "ThunderAI presúva uložené hlásenia spamu, súhrny a preklady do nového úložiska. Ak ich chcete zobraziť, o chvíľu znova otvorte túto stránku."
+    },
+    "storage_migration_failed": {
+        "message": "Hlásenia spamu, súhrny a preklady uložené predchádzajúcou verziou sa nepodarilo presunúť do nového úložiska. ThunderAI to skúsi pri ďalšom spustení."
+    },
+    "prefs_storage_manage_button": {
+        "message": "Spravovať uložené údaje…"
+    },
+    "storage_page_title": {
+        "message": "Uložené údaje"
+    },
+    "storage_page_info": {
+        "message": "Hlásenia spamu, súhrny a preklady uložené pre vaše správy v ThunderAI, pravidlá ich automatického čistenia a nástroje na ich odstránenie."
+    },
+    "storage_overview_title": {
+        "message": "Prehľad"
+    },
+    "storage_refresh": {
+        "message": "Obnoviť"
+    },
+    "storage_col_type": {
+        "message": "Typ"
+    },
+    "storage_col_entries": {
+        "message": "Záznamy"
+    },
+    "storage_col_errors": {
+        "message": "S chybou"
+    },
+    "storage_col_size": {
+        "message": "Odhadovaná veľkosť"
+    },
+    "storage_col_oldest": {
+        "message": "Najstarší záznam"
+    },
+    "storage_col_newest": {
+        "message": "Najnovší záznam"
+    },
+    "storage_col_saved": {
+        "message": "Dátum uloženia"
+    },
+    "storage_col_status": {
+        "message": "Stav"
+    },
+    "storage_col_language": {
+        "message": "Jazyk"
+    },
+    "storage_col_actions": {
+        "message": "Akcie"
+    },
+    "storage_total": {
+        "message": "Celkom"
+    },
+    "storage_type_summary": {
+        "message": "Súhrny"
+    },
+    "storage_type_translation": {
+        "message": "Preklady"
+    },
+    "storage_type_spam": {
+        "message": "Hlásenia spamu"
+    },
+    "storage_count_item": {
+        "message": "$TYPE$: $COUNT$",
+        "placeholders": {
+            "type": {
+                "content": "$1"
+            },
+            "count": {
+                "content": "$2"
+            }
+        }
+    },
+    "storage_disk_note": {
+        "message": "Skutočne využité miesto na disku je približne dvojnásobkom odhadovanej veľkosti: každý záznam sa uchováva aj v trvalej kópii, z ktorej sa údaje obnovia, ak Thunderbird odstráni databázu."
+    },
+    "storage_last_cleanup": {
+        "message": "Posledné automatické čistenie: $DATE$, odstránené záznamy: $REMOVED$.",
+        "placeholders": {
+            "date": {
+                "content": "$1"
+            },
+            "removed": {
+                "content": "$2"
+            }
+        }
+    },
+    "storage_last_cleanup_never": {
+        "message": "Posledné automatické čistenie: nikdy."
+    },
+    "storage_rules_title": {
+        "message": "Pravidlá uchovávania"
+    },
+    "storage_rules_info": {
+        "message": "Čistenie odstráni pri každom type najprv chybné záznamy staršie ako povolený vek, potom záznamy staršie ako maximálny vek a nakoniec najstaršie záznamy presahujúce maximálny počet."
+    },
+    "storage_rule_max_age": {
+        "message": "Maximálny vek (dni)"
+    },
+    "storage_rule_max_entries": {
+        "message": "Maximálny počet záznamov"
+    },
+    "storage_rule_error_max_age": {
+        "message": "Maximálny vek chybných záznamov (dni)"
+    },
+    "storage_rule_zero_hint": {
+        "message": "0 = bez obmedzenia"
+    },
+    "storage_cleanup_auto": {
+        "message": "Automatické čistenie"
+    },
+    "storage_cleanup_auto_info": {
+        "message": "Automaticky uplatňuje pravidlá: pri spustení, ak od posledného čistenia uplynulo viac ako 24 hodín, inak 2 hodiny po spustení a potom každých 24 hodín."
+    },
+    "storage_rules_invalid": {
+        "message": "Každý limit musí byť celé číslo väčšie alebo rovné nule."
+    },
+    "storage_rules_saved": {
+        "message": "Pravidlá boli uložené."
+    },
+    "storage_rules_save_confirm": {
+        "message": "Podľa týchto pravidiel sa pri ďalšom automatickom čistení odstráni $COUNT$ uložených záznamov ($DETAIL$). Napriek tomu ich uložiť?",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            },
+            "detail": {
+                "content": "$2"
+            }
+        }
+    },
+    "storage_restore_defaults": {
+        "message": "Obnoviť predvolené nastavenia"
+    },
+    "storage_preview": {
+        "message": "Náhľad"
+    },
+    "storage_preview_result": {
+        "message": "Tieto pravidlá by teraz odstránili: $DETAIL$.",
+        "placeholders": {
+            "detail": {
+                "content": "$1"
+            }
+        }
+    },
+    "storage_apply_now": {
+        "message": "Uplatniť pravidlá teraz"
+    },
+    "storage_apply_confirm": {
+        "message": "Uplatniť uložené pravidlá teraz? Záznamy, na ktoré sa vzťahujú, sa odstránia. Túto akciu nemožno vrátiť späť."
+    },
+    "storage_actions_title": {
+        "message": "Odstránenie uložených údajov"
+    },
+    "storage_delete_summary": {
+        "message": "Odstrániť všetky súhrny"
+    },
+    "storage_delete_translation": {
+        "message": "Odstrániť všetky preklady"
+    },
+    "storage_delete_spam": {
+        "message": "Odstrániť všetky hlásenia spamu"
+    },
+    "storage_delete_summary_confirm": {
+        "message": "Odstrániť všetky uložené súhrny? Túto akciu nemožno vrátiť späť."
+    },
+    "storage_delete_translation_confirm": {
+        "message": "Odstrániť všetky uložené preklady? Túto akciu nemožno vrátiť späť."
+    },
+    "storage_delete_spam_confirm": {
+        "message": "Odstrániť všetky uložené hlásenia spamu? Túto akciu nemožno vrátiť späť."
+    },
+    "storage_delete_errors": {
+        "message": "Odstrániť chybné záznamy"
+    },
+    "storage_delete_errors_confirm": {
+        "message": "Odstrániť všetky uložené záznamy obsahujúce chybu? Túto akciu nemožno vrátiť späť."
+    },
+    "storage_delete_older_label": {
+        "message": "Záznamy staršie ako (dni):"
+    },
+    "storage_delete_older": {
+        "message": "Odstrániť"
+    },
+    "storage_delete_older_confirm": {
+        "message": "Odstrániť všetky uložené záznamy staršie ako $DAYS$ dní? Túto akciu nemožno vrátiť späť.",
+        "placeholders": {
+            "days": {
+                "content": "$1"
+            }
+        }
+    },
+    "storage_days_invalid": {
+        "message": "Zadajte celé číslo, najmenej 1 deň."
+    },
+    "storage_removed_result": {
+        "message": "Odstránené záznamy: $DETAIL$.",
+        "placeholders": {
+            "detail": {
+                "content": "$1"
+            }
+        }
+    },
+    "storage_action_error": {
+        "message": "Operácia zlyhala: $ERROR$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "storage_action_error_partial": {
+        "message": "Operácia sa zastavila s chybou po odstránení $DETAIL$: $ERROR$",
+        "placeholders": {
+            "detail": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            }
+        }
+    },
+    "storage_realign": {
+        "message": "Zosúladiť s trvalou kópiou"
+    },
+    "storage_realign_info": {
+        "message": "Obnoví záznamy chýbajúce v databáze a odstráni tie, ktoré boli odstránené z trvalej kópie. Užitočné, ak prehľad nezodpovedá očakávaniam."
+    },
+    "storage_realign_confirm": {
+        "message": "Zosúladiť databázu s trvalou kópiou uložených údajov?"
+    },
+    "storage_realign_done": {
+        "message": "Zosúladené: $DETAIL$.",
+        "placeholders": {
+            "detail": {
+                "content": "$1"
+            }
+        }
+    },
+    "storage_realign_item": {
+        "message": "$TYPE$: obnovené $RESTORED$, odstránené $REMOVED$",
+        "placeholders": {
+            "type": {
+                "content": "$1"
+            },
+            "restored": {
+                "content": "$2"
+            },
+            "removed": {
+                "content": "$3"
+            }
+        }
+    },
+    "storage_no_answer": {
+        "message": "žiadna odpoveď od ThunderAI"
+    },
+    "storage_entries_title": {
+        "message": "Uložené záznamy"
+    },
+    "storage_no_entries": {
+        "message": "Žiadne uložené záznamy."
+    },
+    "storage_status_ok": {
+        "message": "OK"
+    },
+    "storage_status_error": {
+        "message": "Chyba"
+    },
+    "storage_open_message": {
+        "message": "Otvoriť"
+    },
+    "storage_delete_entry": {
+        "message": "Odstrániť"
+    },
+    "storage_delete_entry_confirm": {
+        "message": "Odstrániť tento uložený záznam? Túto akciu nemožno vrátiť späť."
+    },
+    "storage_entry_deleted": {
+        "message": "Záznam bol odstránený."
+    },
+    "storage_message_not_found": {
+        "message": "Pôvodná správa sa nenašla: mohla byť odstránená alebo sa nachádzať v priečinku, ktorý nie je synchronizovaný alebo indexovaný."
+    },
+    "storage_orphans_title": {
+        "message": "Záznamy bez správy"
+    },
+    "storage_orphans_info": {
+        "message": "Vyhľadá správu každého uloženého záznamu, aby našiel záznamy, ktorých správa už neexistuje, a doplnil chýbajúci predmet, odosielateľa a dátum. Pri veľkom počte záznamov to môže trvať dlho; vyhľadávanie môžete kedykoľvek zastaviť."
+    },
+    "storage_orphans_confirm": {
+        "message": "Pri vyhľadávaní sa kontroluje každá správa jednotlivo: pri veľkom počte uložených záznamov to môže trvať dlho. Spustiť vyhľadávanie?"
+    },
+    "storage_orphans_start": {
+        "message": "Spustiť vyhľadávanie"
+    },
+    "storage_orphans_stop": {
+        "message": "Zastaviť"
+    },
+    "storage_orphans_progress": {
+        "message": "Skontrolované správy: $DONE$ z $TOTAL$",
+        "placeholders": {
+            "done": {
+                "content": "$1"
+            },
+            "total": {
+                "content": "$2"
+            }
+        }
+    },
+    "storage_orphans_stopped": {
+        "message": "Vyhľadávanie bolo zastavené."
+    },
+    "storage_orphans_found": {
+        "message": "Počet záznamov, ktorých správa sa nenašla: $COUNT$.",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "storage_orphans_filled": {
+        "message": "Počet záznamov s doplneným predmetom, odosielateľom a dátumom správy: $COUNT$.",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "storage_orphans_note": {
+        "message": "Tento zoznam je orientačný: správy v nesynchronizovaných alebo neindexovaných priečinkoch môžu byť nesprávne označené za chýbajúce."
+    },
+    "storage_orphans_delete": {
+        "message": "Odstrániť tieto záznamy"
+    },
+    "storage_orphans_delete_confirm": {
+        "message": "Odstrániť záznamy ($COUNT$), ktorých správa sa nenašla? Túto akciu nemožno vrátiť späť.",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "storage_save_failed": {
+        "message": "Tento výsledok sa nepodarilo uložiť: $ERROR$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "prefsInfoDesc_1": {
+        "message": "Webové rozhranie ChatGPT sa môže zmeniť tak, že naruší fungovanie doplnku. Skontrolujte stránku „Stav služby“, na ktorú vedie odkaz v dolnej časti tejto stránky. Pri prvom použití ThunderAI sa musíte prihlásiť do ChatGPT."
+    },
+    "prefsInfoDesc_2": {
+        "message": "Na používanie ChatGPT API potrebujete kľúč API OpenAI ChatGPT a musíte vybrať model."
+    },
+    "prefsInfoDesc_3": {
+        "message": "Ak chcete používať integráciu s Ollama, nastavte lokálny server Ollama. Po spustení servera zadajte jeho adresu do príslušného poľa aplikácie. Pre správnu komunikáciu medzi ThunderAI a serverom Ollama nastavte OLLAMA_ORIGINS=moz-extension://*."
+    },
+    "prefsInfoDesc_4": {
+        "message": "Ak chcete používať túto integráciu, nastavte lokálny server kompatibilný s OpenAI API, napríklad LM Studio. Po spustení servera zadajte jeho adresu do príslušného poľa aplikácie. Pre správnu komunikáciu medzi ThunderAI a lokálnym serverom správne nastavte CORS."
+    },
+    "prefsInfoDesc_7": {
+        "message": "Na používanie Google Gemini API potrebujete kľúč API Google Gemini a musíte vybrať model."
+    },
+    "prefsInfoDesc_8": {
+        "message": "Na používanie Claude API potrebujete kľúč API Anthropic Claude a musíte vybrať model."
+    },
+    "prefs_full_guide": {
+        "message": "Úplný návod"
+    },
+    "prefs_shortcut_label": {
+        "message": "Otvoriť ponuku ThunderAI pomocou"
+    },
+    "prefs_shortcut_change_link": {
+        "message": "Zistite, ako zmeniť klávesovú skratku"
+    },
+    "prefs_disclaimer_short": {
+        "message": "Modely LLM môžu vytvárať nesprávne informácie a poskytovateľ môže vaše údaje použiť na trénovanie nových modelov."
+    },
+    "prefs_footer_translate": {
+        "message": "Preložiť doplnok"
+    },
+    "prefs_footer_donate": {
+        "message": "Prispieť vývojárovi"
+    },
+    "backToOptionsText": {
+        "message": "Nastavenia"
+    },
+    "releaseNotes_one_change": {
+        "message": "1 zmena"
+    },
+    "releaseNotes_n_changes": {
+        "message": "Počet zmien: $COUNT$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "12"
+            }
+        }
+    },
+    "releaseNotes_in_development": {
+        "message": "Vo vývoji"
+    },
+    "customPrompts_ExportAll": {
+        "message": "Exportovať všetky príkazy"
+    },
+    "customPrompts_Import": {
+        "message": "Importovať nové príkazy"
+    },
+    "customPrompts_promptsCount": {
+        "message": "Počet príkazov: $COUNT$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "customPrompts_promptsCount_filtered": {
+        "message": "$SHOWN$ z $TOTAL$ príkazov",
+        "placeholders": {
+            "shown": {
+                "content": "$1"
+            },
+            "total": {
+                "content": "$2"
+            }
+        }
+    },
+    "customPrompts_search_placeholder": {
+        "message": "Hľadať podľa názvu, ID alebo textu…"
+    },
+    "customPrompts_filter_active": {
+        "message": "Filtrované: $SHOWN$ z $TOTAL$",
+        "placeholders": {
+            "shown": {
+                "content": "$1"
+            },
+            "total": {
+                "content": "$2"
+            }
+        }
+    },
+    "customPrompts_filter_noMatches": {
+        "message": "Žiadne zodpovedajúce príkazy"
+    },
+    "customPrompts_filter_clear": {
+        "message": "Zrušiť filter"
+    },
+    "customPrompts_view_detail": {
+        "message": "Podrobnosti"
+    },
+    "customPrompts_view_table": {
+        "message": "Tabuľka"
+    },
+    "customPrompts_view_switch": {
+        "message": "Zobrazenie"
+    },
+    "customPrompts_new_prompt": {
+        "message": "+ Nový príkaz"
+    },
+    "customPrompts_badge_system": {
+        "message": "Systémový"
+    },
+    "customPrompts_badge_personal": {
+        "message": "Vlastný"
+    },
+    "customPrompts_badge_readonly": {
+        "message": "Iba na čítanie"
+    },
+    "customPrompts_system_tooltip": {
+        "message": "Systémový príkaz, iba na čítanie"
+    },
+    "customPrompts_system_banner": {
+        "message": "Systémový príkaz: jeho text nemožno zmeniť. Duplikujte ho a vytvorte vlastnú verziu."
+    },
+    "customPrompts_org_banner": {
+        "message": "Príkaz organizácie: spravujú ho konfiguračné pravidlá vašej organizácie a nemožno ho zmeniť. Duplikujte ho a vytvorte vlastnú verziu."
+    },
+    "customPrompts_btnDuplicate": {
+        "message": "Duplikovať"
+    },
+    "customPrompts_btnDuplicateEdit": {
+        "message": "Duplikovať a upraviť"
+    },
+    "customPrompts_btnSavePrompt": {
+        "message": "Uložiť"
+    },
+    "customPrompts_btnExport": {
+        "message": "Exportovať"
+    },
+    "customPrompts_btnOpen": {
+        "message": "Otvoriť"
+    },
+    "customPrompts_more_actions": {
+        "message": "Ďalšie akcie"
+    },
+    "customPrompts_col_prompt": {
+        "message": "Príkaz"
+    },
+    "customPrompts_col_text": {
+        "message": "Text"
+    },
+    "customPrompts_col_menu": {
+        "message": "Ponuka"
+    },
+    "customPrompts_col_options": {
+        "message": "Možnosti"
+    },
+    "customPrompts_col_actions": {
+        "message": "Akcie"
+    },
+    "customPrompts_label_text": {
+        "message": "Text príkazu"
+    },
+    "customPrompts_label_options": {
+        "message": "Možnosti"
+    },
+    "customPrompts_label_connection": {
+        "message": "Pripojenie"
+    },
+    "customPrompts_chip_need_selected": {
+        "message": "Označenie"
+    },
+    "customPrompts_chip_need_signature": {
+        "message": "Podpis"
+    },
+    "customPrompts_chip_need_custom_text": {
+        "message": "Doplňujúci text"
+    },
+    "customPrompts_chip_define_response_lang": {
+        "message": "Jazyk"
+    },
+    "customPrompts_chip_use_diff_viewer": {
+        "message": "Porovnať"
+    },
+    "customPrompts_flag_fixed_suffix": {
+        "message": "určené príkazom"
+    },
+    "customPrompts_new_prompt_title": {
+        "message": "Nový príkaz"
+    },
+    "customPrompts_no_selection": {
+        "message": "Vyberte príkaz zo zoznamu alebo vytvorte nový."
+    },
+    "customPrompts_dirty_confirm": {
+        "message": "Upravovaný príkaz obsahuje zmeny, ktoré neboli uplatnené. Čo chcete urobiť?"
+    },
+    "customPrompts_dirty_apply": {
+        "message": "Uplatniť zmeny"
+    },
+    "customPrompts_dirty_discard": {
+        "message": "Zahodiť zmeny"
+    },
+    "customPrompts_error_id": {
+        "message": "ID je povinné, nesmie obsahovať medzery a musí byť jedinečné."
+    },
+    "customPrompts_error_id_reserved": {
+        "message": "ID nesmie začínať na prompt_: táto predpona je vyhradená pre vstavané príkazy."
+    },
+    "customPrompts_error_required": {
+        "message": "Názov a text príkazu sú povinné."
+    },
+    "customPrompts_error_name_percent": {
+        "message": "Názov nesmie obsahovať znak %."
+    },
+    "importPrompts_confirmText": {
+        "message": "Chystáte sa importovať nové príkazy."
+    },
+    "customPrompts_start_import": {
+        "message": "Spúšťa sa import vlastných príkazov..."
+    },
+    "importPrompts_invalidFile": {
+        "message": "Súbor, ktorý sa pokúšate importovať, nie je platným súborom vlastných príkazov."
+    },
+    "importPrompts_invalidPrompts": {
+        "message": "Súbor, ktorý sa pokúšate importovať, neobsahuje žiadne platné príkazy."
+    },
+    "currently_used_prompt": {
+        "message": "Názov aktuálne používaného príkazu"
+    },
+    "customprompts_form_label_define_response_lang": {
+        "message": "Určiť jazyk odpovede v príkaze"
+    },
+    "prefs_Connection_type": {
+        "message": "Typ pripojenia"
+    },
+    "prefs_Connection_type_ChatGPT_Web": {
+        "message": "Webové rozhranie ChatGPT"
+    },
+    "prefs_Connection_type_ChatGPT_API": {
+        "message": "ChatGPT OpenAI API"
+    },
+    "prefs_ChatGPT_API_Key": {
+        "message": "Kľúč API ChatGPT"
+    },
+    "ChatGPT_Models": {
+        "message": "Modely ChatGPT"
+    },
+    "ChatGPT_Models_Error_fetching": {
+        "message": "Chyba pri načítaní modelov ChatGPT"
+    },
+    "Loading": {
+        "message": "Načítava sa..."
+    },
+    "error": {
+        "message": "Chyba ThunderAI!"
+    },
+    "chatgpt_empty_apikey": {
+        "message": "Nezadali ste kľúč API pre ChatGPT. Zadajte ho na stránke nastavení."
+    },
+    "chatgpt_empty_model": {
+        "message": "Nevybrali ste model pre ChatGPT API. Vyberte ho na stránke nastavení."
+    },
+    "chagpt_api_send_button": {
+        "message": "Používaný model"
+    },
+    "Debug": {
+        "message": "Ladenie"
+    },
+    "prefs_OptionText_do_debug_info": {
+        "message": "Aktivovať systém ladenia"
+    },
+    "prefs_Connection_type_Ollama_API": {
+        "message": "Ollama API (lokálny LLM)"
+    },
+    "prefs_Connection_type_OpenAI_Comp_API": {
+        "message": "API kompatibilné s OpenAI"
+    },
+    "prefs_API_Host": {
+        "message": "Adresa hostiteľa"
+    },
+    "Ollama_Models": {
+        "message": "Modely Ollama"
+    },
+    "Models_Fetch": {
+        "message": "Aktualizovať zoznam"
+    },
+    "Ollama_Models_Error_fetching": {
+        "message": "Chyba pri načítaní modelov Ollama"
+    },
+    "Models_Fetch_Done": {
+        "message": "Zoznam modelov bol načítaný"
+    },
+    "API_Models_Error_NoModels": {
+        "message": "Nenašli sa žiadne modely"
+    },
+    "ollama_empty_host": {
+        "message": "Nezadali ste adresu hostiteľa pre Ollama API. Zadajte ju na stránke nastavení."
+    },
+    "ollama_empty_model": {
+        "message": "Nevybrali ste model pre Ollama API. Vyberte ho na stránke nastavení."
+    },
+    "error_connection_interrupted": {
+        "message": "Pripojenie k serveru bolo neočakávane prerušené"
+    },
+    "error_stream_idle_timeout": {
+        "message": "Server prestal odpovedať: po dobu $SECONDS$ sekúnd neboli prijaté žiadne údaje",
+        "placeholders": {
+            "seconds": {
+                "content": "$1",
+                "example": "120"
+            }
+        }
+    },
+    "ollama_api_request_failed": {
+        "message": "Požiadavka Ollama API zlyhala"
+    },
+    "chatgpt_api_request_failed": {
+        "message": "Požiadavka OpenAI ChatGPT API zlyhala"
+    },
+    "WaitingServerResponse": {
+        "message": "Čaká sa na odpoveď servera"
+    },
+    "prefs_API_Host_Info": {
+        "message": "Napríklad"
+    },
+    "OpenAIComp_Models": {
+        "message": "Modely API kompatibilného s OpenAI"
+    },
+    "OpenAIComp_Models_Error_fetching": {
+        "message": "Chyba pri načítaní modelov API kompatibilného s OpenAI"
+    },
+    "OpenAIComp_empty_host": {
+        "message": "Nezadali ste adresu hostiteľa pre API kompatibilné s OpenAI. Zadajte ju na stránke nastavení."
+    },
+    "OpenAIComp_empty_model": {
+        "message": "Nevybrali ste model pre API kompatibilné s OpenAI. Vyberte ho na stránke nastavení."
+    },
+    "OpenAIComp_api_request_failed": {
+        "message": "Požiadavka API kompatibilného s OpenAI zlyhala"
+    },
+    "prefs_OpenAIComp_ChatName": {
+        "message": "Názov četu"
+    },
+    "prefs_OpenAIComp_ChatName_Info": {
+        "message": "Tento názov sa použije v čete AI."
+    },
+    "StorageSpace": {
+        "message": "Celková obsadená kapacita úložiska"
+    },
+    "SearchPrompt": {
+        "message": "Hľadať príkazy"
+    },
+    "prefs_OptionText_dynamic_menu_force_enter": {
+        "message": "Ponuka: okamžité odoslanie príkazu"
+    },
+    "prefs_OptionText_dynamic_menu_force_enter_info": {
+        "message": "Ak je táto možnosť zapnutá, klávesová skratka CTRL+ALT+A automaticky odošle zvýraznený príkaz z ponuky. V opačnom prípade sa zobrazí názov príkazu a na odoslanie bude potrebné opäť stlačiť Enter."
+    },
+    "prefs_OptionText_chatgpt_win_dims_info": {
+        "message": "Ak nechcete určiť veľkosť okna, nastavte hodnotu 0."
+    },
+    "prefs_OpenAIComp_API_Key": {
+        "message": "Kľúč API kompatibilného s OpenAI"
+    },
+    "Optional": {
+        "message": "Voliteľné"
+    },
+    "OpenChatGPTTab": {
+        "message": "Otvoriť kartu ChatGPT"
+    },
+    "OpenChatGPTTab_Info": {
+        "message": "Pri problémoch s prihlásením v okne ThunderAI otvorte ChatGPT na novej karte pomocou tlačidla vpravo, prihláste sa, potom kartu zatvorte a pokračujte v používaní ThunderAI."
+    },
+    "OpenChatGPTTab_Info2": {
+        "message": "Pri otvorení webového ChatGPT odtiaľto sa použijú nastavenia modelu, projektu a vlastného GPT."
+    },
+    "placeholder_mail_text_body": {
+        "message": "Telo e-mailu"
+    },
+    "placeholder_mail_html_body": {
+        "message": "Telo e-mailu vo formáte HTML"
+    },
+    "placeholder_mail_subject": {
+        "message": "Predmet e-mailu"
+    },
+    "placeholder_folder_name": {
+        "message": "Názov priečinka"
+    },
+    "placeholder_folder_path": {
+        "message": "Cesta k priečinku"
+    },
+    "placeholder_mail_headers": {
+        "message": "Hlavičky e-mailu"
+    },
+    "placeholder_mail_full_headers": {
+        "message": "Všetky hlavičky e-mailu"
+    },
+    "placeholder_selected_text": {
+        "message": "Označený text"
+    },
+    "placeholder_selected_html": {
+        "message": "Označený HTML obsah"
+    },
+    "placeholder_additional_text": {
+        "message": "Doplňujúci text"
+    },
+    "placeholder_junk_score": {
+        "message": "Hodnotenie spamu"
+    },
+    "placeholder_recipients": {
+        "message": "Príjemcovia"
+    },
+    "placeholder_cc_list": {
+        "message": "Zoznam kópií (CC)"
+    },
+    "placeholder_author": {
+        "message": "Autor"
+    },
+    "placeholder_account_email_address": {
+        "message": "E-mailová adresa účtu"
+    },
+    "placeholder_mail_text_body_or_selected": {
+        "message": "Telo e-mailu alebo označený text"
+    },
+    "placeholder_mail_html_body_or_selected": {
+        "message": "Telo e-mailu alebo označený HTML obsah"
+    },
+    "placeholder_mail_plain_text_part": {
+        "message": "Pôvodná časť e-mailu vo formáte obyčajného textu bez konverzie z HTML (najvhodnejšia pre obchodné a automatické e-maily; pri newsletteroch môže byť prázdna alebo neúplná)"
+    },
+    "placeholder_qnote_text": {
+        "message": "Text poznámky QNote pripojenej k e-mailu (prázdny, ak poznámka neexistuje alebo v nastaveniach ThunderAI nie je povolený prístup k QNote)"
+    },
+    "placeholder_qnote_datetime": {
+        "message": "Dátum a čas poznámky QNote pripojenej k e-mailu (prázdny, ak poznámka neexistuje)"
+    },
+    "prefs_OptionText_placeholders_use_default_value": {
+        "message": "Zástupné premenné: použiť predvolenú hodnotu"
+    },
+    "prefs_OptionText_placeholders_use_default_value_info": {
+        "message": "Ak je táto možnosť zapnutá, pri chýbajúcej hodnote sa zástupné premenné vyplnia predvolenou hodnotou. V opačnom prípade zostanú nezmenené."
+    },
+    "prefs_OptionText_diff_granularity": {
+        "message": "Porovnávať zmeny podľa"
+    },
+    "prefs_OptionText_diff_granularity_info": {
+        "message": "Spôsob porovnania pôvodného textu s odpoveďou pri výbere zmien. „Slová“ sú vhodné na opravu pravopisu a gramatiky; „Vety“ sú prehľadnejšie pri prepísaní celých viet. Pri texte pozostávajúcom z jednej vety zobrazí možnosť „Vety“ celý text ako jednu zmenu. Medzi možnosťami môžete prepínať aj pri kontrole zmien."
+    },
+    "prefs_OptionText_diff_granularity_words": {
+        "message": "Slová"
+    },
+    "prefs_OptionText_diff_granularity_sentences": {
+        "message": "Vety"
+    },
+    "prefs_OptionText_hide_thinking": {
+        "message": "Predvolene zbaliť blok uvažovania"
+    },
+    "prefs_OptionText_hide_thinking_info": {
+        "message": "Určuje počiatočný stav bloku uvažovania nad odpoveďou. Ak je zapnuté, blok je predvolene zbalený a možno ho rozbaliť kliknutím. Ak je vypnuté, blok je predvolene rozbalený a možno ho zbaliť kliknutím. Obsah uvažovania sa vždy zachová."
+    },
+    "prefs_OptionText_chat_show_usage_data": {
+        "message": "Zobrazovať údaje o využití v čete"
+    },
+    "prefs_OptionText_chat_show_usage_data_info": {
+        "message": "Počty tokenov hlásené API sa zobrazujú vedľa tlačidiel každej odpovede. Kliknutím otvoríte podrobnosti vrátane využitia kontextu modelu konverzáciou a celkového využitia relácie četu."
+    },
+    "prefs_OptionText_chat_show_usage_data_openai_comp_note": {
+        "message": "Pri API kompatibilnom s OpenAI závisí dostupnosť od konkrétnej implementácie servera: niektoré servery údaje o využití tokenov neposkytujú."
+    },
+    "prefs_OptionText_thinking_summary": {
+        "message": "Uvažovanie"
+    },
+    "prefs_OptionText_max_prompt_length": {
+        "message": "Maximálna dĺžka príkazu"
+    },
+    "prefs_OptionText_max_prompt_length_Info": {
+        "message": "Maximálny počet znakov, ktoré možno použiť v príkaze. Pri prekročení sa zobrazí chybové hlásenie. Hodnotu nemožno upraviť pre webové rozhranie ChatGPT. Hodnota nula vypne kontrolu."
+    },
+    "prefs_OptionText_special_command_timeout": {
+        "message": "Časový limit špeciálnych príkazov (ms)"
+    },
+    "prefs_OptionText_special_command_timeout_Info": {
+        "message": "Čas v milisekundách, po ktorom sa neodpovedajúca požiadavka AI (automatické pridávanie značiek, filter spamu, súhrn, preklad) preruší. Pri pomalých lokálnych modeloch ho zvýšte. Platí iba pre pripojenia cez API, nie pre webové rozhranie ChatGPT."
+    },
+    "prefs_OptionText_api_stream_idle_timeout": {
+        "message": "Časový limit nečinnosti dátového toku API (ms)"
+    },
+    "prefs_OptionText_api_stream_idle_timeout_Info": {
+        "message": "Čas v milisekundách bez prijatia údajov po začatí odpovede, po ktorom sa požiadavka ukončí s chybou. Modely s uvažovaním a pomalé lokálne modely môžu dlho neodosielať údaje, aj keď stále pracujú: zvýšte limit, ak sa ich odpovede prerušujú. Platí iba pre pripojenia cez API, nie pre webové rozhranie ChatGPT."
+    },
+    "prefs_OptionText_batch_max_concurrency": {
+        "message": "Súbežne spracúvané e-maily"
+    },
+    "prefs_OptionText_batch_max_concurrency_Info": {
+        "message": "Maximálny počet e-mailov spracúvaných naraz pri hromadnom spracovaní, napríklad po prijatí novej pošty alebo označení viacerých e-mailov. Každý e-mail prechádza funkciami (filter spamu, pridávanie značiek, súhrn, preklad) postupne, takže ide zároveň o maximálny počet súbežne odoslaných požiadaviek AI. Vyššie hodnoty zrýchľujú spracovanie, ale môžu prekročiť limity poskytovateľa AI alebo preťažiť lokálny model, napríklad Ollama."
+    },
+    "prefs_OptionText_chatgpt_web_model": {
+        "message": "Model webového ChatGPT"
+    },
+    "prefs_OptionText_chatgpt_web_model_info": {
+        "message": "Model, ktorý sa vynúti vo webovom rozhraní ChatGPT. Ak nie je zadaný alebo je zadaný nesprávny model, na webovej stránke ChatGPT sa nastaví predvolený model. Toto nastavenie nefunguje s bezplatným účtom ChatGPT."
+    },
+    "prefs_OptionText_chatgpt_web_model_extended_check": {
+        "message": "Rozšírená kontrola modelu"
+    },
+    "prefs_OptionText_chatgpt_web_model_extended_check_info": {
+        "message": "Ak je táto možnosť zapnutá, ThunderAI pred odoslaním príkazu krátko otvorí ponuku modelov ChatGPT a zistí vybraný model. Overujú sa iba známe modely (aktuálne gpt-6 a gpt-6-thinking). Po zmene stránky ChatGPT môže kontrola prestať fungovať."
+    },
+    "prefs_OptionText_chatgpt_web_tempchat": {
+        "message": "Dočasný čet webového ChatGPT"
+    },
+    "prefs_OptionText_chatgpt_web_tempchat_info": {
+        "message": "Ak je táto možnosť zapnutá, vo webovom rozhraní ChatGPT sa použije dočasný čet."
+    },
+    "prefs_OptionText_chatgpt_web_load_wait_time": {
+        "message": "Čas čakania na načítanie stránky"
+    },
+    "prefs_OptionText_chatgpt_web_load_wait_time_info": {
+        "message": "Čas v milisekundách na čakanie na načítanie stránky ChatGPT pred načítaním ďalšieho obsahu. Predvolená hodnota je 1000 ms. Ak je nastavený vlastný GPT alebo projekt, pripočíta sa 1000 ms."
+    },
+    "chatgpt_btn_model": {
+        "message": "Použiť aktuálny model"
+    },
+    "prefs_OptionText_btnManagePrompts_infoline": {
+        "message": "Môžete použiť ďalšie zástupné premenné údajov."
+    },
+    "prefs_extra_body_error_invalid": {
+        "message": "Neplatný JSON:"
+    },
+    "prompt_json_error_missing": {
+        "message": "Príkaz musí obsahovať formát odpovede JSON uzavretý v zložených zátvorkách: táto funkcia číta odpoveď AI ako objekt JSON."
+    },
+    "prompt_json_error_invalid": {
+        "message": "Formát odpovede JSON v príkaze je neplatný:"
+    },
+    "prefs_extra_body_error_not_object": {
+        "message": "Hodnota musí byť objekt JSON uzavretý v zložených zátvorkách."
+    },
+    "prefs_OptionText_openai_comp_extra_body_info": {
+        "message": "Ďalšie parametre odosielané pri každom volaní API vo forme objektu JSON. Užitočné pre možnosti, ktoré služba podporuje, ale ThunderAI ich neponúka, napríklad vypnutie režimu uvažovania: {\"chat_template_kwargs\": {\"thinking\": false}} alebo {\"top_p\": 0.9}. Parametre spravované ThunderAI (model, messages, streaming, temperature) tu nemožno prepísať. Neplatná hodnota sa ignoruje."
+    },
+    "prefs_OptionText_openai_comp_extra_headers_info": {
+        "message": "Ďalšie hlavičky HTTP odosielané pri každej požiadavke do tejto služby vo forme objektu JSON s textovými hodnotami, napríklad {\"x-opencode-session\": \"thunderai\"} alebo {\"api-key\": \"your-key\"}. Užitočné pre služby a brány vyžadujúce vlastné hlavičky. Hlavičky nastavené ThunderAI (Content-Type a Authorization, ak je nastavený kľúč API) tu nemožno prepísať. Neplatná hlavička sa ignoruje."
+    },
+    "prefs_extra_headers_error_name": {
+        "message": "„$header_name$“ nie je platný názov hlavičky: používajte iba písmená, číslice a znaky ako - alebo _.",
+        "placeholders": {
+            "header_name": {
+                "content": "$1",
+                "example": "my header"
+            }
+        }
+    },
+    "prefs_extra_headers_error_forbidden": {
+        "message": "Hlavičku „$header_name$“ nemožno nastaviť doplnkom: Thunderbird ju ignoruje.",
+        "placeholders": {
+            "header_name": {
+                "content": "$1",
+                "example": "Host"
+            }
+        }
+    },
+    "prefs_extra_headers_error_not_string": {
+        "message": "Hodnota hlavičky „$header_name$“ musí byť text uzavretý v dvojitých úvodzovkách.",
+        "placeholders": {
+            "header_name": {
+                "content": "$1",
+                "example": "x-retry-count"
+            }
+        }
+    },
+    "prefs_extra_headers_error_value": {
+        "message": "Hodnota hlavičky „$header_name$“ nesmie obsahovať zalomenia riadkov.",
+        "placeholders": {
+            "header_name": {
+                "content": "$1",
+                "example": "x-session"
+            }
+        }
+    },
+    "prefs_OptionText_openai_comp_reasoning_effort_Info": {
+        "message": "Miera úsilia modelu s uvažovaním pred odpoveďou, odosielaná ako parameter „reasoning_effort“. Pre služby a modely, ktoré ho nepodporujú, ponechajte predvolenú hodnotu API, inak môžu požiadavku odmietnuť. Iné hodnoty, napríklad „max“, možno odoslať cez dodatočné údaje tela požiadavky, ktoré majú prednosť pred touto možnosťou: {\"reasoning_effort\": \"max\"}."
+    },
+    "prefs_OptionText_openai_comp_chat_models_only": {
+        "message": "Zobrazovať iba modely pre čet"
+    },
+    "prefs_OptionText_openai_comp_chat_models_only_Info": {
+        "message": "Pri aktualizácii zoznamu modelov vynechá modely označené službou ako nevhodné na čet (napríklad modely vektorových reprezentácií) alebo zastarané a najprv zobrazí aliasy „-latest“. Modely bez týchto informácií sa zobrazia vždy."
+    },
+    "prefs_OptionText_openai_comp_use_v1": {
+        "message": "Zachovať kompatibilitu „v1“"
+    },
+    "prefs_OptionText_openai_comp_use_v1_info": {
+        "message": "Ak je táto možnosť zapnutá, zachová sa segment „v1“ v ceste volaní API, napríklad „http://localhost:1234/v1/chat/completions“."
+    },
+    "prefs_OptionText_openai_comp_info_remote": {
+        "message": "Sem môžete zadať aj adresu vzdialeného servera."
+    },
+    "prefs_OptionText_owl_warning": {
+        "message": "Zdá sa, že aspoň jeden z vašich účtov používa doplnok Owl for Exchange. Medzi Thunderbirdom a Owl existuje známy problém, na ktorého riešení sa pracuje. ThunderAI môžete momentálne používať pri písaní e-mailov, nie však pri ich čítaní."
+    },
+    "prompt_reply_full_text": {
+        "message": "Odpovedz na nasledujúci e-mail. Vráť iba potrebný text bez ďalších komentárov alebo iného textu."
+    },
+    "prompt_reply_additional_text": {
+        "message": "Do odpovede nepridávaj predmet."
+    },
+    "reply_same_lang": {
+        "message": "Odpovedz v rovnakom jazyku."
+    },
+    "sign_msg_as": {
+        "message": "Podpíš správu ako"
+    },
+    "prompt_reply_advanced_full_text": {
+        "message": "Odpovedz na nasledujúci e-mail „{%selected_text%}“ s prihliadnutím na celé vlákno e-mailov „{%mail_html_body%}“. Vráť iba potrebný text bez ďalších komentárov alebo iného textu."
+    },
+    "prompt_reply_custom_command_full_text": {
+        "message": "Odpovedz na nasledujúci e-mail „{%mail_text_body%}“. {%additional_text%}. Vráť iba potrebný text bez ďalších komentárov alebo iného textu."
+    },
+    "prompt_rewrite_full_text": {
+        "message": "Prepíš nasledujúci text zdvorilejšie. Vráť iba upravený text bez ďalších komentárov alebo iného textu. {%selected_html%}"
+    },
+    "prompt_rewrite_formal_full_text": {
+        "message": "Prepíš nasledujúci text formálnejšie. Vráť iba upravený text bez ďalších komentárov alebo iného textu. {%selected_html%}"
+    },
+    "prompt_classify_full_text": {
+        "message": "Klasifikuj nasledujúci text z hľadiska zdvorilosti, srdečnosti, formálnosti, asertivity a urážlivosti a uveď percentuálne hodnotenie každej kategórie. Vráť iba kategóriu a hodnotenie bez ďalších komentárov alebo iného textu."
+    },
+    "prompt_translate_this_full_text": {
+        "message": "Prelož nasledujúci e-mail do jazyka {%thunderai_translate_lang%}.\n\nPravidlá:\n- Prelož predmet aj telo správy.\n- Vráť výsledok ako objekt JSON s tromi poľami: \"subject\", \"body\" a \"status\".\n- Ak bol preklad vykonaný, hodnota status je 1.\n- Ak je e-mail napísaný v jednom z jazykov \"{%thunderai_translate_exclude_lang%}\" alebo v jazyku {%thunderai_translate_lang%}, vráť prázdny reťazec pre telo a predmet a nastav status na -1.\n- Nepridávaj vysvetlenia, poznámky ani žiadny text mimo JSON.\n\nPredmet e-mailu: {%mail_subject%}\n\nTelo e-mailu: {%mail_html_body%}\n\nVygeneruj odpoveď výhradne vo formáte JSON. Výstup má byť iba objekt JSON. Tu je príklad požadovaného formátu JSON:\n{\n\"subject\": \"preklad predmetu\",\n\"body\": \"preklad tela\",\n\"status\": \"výsledný stav\"\n}"
+    },
+    "prompt_this_full_text": {
+        "message": "Vráť iba potrebný text bez ďalších komentárov alebo iného textu."
+    },
+    "prefs_OptionText_add_tags": {
+        "message": "Pridávať značky k e-mailom"
+    },
+    "prefs_OptionText_add_tags_Info": {
+        "message": "Ak je táto možnosť zapnutá, do ponuky sa pridá položka na priraďovanie značiek k e-mailom."
+    },
+    "prompt_add_tags": {
+        "message": "Pridať značky"
+    },
+    "prompt_add_tags_full_text": {
+        "message": "Analyzuj nasledujúci text e-mailu a vytvor pole značiek JSON, ktoré vystihujú jeho obsah. Ako značky použi témy, kľúčové oblasti a relevantné opisné výrazy. Dbaj na to, aby boli značky stručné a relevantné pre obsah e-mailu.\nText e-mailu: {%mail_text_body%}\nZohľadni nasledujúce kontextové údaje:\n- Odosielateľ: {%author%}\n- Príjemcovia: {%recipients%}\n- Zoznam kópií: {%cc_list%}\n- Predmet e-mailu: {%mail_subject%}\nZnačky vytvor na základe textu a kontextu e-mailu a ignoruj nepotrebné informácie alebo nepodstatné detaily.\nVygeneruj odpoveď iba vo formáte JSON. Výstup má byť iba pole značiek JSON bez ďalších komentárov alebo textu. Tu je príklad požadovaného formátu JSON:\n{\n\"tags\": [\"značka1\", \"značka2\", \"značka3\", \"značka4\", \"značka5\"]\n}"
+    },
+    "prompt_proofread_this": {
+        "message": "Skontrolovať pravopis e-mailu"
+    },
+    "prompt_proofread_this_full_text": {
+        "message": "Skontroluj nasledujúci e-mail a oprav aj pravopisné a gramatické chyby. Vráť iba opravený text bez ďalších komentárov alebo iného textu.\n\n\"{%selected_html%}\""
+    },
+    "placeholder_tags_current_email": {
+        "message": "Značky e-mailu"
+    },
+    "placeholder_tags_full_list": {
+        "message": "Existujúce značky"
+    },
+    "prefs_OptionText_add_tags_maxnum": {
+        "message": "Maximálny počet značiek"
+    },
+    "prefs_OptionText_add_tags_maxnum_Info": {
+        "message": "Maximálny počet značiek navrhnutých AI. Ak nechcete počet značiek obmedziť, nastavte 0."
+    },
+    "prefs_OptionText_add_tags_max_messages_Info": {
+        "message": "Maximálny počet označených správ, ku ktorým možno naraz pridať značky z kontextovej ponuky. Užitočné pri poskytovateľoch AI s dennou kvótou požiadaviek. Automatické označovanie prijatých správ nie je obmedzené. Nastavte 0 pre neobmedzený počet."
+    },
+    "prompt_add_tags_maxnum": {
+        "message": "Obmedziť počet značiek na"
+    },
+    "prefs_OptionText_add_tags_hide_exclusions": {
+        "message": "Skryť vylúčené značky"
+    },
+    "prefs_OptionText_add_tags_hide_exclusions_Info": {
+        "message": "Ak je táto možnosť zapnutá, značky zo zoznamu vylúčených položiek sa v potvrdzovacom okne skryjú."
+    },
+    "prefs_OptionText_btnManageTagsInfo": {
+        "message": "Spravovať nastavenia značiek"
+    },
+    "AddTags_PageTitle": {
+        "message": "Správa nastavení značiek"
+    },
+    "AddTags_info_default": {
+        "message": "Na tejto stránke môžete upraviť predvolený príkaz na pridávanie značiek k e-mailom a spravovať zoznam vylúčených značiek."
+    },
+    "AddTags_prompt_text_title": {
+        "message": "Aktuálny text príkazu"
+    },
+    "AddTags_account_settings_title": {
+        "message": "Nastavenia jednotlivých účtov"
+    },
+    "AddTags_account_settings_infoline": {
+        "message": "Vyberte účet, ktorému chcete priradiť vlastné nastavenia. Pri správach tohto účtu sa použijú namiesto globálnych nastavení."
+    },
+    "AddTags_account_settings_infoline2": {
+        "message": "Každá možnosť preberá globálne nastavenie zobrazené vpravo, kým nezapnete prepínač vedľa jej názvu: potom môžete nastaviť hodnotu pre tento účet."
+    },
+    "AddTags_account_settings_override": {
+        "message": "Použiť inú hodnotu pre tento účet"
+    },
+    "AddTags_account_settings_global": {
+        "message": "Globálne: $VALUE$",
+        "placeholders": {
+            "value": {
+                "content": "$1",
+                "example": "5"
+            }
+        }
+    },
+    "AddTags_account_settings_global_none": {
+        "message": "žiadne"
+    },
+    "AddTags_account_settings_uselist_info": {
+        "message": "Používa sa iba pri automatickom označovaní, rovnako ako možnosť vyššie."
+    },
+    "AddTags_account_settings_prompt_title": {
+        "message": "Príkaz pre tento účet"
+    },
+    "AddTags_account_settings_placeholder": {
+        "message": "Pre tento účet nie je nastavený príkaz, použije sa globálny príkaz."
+    },
+    "AddTags_account_settings_copy_prompt": {
+        "message": "Skopírovať globálny príkaz"
+    },
+    "AddTags_account_settings_remove": {
+        "message": "Obnoviť globálne nastavenia"
+    },
+    "AddTags_account_settings_custom_suffix": {
+        "message": "(vlastné nastavenia)"
+    },
+    "AddTags_account_settings_discard_confirm": {
+        "message": "Nastavenia vybraného účtu obsahujú neuložené zmeny. Chcete ich zahodiť?"
+    },
+    "AddTags_excl_list_title": {
+        "message": "Zoznam vylúčených značiek"
+    },
+    "AddTags_excl_list_infoline": {
+        "message": "Zoznam značiek, ktoré sa nesmú pridávať k e-mailom."
+    },
+    "save": {
+        "message": "Uložiť"
+    },
+    "addtags_info_additional_statements": {
+        "message": "Na koniec príkazu sa pridá tento pokyn:"
+    },
+    "reset_default": {
+        "message": "Obnoviť predvolenú hodnotu"
+    },
+    "reset": {
+        "message": "Obnoviť"
+    },
+    "addtags_excl_list_infoline2": {
+        "message": "Zadajte jedno slovo na riadok alebo slová oddeľte čiarkou."
+    },
+    "addtags_dialog_title": {
+        "message": "Pridať značky k e-mailu"
+    },
+    "addtags_exclude_tag": {
+        "message": "Vylúčiť značku"
+    },
+    "addtags_no_tags_received": {
+        "message": "AI neposkytla žiadne značky."
+    },
+    "addtags_no_valid_tags": {
+        "message": "Po filtrovaní pomocou zoznamu vylúčených položiek sa nenašli žiadne platné značky."
+    },
+    "thunderai_error_title": {
+        "message": "Chyba ThunderAI"
+    },
+    "thunderai_warning_title": {
+        "message": "Upozornenie ThunderAI"
+    },
+    "prefs_OptionText_add_tags_first_uppercase": {
+        "message": "Prvé písmeno veľké"
+    },
+    "prefs_OptionText_add_tags_first_uppercase_Info": {
+        "message": "Ak je táto možnosť zapnutá, názvy značiek budú písané malými písmenami okrem prvého, ktoré bude veľké."
+    },
+    "prefs_SurveyLinkText": {
+        "message": "Páči sa vám ThunderAI?"
+    },
+    "prefs_SurveyLinkText2": {
+        "message": "Podeľte sa o spätnú väzbu"
+    },
+    "prefs_doc_title": {
+        "message": "Dokumentácia"
+    },
+    "prefs_doc_setup_guide": {
+        "message": "Návody na nastavenie"
+    },
+    "prefs_doc_custom_prompt_tutorial": {
+        "message": "Návod na vlastné príkazy"
+    },
+    "prefs_doc_open_welcome": {
+        "message": "Otvoriť uvítaciu stránku"
+    },
+    "OpenAIComp_force_model_ask": {
+        "message": "Sem zadajte názov modelu, ktorý chcete použiť."
+    },
+    "prefs_OptionText_add_tags_force_lang": {
+        "message": "Vynútiť jazyk"
+    },
+    "prefs_OptionText_add_tags_force_lang_Info": {
+        "message": "Ak je táto možnosť zapnutá, jazyk značiek sa vynúti podľa jazyka určeného na stránke nastavení ThunderAI, ak je zadaný."
+    },
+    "prompt_add_tags_force_lang": {
+        "message": "Značky musia byť napísané v jazyku"
+    },
+    "prefs_Connection_type_Google_Gemini_API": {
+        "message": "Google Gemini API"
+    },
+    "prefs_GoogleGemini_API_Key": {
+        "message": "Kľúč API"
+    },
+    "GoogleGemini_Models": {
+        "message": "Modely Google Gemini API"
+    },
+    "GoogleGemini_Models_Error_fetching": {
+        "message": "Chyba pri načítaní modelov Google Gemini"
+    },
+    "google_gemini_api_request_failed": {
+        "message": "Požiadavka Google Gemini API zlyhala"
+    },
+    "google_gemini_empty_apikey": {
+        "message": "Nezadali ste kľúč API pre Google Gemini API. Zadajte ho na stránke nastavení."
+    },
+    "google_gemini_empty_model": {
+        "message": "Nevybrali ste model pre Google Gemini API. Vyberte ho na stránke nastavení."
+    },
+    "GoogleGemini_SystemInstruction": {
+        "message": "Systémový pokyn"
+    },
+    "GoogleGemini_SystemInstruction_Info": {
+        "message": "Systémovým pokynom poskytnete modelu dodatočný kontext na pochopenie úlohy, tvorbu prispôsobených odpovedí a dodržiavanie konkrétnych pravidiel nad rámec odosielaného príkazu."
+    },
+    "ChatGPT_Developer_Messages": {
+        "message": "Pokyny vývojára"
+    },
+    "ChatGPT_Developer_Messages_Info": {
+        "message": "Pokynmi vývojára poskytnete modelu dodatočný kontext na pochopenie úlohy, tvorbu prispôsobených odpovedí a dodržiavanie konkrétnych pravidiel nad rámec odosielaného príkazu."
+    },
+    "prefs_OptionText_btnManagePrompts_infoline3": {
+        "message": "V príkaze môžete použiť zástupnú premennú údajov {%tags_full_list%} na uvedenie dostupných značiek. Vhodným príkazom potom môžete vynútiť výber značiek iba zo zoznamu existujúcich značiek."
+    },
+    "placeholder_mail_typed_text": {
+        "message": "Napísaný text pred citovaným telom e-mailu"
+    },
+    "placeholder_mail_quoted_text": {
+        "message": "Citovaný text v tele e-mailu"
+    },
+    "prompt_get_calendar_event": {
+        "message": "Pridať novú udalosť do kalendára"
+    },
+    "prompt_get_calendar_event_full_text": {
+        "message": "Z nasledujúceho textu získaj všetky relevantné údaje potrebné na vytvorenie udalosti v kalendári. Získané informácie majú obsahovať:\n- Názov udalosti\n- Opis udalosti (stručné zhrnutie kontextu e-mailu, hlavných tém/programu, úloh a prípadných odkazov na videohovor alebo prístupových údajov)\n- Dátum a čas začiatku (vrátane časového pásma, ak je uvedené)\n- Dátum a čas konca (vrátane časového pásma, ak je uvedené)\n- Celý deň (ak je uvedené)\n- Miesto (ak je uvedené, konkrétna budova, miestnosť alebo online s odkazom)\n- Účastníci\n- Kategórie (ak sú uvedené)\nÚdaje formátuj jasne a jednotne, aby sa dali priamo použiť na vytvorenie udalosti v kalendári.\nPri relatívnych časových údajoch vychádzaj z dátumu a času e-mailu \"{%mail_datetime%}\". Podľa toho vypočítaj dátum a čas začiatku. Ak sú skôr ako \"{%current_datetime%}\", prepočítaj ich s použitím \"{%current_datetime%}\" ako základu.\nAk trvanie nie je uvedené, nastav jednu hodinu.\nÚčastníci: {%author%}, {%recipients%}, {%cc_list%}. Ak je uvedená moja adresa, vylúč ju: {%account_email_address%}.\nDostupné kategórie: {%calendar_categories%}. Vyber iba tie, ktoré zodpovedajú udalosti, s presnými názvami; ak žiadna nevyhovuje, použi prázdny zoznam.\nPri celodennej udalosti musí byť endDate o jeden deň neskôr ako startDate s časom \"T000000\".\nAk nedokážeš získať jeden alebo viac požadovaných údajov, vráť prázdny reťazec.\nVygeneruj odpoveď iba vo formáte JSON. Nepridávaj žiadny ďalší text ani vysvetlenia; poskytni iba JSON. Použi tento formát:\n{\n\"startDate\": \"YYYYMMDDTHHMMSS\",\n\"endDate\": \"YYYYMMDDTHHMMSS\",\n\"summary\": \"Názov udalosti\",\n\"description\": \"Podrobný opis udalosti vrátane programu, úloh a relevantných poznámok z e-mailu.\",\n\"forceAllDay\": false,\n\"location\": \"Miesto alebo URL\",\n\"attendees\": [\"attendee1@example.com\", \"attendee2@example.com\", \"attendee3@example.com\"],\n\"categories\": [\"kategória1\", \"kategória2\"]\n}\nText: \"{%mail_text_body_or_selected%}\""
+    },
+    "prompt_get_calendar_event_from_clipboard": {
+        "message": "Pridať udalosť do kalendára zo schránky"
+    },
+    "clipboard_read_error": {
+        "message": "Schránku sa nepodarilo prečítať. Skontrolujte oprávnenia."
+    },
+    "clipboard_empty_error": {
+        "message": "Schránka je prázdna. Najskôr skopírujte nejaký text."
+    },
+    "clipboard_permission_denied": {
+        "message": "Prístup ku schránke bol zamietnutý. Ak chcete udeliť oprávnenie, znova zapnite funkciu v nastaveniach."
+    },
+    "clipboard_permission_error": {
+        "message": "Chyba pri žiadosti o prístup ku schránke. Skúste znova."
+    },
+    "prefs_OptionText_get_calendar_event_from_clipboard": {
+        "message": "Získať udalosť kalendára zo schránky"
+    },
+    "prefs_OptionText_get_calendar_event_from_clipboard_Info": {
+        "message": "Zobraziť ďalšiu položku ponuky na vytváranie udalostí v kalendári z textového obsahu schránky."
+    },
+    "prompt_summarize": {
+        "message": "Zhrnúť"
+    },
+    "prompt_summarize_full_text": {
+        "message": "Vytvor stručný súhrn nasledujúcich e-mailových správ. Súhrn má mať najviac 3 až 5 viet a vystihovať hlavné body. Píš v bežných odsekoch bez odrážok, zoznamov alebo formátovania Markdown:\n\n"
+    },
+    "prompt_summarize_email_template": {
+        "message": "Šablóna e-mailu na vytvorenie súhrnu"
+    },
+    "prompt_summarize_email_template_full_text": {
+        "message": "Od: {%author%}\nKomu: {%recipients%}\nKópia: {%cc_list%}\nPredmet: {%mail_subject%}\nDátum: {%mail_datetime%}\nPrílohy:\n{%mail_attachments_info%}\n\nTelo:\n{%mail_text_body%}"
+    },
+    "prompt_summarize_email_separator": {
+        "message": "Oddeľovač e-mailov"
+    },
+    "prompt_summarize_email_separator_full_text": {
+        "message": "\n\n---------- ĎALŠÍ E-MAIL ----------\n\n"
+    },
+    "prompt_get_task": {
+        "message": "Pridať novú úlohu"
+    },
+    "prompt_get_task_full_text": {
+        "message": "Z nasledujúceho textu získaj všetky relevantné údaje potrebné na vytvorenie úlohy. Získané informácie majú obsahovať:\n- Dátum a čas začiatku (vrátane časového pásma, ak je uvedené)\n- Dátum a čas termínu splnenia (vrátane časového pásma, ak je uvedené)\n- Názov úlohy\n- Opis úlohy (stručné zhrnutie kontextu e-mailu, hlavných tém a úloh)\n- Miesto (ak je uvedené, konkrétna budova, miestnosť alebo online s odkazom)\nÚdaje formátuj jasne a jednotne, aby sa dali priamo použiť na vytvorenie úlohy.\nPri relatívnych časových údajoch vychádzaj z dátumu a času e-mailu \"{%mail_datetime%}\". Podľa toho vypočítaj dátum a čas začiatku. Ak sú skôr ako \"{%current_datetime%}\", prepočítaj ich s použitím \"{%current_datetime%}\" ako základu.\nAk nedokážeš získať jeden alebo viac požadovaných údajov, vráť prázdny reťazec.\nVygeneruj odpoveď iba vo formáte JSON. Nepridávaj žiadny ďalší text ani vysvetlenia; poskytni iba JSON. Použi tento formát:\n{\n\"initialDate\": \"YYYYMMDDTHHMMSS\",\n\"dueDate\": \"YYYYMMDDTHHMMSS\",\n\"summary\": \"Názov úlohy\",\n\"description\": \"Podrobný opis úlohy vrátane krokov a relevantných poznámok z e-mailu.\",\n\"location\": \"Miesto alebo URL\"\n}\nAk nie sú k dispozícii údaje o dátumoch, odstráň ich.\nText: \"{%selected_text%}\""
+    },
+    "prefs_OptionText_get_calendar_event": {
+        "message": "Pridať novú udalosť do kalendára z označeného textu"
+    },
+    "prefs_OptionText_get_calendar_event_Info": {
+        "message": "Ak je táto možnosť zapnutá, do ponuky sa pridá položka na získanie údajov o udalosti v kalendári z označeného textu."
+    },
+    "prefs_OptionText_get_task": {
+        "message": "Pridať novú úlohu z označeného textu"
+    },
+    "prefs_OptionText_get_task_Info": {
+        "message": "Ak je táto možnosť zapnutá, do ponuky sa pridá položka na získanie údajov o úlohe z označeného textu."
+    },
+    "Select_your_timezone": {
+        "message": "Vyberte časové pásmo"
+    },
+    "prefs_OptionText_calendar_enforce_timezone": {
+        "message": "Vynútiť zadané časové pásmo"
+    },
+    "prefs_OptionText_calendar_enforce_timezone_Info": {
+        "message": "Ak je táto možnosť zapnutá, pri udalostiach a úlohách sa vynúti zadané časové pásmo."
+    },
+    "prefs_OptionText_append_email_link": {
+        "message": "Pripojiť odkaz na pôvodný e-mail"
+    },
+    "prefs_OptionText_calendar_append_email_link_Info": {
+        "message": "Ak je táto možnosť zapnutá, na koniec opisu udalosti sa pridá odkaz na pôvodný e-mail. Ak AI nevráti opis, bude obsahovať iba odkaz. Nie je dostupné pri vytváraní udalosti zo schránky."
+    },
+    "prefs_OptionText_task_append_email_link_Info": {
+        "message": "Ak je táto možnosť zapnutá, na koniec opisu úlohy sa pridá odkaz na pôvodný e-mail. Ak AI nevráti opis, bude obsahovať iba odkaz."
+    },
+    "calendar_email_link_label": {
+        "message": "Pôvodný e-mail:"
+    },
+    "prompt_calendar_reminder_format": {
+        "message": "Okrem vyššie opísaných polí pridaj do objektu JSON pole \"reminderMinutes\", ktoré musí mať jednu z troch hodnôt: celé číslo označujúce počet minút pred začiatkom udalosti, kedy sa má podľa pravidiel pripomienok v tomto príkaze nastaviť pripomienka; null, ak sú uvedené pravidlá, ale žiadne sa neuplatňuje; reťazec \"default\", ak nie sú uvedené žiadne pravidlá pripomienok."
+    },
+    "prompt_task_reminder_format": {
+        "message": "Okrem vyššie opísaných polí pridaj do objektu JSON pole \"reminderMinutes\", ktoré musí mať jednu z troch hodnôt: celé číslo označujúce počet minút pred termínom splnenia úlohy (alebo pred jej začiatkom, ak termín nie je uvedený), kedy sa má podľa pravidiel pripomienok v tomto príkaze nastaviť pripomienka; null, ak sú uvedené pravidlá, ale žiadne sa neuplatňuje; reťazec \"default\", ak nie sú uvedené žiadne pravidlá pripomienok."
+    },
+    "prompt_reminder_rules_intro": {
+        "message": "Pravidlá pripomienok:"
+    },
+    "prefs_OptionText_reminder_enabled": {
+        "message": "Nechať AI nastaviť pripomienku"
+    },
+    "prefs_OptionText_calendar_reminder_enabled_Info": {
+        "message": "Ak je táto možnosť zapnutá, AI nastaví pripomienku vzhľadom na začiatok udalosti podľa pravidiel pripomienok. Pravidlá môžete napísať do poľa nižšie alebo priamo do hlavného príkazu: v oboch prípadoch musí byť táto možnosť zapnutá. Ak sa žiadne pravidlo neuplatní, udalosť sa vytvorí bez pripomienky. Ak nie sú pravidlá uvedené ani nižšie, ani v hlavnom príkaze, použijú sa predvolené nastavenia pripomienok Thunderbirdu. Ak je možnosť vypnutá, vždy platia predvolené nastavenia pripomienok Thunderbirdu."
+    },
+    "prefs_OptionText_task_reminder_enabled_Info": {
+        "message": "Ak je táto možnosť zapnutá, AI nastaví pripomienku vzhľadom na termín splnenia úlohy (alebo jej začiatok, ak termín nie je uvedený) podľa pravidiel pripomienok. Pravidlá môžete napísať do poľa nižšie alebo priamo do hlavného príkazu: v oboch prípadoch musí byť táto možnosť zapnutá. Ak sa žiadne pravidlo neuplatní, úloha sa vytvorí bez pripomienky. Ak nie sú pravidlá uvedené ani nižšie, ani v hlavnom príkaze, použijú sa predvolené nastavenia pripomienok Thunderbirdu. Ak je možnosť vypnutá, vždy platia predvolené nastavenia pripomienok Thunderbirdu."
+    },
+    "prefs_OptionText_reminder_rules_title": {
+        "message": "Pravidlá pripomienok"
+    },
+    "prefs_OptionText_reminder_rules_Info": {
+        "message": "Pravidlá napíšte prirodzeným jazykom. Toto pole je voliteľné: ak je prázdne, pravidlá sa prevezmú z hlavného príkazu vyššie."
+    },
+    "prefs_OptionText_calendar_reminder_rules_example": {
+        "message": "Príklad: „Ak sa udalosť koná dopoludnia v budove A alebo B, nastav pripomienku 45 minút vopred. Ak je popoludní, 15 minút vopred. Inak bez pripomienky.“"
+    },
+    "prefs_OptionText_task_reminder_rules_example": {
+        "message": "Príklad: „Ak sa úloha týka platby, nastav pripomienku deň pred termínom splnenia. Ak sa týka správy, dve hodiny vopred. Inak bez pripomienky.“"
+    },
+    "reminder_prompt_warning": {
+        "message": "Hlavný príkaz obsahuje „reminderMinutes“, ale možnosť „Nechať AI nastaviť pripomienku“ nie je zapnutá: pokyny týkajúce sa pripomienok v hlavnom príkaze sa ignorujú a platí predvolená pripomienka Thunderbirdu, kým možnosť nezapnete."
+    },
+    "prefs_OptionText_btnManageCalendarEventInfo": {
+        "message": "Spravovať nastavenia udalostí kalendára"
+    },
+    "GetCalendarEvent_PageTitle": {
+        "message": "Správa nastavení udalostí kalendára"
+    },
+    "GetCalendarEvent_info_default": {
+        "message": "Na tejto stránke môžete upraviť predvolený príkaz na získanie udalosti kalendára z označeného textu."
+    },
+    "GetCalendarEvent_prompt_text_title": {
+        "message": "Aktuálny text príkazu"
+    },
+    "prefs_OptionText_AdvancedPromptResponse_infoline2": {
+        "message": "Príkaz môžete ľubovoľne upraviť, ale odpoveď AI musí byť vo formáte JSON podľa predvoleného príkazu!"
+    },
+    "prefs_OptionText_Summarize_infoline2": {
+        "message": "Príkaz môžete ľubovoľne upraviť. Prvé pole je hlavný príkaz, druhé pole je šablóna jedného e-mailu. Zoznam e-mailov sa pripojí k hlavnému príkazu. E-maily sa oddelia oddeľovačom zadaným v treťom poli."
+    },
+    "prefs_OptionText_Summarize_main_prompt": {
+        "message": "Hlavný príkaz opisujúci úlohu, ktorá sa má vykonať so všetkými označenými e-mailmi:"
+    },
+    "prefs_OptionText_Summarize_email_template": {
+        "message": "Šablóna jedného e-mailu:"
+    },
+    "prefs_OptionText_Summarize_email_separator": {
+        "message": "Oddeľovač e-mailov:"
+    },
+    "prefs_OptionText_get_calendar_event_Sparks_not_present": {
+        "message": "Ak chcete využívať funkcie udalostí kalendára a úloh, nainštalujte doplnok ThunderAI Sparks."
+    },
+    "prefs_OptionText_get_calendar_event_Sparks_wrong_version": {
+        "message": "Ak chcete využívať funkcie udalostí kalendára a úloh, nainštalujte aktualizovanú verziu doplnku ThunderAI Sparks."
+    },
+    "prefs_OptionText_qnote_integration": {
+        "message": "Poznámky QNote"
+    },
+    "prefs_OptionText_qnote_integration_Info": {
+        "message": "Čítať poznámku QNote pripojenú k správe prostredníctvom zástupných premenných {%qnote_text%} a {%qnote_datetime%}. Ak ich príkaz používa, text poznámky sa odošle nastavenému poskytovateľovi AI. Pri prvom použití vás QNote požiada o povolenie prístupu pre ThunderAI."
+    },
+    "prefs_OptionText_qnote_check_access": {
+        "message": "Overiť prístup"
+    },
+    "prefs_qnote_status_not_reachable": {
+        "message": "QNote nie je nainštalovaný alebo je nedostupný."
+    },
+    "prefs_qnote_status_unsupported": {
+        "message": "Táto verzia QNote nedokáže zdieľať poznámky s inými doplnkami. Aktualizujte QNote."
+    },
+    "prefs_qnote_status_error": {
+        "message": "QNote vrátil neočakávanú odpoveď."
+    },
+    "prefs_qnote_status_not_granted": {
+        "message": "ThunderAI zatiaľ nemôže čítať poznámky: stlačte „Overiť prístup“ a odpovedzte v dialógovom okne QNote."
+    },
+    "prefs_qnote_status_denied": {
+        "message": "Prístup bol zamietnutý. Povoľte ThunderAI v nastaveniach QNote v časti „Prístup z iných doplnkov“ a potom stlačte „Overiť prístup“."
+    },
+    "prefs_qnote_status_granted": {
+        "message": "Prístup bol povolený: príkazy môžu používať zástupné premenné QNote."
+    },
+    "prefs_qnote_status_waiting": {
+        "message": "Čaká sa na vašu odpoveď v dialógovom okne QNote…"
+    },
+    "GetTask_PageTitle": {
+        "message": "Správa nastavení úloh"
+    },
+    "GetTask_info_default": {
+        "message": "Na tejto stránke môžete upraviť predvolený príkaz na získanie úlohy z označeného textu."
+    },
+    "prefs_OptionText_btnManageTaskInfo": {
+        "message": "Spravovať nastavenia úloh"
+    },
+    "prefs_OptionText_download_now": {
+        "message": "Stiahnite si ThunderAI Sparks!"
+    },
+    "placeholder_mail_datetime": {
+        "message": "Dátum a čas e-mailu"
+    },
+    "placeholder_current_datetime": {
+        "message": "Aktuálny dátum a čas"
+    },
+    "calendar_getting_data_error": {
+        "message": "Chyba pri získavaní údajov udalosti kalendára"
+    },
+    "calendar_opening_dialog_error": {
+        "message": "Chyba pri otváraní dialógového okna udalosti kalendára"
+    },
+    "task_getting_data_error": {
+        "message": "Chyba pri získavaní údajov úlohy"
+    },
+    "task_opening_dialog_error": {
+        "message": "Chyba pri otváraní dialógového okna úlohy"
+    },
+    "no_valid_data_received": {
+        "message": "AI neposkytla žiadne platné údaje."
+    },
+    "prefs_OptionText_add_tags_auto": {
+        "message": "Pridávať značky automaticky"
+    },
+    "prefs_OptionText_add_tags_auto_Info": {
+        "message": "Ak je táto možnosť zapnutá, AI automaticky pridáva značky k novým prijatým e-mailom."
+    },
+    "prefs_OptionText_add_tags_auto_Info2": {
+        "message": "V dolnej časti tejto stránky vyberte účet, pre ktorý chcete funkciu aktivovať."
+    },
+    "prefs_OptionText_add_tags_auto_force_existing": {
+        "message": "Vynútiť existujúce značky"
+    },
+    "prefs_OptionText_add_tags_auto_force_existing_Info": {
+        "message": "Ak je táto možnosť zapnutá, AI pridáva iba existujúce značky a nevytvára nové."
+    },
+    "prefs_OptionText_add_tags_auto_uselist": {
+        "message": "Používať iba tieto značky"
+    },
+    "prefs_OptionText_add_tags_auto_uselist_Info": {
+        "message": "Ak je táto možnosť zapnutá, AI pridáva iba značky zo zoznamu nižšie."
+    },
+    "prefs_OptionText_add_tags_auto_uselist_list_Info": {
+        "message": "Zoznam musí obsahovať aspoň jednu značku. Zadajte jednu značku na riadok alebo ich oddeľte čiarkami."
+    },
+    "prompt_add_tags_use_list": {
+        "message": "Použi iba značky z tohto zoznamu oddeleného čiarkami"
+    },
+    "prompt_add_tags_force_existing": {
+        "message": "Vyber značky IBA z tohto zoznamu existujúcich značiek oddelených čiarkami, použi ich presne tak, ako sú napísané, a nevymýšľaj nové"
+    },
+    "prefs_OptionText_add_tags_auto_only_inbox": {
+        "message": "Pridávať značky iba k e-mailom v doručenej pošte"
+    },
+    "prefs_OptionText_add_tags_auto_only_inbox_Info": {
+        "message": "Ak je táto možnosť zapnutá, AI pridáva značky iba k e-mailom prijatým do priečinka doručenej pošty."
+    },
+    "prefs_OptionText_add_tags_auto_include_sent": {
+        "message": "Pridávať značky aj k odoslaným e-mailom"
+    },
+    "prefs_OptionText_add_tags_auto_include_sent_Info": {
+        "message": "Automatické spracovanie sa nikdy nespúšťa v priečinkoch konceptov, šablón, pošty na odoslanie, nevyžiadanej pošty a koša. Preskakuje aj priečinok odoslanej pošty. Ak je táto možnosť zapnutá, AI pridáva značky aj k odoslaným e-mailom."
+    },
+    "prefs_OptionText_add_tags_use_specific_integration_Info": {
+        "message": "Ak je táto možnosť zapnutá, na pridávanie značiek k e-mailom sa použije model a API uvedené nižšie bez ohľadu na výber na stránke nastavení ThunderAI."
+    },
+    "prefs_OptionText_get_calendar_event_use_specific_integration_Info": {
+        "message": "Ak je táto možnosť zapnutá, na vytváranie udalostí kalendára sa použije model a API uvedené nižšie bez ohľadu na výber na stránke nastavení ThunderAI."
+    },
+    "placeholder_thunderai_def_sign": {
+        "message": "Predvolený podpis podľa nastavení ThunderAI."
+    },
+    "placeholder_thunderai_def_lang": {
+        "message": "Predvolený jazyk podľa nastavení ThunderAI."
+    },
+    "placeholder_thunderai_translate_lang": {
+        "message": "Jazyk, ktorý sa má používať pri prekladoch e-mailov."
+    },
+    "placeholder_thunderai_translate_exclude_lang": {
+        "message": "Kódy jazykov, ktoré sa pri zistení nemajú prekladať."
+    },
+    "placeholder_mail_attachments_info": {
+        "message": "Informácie o prílohách e-mailu"
+    },
+    "placeholder_empty": {
+        "message": "Táto zástupná premenná nepridáva žiadny text, ale zabraňuje automatickému pripojeniu tela e-mailu na koniec príkazu."
+    },
+    "prefs_OptionText_spamfilter": {
+        "message": "Automatický filter spamu"
+    },
+    "prefs_OptionText_spamfilter_Info": {
+        "message": "Ak je táto možnosť zapnutá, ThunderAI automaticky presúva nevyžiadané e-maily do priečinka nevyžiadanej pošty."
+    },
+    "prefs_OptionText_btnManageSpamFilterInfo": {
+        "message": "Spravovať nastavenia filtra spamu"
+    },
+    "prefs_OptionText_summarize": {
+        "message": "Zhrnúť e-mail"
+    },
+    "prefs_OptionText_summarize_use_specific_integration_Info": {
+        "message": "Ak je táto možnosť zapnutá, na vytváranie súhrnov e-mailov sa použije model a API uvedené nižšie bez ohľadu na výber na stránke nastavení ThunderAI."
+    },
+    "prefs_OptionText_summarize_Info": {
+        "message": "Ak je táto možnosť zapnutá, do kontextovej ponuky sa pridá možnosť vytvorenia súhrnu e-mailov."
+    },
+    "prefs_OptionText_btnManageSummarizeInfo": {
+        "message": "Spravovať nastavenia súhrnov"
+    },
+    "SpamFilter_PageTitle": {
+        "message": "Správa nastavení filtra spamu"
+    },
+    "SpamFilter_info_default": {
+        "message": "Na tejto stránke môžete upraviť predvolený príkaz používaný na zisťovanie nevyžiadaných e-mailov."
+    },
+    "SpamFilter_prompt_text_title": {
+        "message": "Aktuálny text príkazu"
+    },
+    "prompt_spamfilter": {
+        "message": "Skontrolovať, či ide o spam"
+    },
+    "prompt_spamfilter_full_text": {
+        "message": "Analyzuj nasledujúci e-mail a urči, či ide o spam. Zohľadni faktory ako podozrivé kľúčové slová, nadmerne reklamný jazyk, zavádzajúce predmety, žiadosti o osobné údaje a neobvyklé adresy odosielateľov.\nUveď hodnotu od 0 (nie je spam) do 100 (spam) a vysvetlenie s najviac 10 slovami.\nPri chýbajúcich údajoch správy nastav hodnotu 0 (nie je spam) a uveď dôvod.\nVygeneruj odpoveď iba vo formáte JSON. Nepridávaj žiadny ďalší text ani vysvetlenie; poskytni iba JSON. Použi tento formát, v ktorom spamValue je celé číslo od 0 do 100:\n{\n\"explanation\": \"Stručné vysvetlenie hodnotenia\",\n\"spamValue\": 0\n}\nInformácie o e-maile:\nOdosielateľ: \"{%author%}\"\nPredmet: \"{%mail_subject%}\"\nTelo HTML: \"{%mail_html_body%}\""
+    },
+    "Summarize_PageTitle": {
+        "message": "Správa nastavení súhrnov"
+    },
+    "Summarize_info_default": {
+        "message": "Na tejto stránke môžete upraviť predvolený príkaz na vytváranie súhrnov e-mailov."
+    },
+    "Summarize_prompt_text_title": {
+        "message": "Aktuálny text príkazu"
+    },
+    "prefs_OptionText_use_specific_integration": {
+        "message": "Použiť konkrétny model a API"
+    },
+    "prefs_OptionText_spamfilter_use_specific_integration_Info": {
+        "message": "Ak je táto možnosť zapnutá, pre filter spamu sa použije model a API uvedené nižšie bez ohľadu na výber na stránke nastavení ThunderAI."
+    },
+    "prefs_OptionText_spamfilter_threshold": {
+        "message": "Prahová hodnota spamu"
+    },
+    "prefs_OptionText_spamfilter_threshold_Info": {
+        "message": "Ak je hodnota vrátená AI vyššia ako táto hranica, e-mail sa presunie do priečinka nevyžiadanej pošty."
+    },
+    "prefs_OptionText_spamfilter_show_msg_panel": {
+        "message": "Zobraziť panel hlásenia spamu"
+    },
+    "prefs_OptionText_spamfilter_show_msg_panel_Info": {
+        "message": "Ak je táto možnosť zapnutá, nad správou sa zobrazí panel s hlásením spamu."
+    },
+    "prefs_OptionText_spamfilter_only_inbox": {
+        "message": "Spúšťať iba v doručenej pošte"
+    },
+    "prefs_OptionText_spamfilter_only_inbox_Info": {
+        "message": "Ak je táto možnosť zapnutá, automatický filter spamu kontroluje iba správy prijaté do priečinka doručenej pošty a ignoruje poštu doručenú do iných priečinkov."
+    },
+    "spamfilter_threshold_too_low": {
+        "message": "Prahová hodnota spamu je príliš nízka! Pravdepodobne označíte priveľa správ ako spam!"
+    },
+    "spamfilter_threshold_zero": {
+        "message": "Prahová hodnota spamu je nula! Všetky správy označíte ako spam!"
+    },
+    "spamfilter_report_previous": {
+        "message": "Predchádzajúce"
+    },
+    "spamfilter_report_next": {
+        "message": "Nasledujúce"
+    },
+    "spamfilter_report_page_label": {
+        "message": "$FROM$ – $TO$ z $TOTAL$",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "total": {
+                "content": "$3"
+            }
+        }
+    },
+    "spamfilter_report_newest_info": {
+        "message": "20 najnovších hlásení."
+    },
+    "spamfilter_report_manage_link": {
+        "message": "Zobraziť všetky uložené hlásenia"
+    },
+    "spamfilter_no_reports": {
+        "message": "Zatiaľ sa nekontrolovali žiadne správy na prítomnosť spamu. Tu nájdete zoznam hlásení spamu."
+    },
+    "SpamFilter_skip_addresses_title": {
+        "message": "Zoznam e-mailových adries na preskočenie"
+    },
+    "SpamFilter_skip_addresses_infoline": {
+        "message": "E-maily z týchto adries alebo domén sa neodošlú AI na kontrolu spamu."
+    },
+    "SpamFilter_skip_addresses_infoline2": {
+        "message": "Zadajte jednu položku na riadok alebo ich oddeľte čiarkami. Položkou môže byť úplná e-mailová adresa (user@domain.com) alebo celá doména (@domain.com)."
+    },
+    "spamfilter_skip_addresses_explanation": {
+        "message": "Odosielateľ je v zozname adries, ktoré filter spamu preskakuje."
+    },
+    "SpamFilter_block_addresses_title": {
+        "message": "Zoznam blokovaných e-mailových adries"
+    },
+    "SpamFilter_block_addresses_infoline": {
+        "message": "E-maily z týchto adries alebo domén budú vždy označené za spam bez odoslania AI. Pri automatickom spustení filtra sa presunú do priečinka nevyžiadanej pošty."
+    },
+    "SpamFilter_address_lists_precedence": {
+        "message": "Ak je odosielateľ v oboch zoznamoch, prednosť má konkrétnejšia položka (úplná adresa pred doménou); ak sú položky rovnako konkrétne, prednosť má zoznam na preskočenie. Oba zoznamy sa kontrolujú pred adresármi."
+    },
+    "spamfilter_block_addresses_explanation": {
+        "message": "Odosielateľ je v zozname adries blokovaných filtrom spamu."
+    },
+    "prefs_OptionText_spamfilter_skip_addressbook": {
+        "message": "Preskočiť adresy z adresárov"
+    },
+    "prefs_OptionText_spamfilter_skip_addressbook_Info": {
+        "message": "Ak je táto možnosť zapnutá, e-maily od odosielateľov z vašich adresárov sa neodošlú AI na kontrolu spamu."
+    },
+    "spamfilter_skip_addressbook_explanation": {
+        "message": "Odosielateľ je kontaktom v adresári."
+    },
+    "spamfilter_prompt_missing_explanation": {
+        "message": "Chýba špeciálny príkaz filtra spamu. Ak ste upravili špeciálne príkazy, skúste obnoviť predvolený príkaz filtra spamu."
+    },
+    "addressbook_permission_denied": {
+        "message": "Prístup k adresáru bol zamietnutý. Ak chcete udeliť oprávnenie, znova zapnite túto funkciu."
+    },
+    "addressbook_permission_error": {
+        "message": "Chyba pri vyžiadaní prístupu k adresáru. Skúste znova."
+    },
+    "feature_permission_missing": {
+        "message": "Funkcia „$FEATURE$“ nemôže fungovať: Thunderbird neudelil ThunderAI potrebné oprávnenie. Ak ho chcete udeliť, otvorte nastavenia ThunderAI a túto možnosť vypnite a znova zapnite.",
+        "placeholders": {
+            "feature": {
+                "content": "$1",
+                "example": "Add tags to emails"
+            }
+        }
+    },
+    "feature_permission_missing_managed": {
+        "message": "Funkciu „$FEATURE$“ povolila vaša organizácia, ale Thunderbird neudelil ThunderAI potrebné oprávnenie, takže nemôže fungovať. Obráťte sa na správcu.",
+        "placeholders": {
+            "feature": {
+                "content": "$1",
+                "example": "Automatic Spam Filter"
+            }
+        }
+    },
+    "feature_permission_denied": {
+        "message": "Thunderbird neudelil oprávnenie potrebné pre funkciu „$FEATURE$“, takže možnosť zostane vypnutá.",
+        "placeholders": {
+            "feature": {
+                "content": "$1",
+                "example": "Add tags to emails"
+            }
+        }
+    },
+    "feature_permission_error": {
+        "message": "Chyba pri vyžiadavaní oprávnenia potrebného pre funkciu „$FEATURE$“. Skúste znova.",
+        "placeholders": {
+            "feature": {
+                "content": "$1",
+                "example": "Add tags to emails"
+            }
+        }
+    },
+    "spamfilter_addressbook_permission_missing": {
+        "message": "Filter spamu neskontroloval adresáre, pretože Thunderbird neudelil ThunderAI prístup; správy sa napriek tomu analyzovali. Ak chcete udeliť prístup, vypnite a znova zapnite možnosť „$FEATURE$“ v nastaveniach filtra spamu.",
+        "placeholders": {
+            "feature": {
+                "content": "$1",
+                "example": "Skip address books addresses"
+            }
+        }
+    },
+    "SpamReport_Title": {
+        "message": "Hlásenia filtra spamu"
+    },
+    "Date": {
+        "message": "Dátum"
+    },
+    "From": {
+        "message": "Od"
+    },
+    "Subject": {
+        "message": "Predmet"
+    },
+    "Spam_Value": {
+        "message": "Hodnotenie spamu"
+    },
+    "Spam": {
+        "message": "Spam"
+    },
+    "Valid": {
+        "message": "Platné"
+    },
+    "Moved_to_Spam": {
+        "message": "Presunuté do nevyžiadanej pošty"
+    },
+    "Explanation": {
+        "message": "Vysvetlenie"
+    },
+    "Report_Date": {
+        "message": "Dátum hlásenia"
+    },
+    "yes_string": {
+        "message": "Áno"
+    },
+    "no_string": {
+        "message": "Nie"
+    },
+    "btn_show_differences": {
+        "message": "Zobraziť rozdiely"
+    },
+    "chatgpt_win_diff_title": {
+        "message": "Rozdiely medzi pôvodným a upraveným textom"
+    },
+    "apiwebchat_picker_title": {
+        "message": "Skontrolovať zmeny"
+    },
+    "apiwebchat_picker_toolbar": {
+        "message": "Akcie pri výbere zmien"
+    },
+    "apiwebchat_picker_counter": {
+        "message": "Prijaté zmeny: $ACCEPTED$ z $TOTAL$",
+        "placeholders": {
+            "accepted": {
+                "content": "$1"
+            },
+            "total": {
+                "content": "$2"
+            }
+        }
+    },
+    "apiwebchat_picker_counter_all": {
+        "message": "Prijaté všetky zmeny ($TOTAL$)",
+        "placeholders": {
+            "total": {
+                "content": "$1"
+            }
+        }
+    },
+    "apiwebchat_picker_step_short": {
+        "message": "$CURRENT$ / $TOTAL$",
+        "placeholders": {
+            "current": {
+                "content": "$1"
+            },
+            "total": {
+                "content": "$2"
+            }
+        }
+    },
+    "apiwebchat_picker_step_long": {
+        "message": "Zmena $CURRENT$ z $TOTAL$",
+        "placeholders": {
+            "current": {
+                "content": "$1"
+            },
+            "total": {
+                "content": "$2"
+            }
+        }
+    },
+    "apiwebchat_picker_step_total": {
+        "message": "Počet zmien: $TOTAL$",
+        "placeholders": {
+            "total": {
+                "content": "$1"
+            }
+        }
+    },
+    "apiwebchat_picker_more_actions": {
+        "message": "Ďalšie akcie"
+    },
+    "apiwebchat_picker_edit": {
+        "message": "Upraviť ručne"
+    },
+    "apiwebchat_picker_review": {
+        "message": "Späť na zmeny"
+    },
+    "apiwebchat_picker_editor": {
+        "message": "Upravený text"
+    },
+    "apiwebchat_picker_edit_hint": {
+        "message": "Text upravujete ručne. Ak ho zmeníte, návratom k zmenám sa váš text znova porovná s pôvodným textom a všetky výbery sa obnovia."
+    },
+    "apiwebchat_picker_granularity": {
+        "message": "Porovnávať podľa"
+    },
+    "apiwebchat_picker_granularity_words": {
+        "message": "Slová"
+    },
+    "apiwebchat_picker_granularity_sentences": {
+        "message": "Vety"
+    },
+    "apiwebchat_picker_accept_all": {
+        "message": "Prijať všetko"
+    },
+    "apiwebchat_picker_reject_all": {
+        "message": "Odmietnuť všetko"
+    },
+    "apiwebchat_picker_prev": {
+        "message": "Predchádzajúca zmena"
+    },
+    "apiwebchat_picker_next": {
+        "message": "Nasledujúca zmena"
+    },
+    "apiwebchat_picker_no_changes": {
+        "message": "Odpoveď je totožná s pôvodným textom: nie je čo kontrolovať."
+    },
+    "apiwebchat_picker_diff_failed": {
+        "message": "Texty sa nepodarilo porovnať. Odpoveď sa zobrazuje nezmenená."
+    },
+    "apiwebchat_picker_side_old_active": {
+        "message": "Pôvodný text, zachovaný: $TEXT$",
+        "placeholders": {
+            "text": {
+                "content": "$1"
+            }
+        }
+    },
+    "apiwebchat_picker_side_old_inactive": {
+        "message": "Pôvodný text, zahodený: $TEXT$. Aktivovaním ho namiesto toho zachováte.",
+        "placeholders": {
+            "text": {
+                "content": "$1"
+            }
+        }
+    },
+    "apiwebchat_picker_side_new_active": {
+        "message": "Navrhnutý text, zachovaný: $TEXT$",
+        "placeholders": {
+            "text": {
+                "content": "$1"
+            }
+        }
+    },
+    "apiwebchat_picker_side_new_inactive": {
+        "message": "Navrhnutý text, zahodený: $TEXT$. Aktivovaním ho namiesto toho zachováte.",
+        "placeholders": {
+            "text": {
+                "content": "$1"
+            }
+        }
+    },
+    "apiwebchat_picker_side_empty_active": {
+        "message": "Nie je tu žiadny text: táto časť sa vynechá. Aktivujte druhú verziu, ak chcete zachovať jej text."
+    },
+    "apiwebchat_picker_side_empty_inactive": {
+        "message": "Nie je tu žiadny text. Aktivujte, ak chcete túto časť vynechať."
+    },
+    "apiwebchat_info": {
+        "message": "Informácie"
+    },
+    "apiwebchat_error": {
+        "message": "Chyba"
+    },
+    "apiwebchat_use_this_answer": {
+        "message": "Použiť túto odpoveď"
+    },
+    "apiwebchat_stopping": {
+        "message": "Zastavuje sa"
+    },
+    "apiwebchat_retrying": {
+        "message": "Server nie je dostupný ($REASON$), ďalší pokus o $SECONDS$ s (pokus $ATTEMPT$ z $MAX$)",
+        "placeholders": {
+            "reason": {
+                "content": "$1",
+                "example": "HTTP 503"
+            },
+            "seconds": {
+                "content": "$2",
+                "example": "2"
+            },
+            "attempt": {
+                "content": "$3",
+                "example": "1"
+            },
+            "max": {
+                "content": "$4",
+                "example": "3"
+            }
+        }
+    },
+    "apiwebchat_retrying_rate_limit": {
+        "message": "Dosiahnutý limit požiadaviek, ďalší pokus o $SECONDS$ s (pokus $ATTEMPT$ z $MAX$)",
+        "placeholders": {
+            "seconds": {
+                "content": "$1",
+                "example": "10"
+            },
+            "attempt": {
+                "content": "$2",
+                "example": "2"
+            },
+            "max": {
+                "content": "$3",
+                "example": "5"
+            }
+        }
+    },
+    "apiwebchat_retry_reason_network": {
+        "message": "chyba siete"
+    },
+    "apiwebchat_retry_reason_timeout": {
+        "message": "uplynutie časového limitu"
+    },
+    "apiwebchat_unknown_connection": {
+        "message": "Neznámy typ pripojenia „$TYPE$“: toto okno četu nemôže nič odoslať. Otvorte nastavenia ThunderAI a vyberte poskytovateľa AI.",
+        "placeholders": {
+            "type": {
+                "content": "$1",
+                "example": "foo_api"
+            }
+        }
+    },
+    "apiwebchat_privacy_active": {
+        "message": "ThunderAI Privacy je zapnutý: osobné údaje sa pred odoslaním poskytovateľovi AI maskujú."
+    },
+    "apiwebchat_request_cancelled": {
+        "message": "Požiadavka bola zrušená."
+    },
+    "apiwebchat_receiving_data": {
+        "message": "Prijímajú sa údaje"
+    },
+    "apiwebchat_done": {
+        "message": "Hotovo!"
+    },
+    "apiwebchat_copy": {
+        "message": "Kopírovať"
+    },
+    "apiwebchat_copied": {
+        "message": "Skopírované"
+    },
+    "apiwebchat_copy_failed": {
+        "message": "Kopírovanie zlyhalo"
+    },
+    "apiwebchat_status_error": {
+        "message": "Chyba"
+    },
+    "apiwebchat_show_options": {
+        "message": "Zobraziť možnosti"
+    },
+    "apiwebchat_turn_tools": {
+        "message": "Akcie odpovede"
+    },
+    "apiwebchat_usage_label": {
+        "message": "Využitie tokenov"
+    },
+    "apiwebchat_usage_input": {
+        "message": "Vstup"
+    },
+    "apiwebchat_usage_output": {
+        "message": "Výstup"
+    },
+    "apiwebchat_usage_total": {
+        "message": "Celkom"
+    },
+    "apiwebchat_usage_chip_tokens": {
+        "message": "Počet tokenov: $COUNT$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "apiwebchat_usage_chip_output_tokens": {
+        "message": "Počet výstupných tokenov: $COUNT$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "apiwebchat_usage_of_which_cached": {
+        "message": "z toho z vyrovnávacej pamäte"
+    },
+    "apiwebchat_usage_of_which_cache_write": {
+        "message": "z toho zapísaných do vyrovnávacej pamäte"
+    },
+    "apiwebchat_usage_of_which_reasoning": {
+        "message": "z toho na uvažovanie"
+    },
+    "apiwebchat_usage_duration": {
+        "message": "Trvanie"
+    },
+    "apiwebchat_usage_speed": {
+        "message": "$RATE$ tok/s",
+        "placeholders": {
+            "rate": {
+                "content": "$1"
+            }
+        }
+    },
+    "apiwebchat_usage_context": {
+        "message": "Kontext"
+    },
+    "apiwebchat_usage_context_value": {
+        "message": "$USED$ / $MAX$ · $PCT$%",
+        "placeholders": {
+            "used": {
+                "content": "$1"
+            },
+            "max": {
+                "content": "$2"
+            },
+            "pct": {
+                "content": "$3"
+            }
+        }
+    },
+    "apiwebchat_usage_context_warn": {
+        "message": "zvážte začatie nového četu"
+    },
+    "apiwebchat_usage_session_total": {
+        "message": "Celkom za reláciu"
+    },
+    "apiwebchat_scroll_to_latest": {
+        "message": "Prejsť na najnovšie"
+    },
+    "hyprland_warning": {
+        "message": "Ak máte problém otvoriť okno četu AI, skúste nastaviť výšku a šírku na 0. Tento problém sa môže vyskytnúť v niektorých prostrediach Linuxu, napríklad pri používaní Hyprland."
+    },
+    "remember_CORS": {
+        "message": "Nezabudnite nastaviť CORS na serveri!"
+    },
+    "maybe_CORS_openai_comp": {
+        "message": "Používanie API kompatibilného s OpenAI môže vyžadovať nastavenie CORS na serveri."
+    },
+    "CORS_alternative_1": {
+        "message": "Problémy s nastavením CORS?"
+    },
+    "CORS_alternative_2_new": {
+        "message": "Stlačením tlačidla nižšie udelíte oprávnenie aktuálnemu hostiteľovi, aby ste predišli problémom s CORS."
+    },
+    "CORS_give_host_perm": {
+        "message": "Udeliť oprávnenie aktuálnemu hostiteľovi"
+    },
+    "CORS_localhost_warn": {
+        "message": "Ak používate localhost alebo 127.0.0.1, pretože server AI je na vašom počítači, vyžaduje sa oprávnenie <all_urls>."
+    },
+    "Replace_No_Selected_Text": {
+        "message": "Nie je označený žiadny text. Chcete vložiť odpoveď AI na začiatok e-mailu?"
+    },
+    "prefs_ollama_num_ctx": {
+        "message": "Počet kontextových tokenov"
+    },
+    "prefs_ollama_num_ctx_Info": {
+        "message": "Počet kontextových tokenov používaných pre Ollama API. Ak ho nechcete odovzdávať serveru ako parameter, nastavte 0."
+    },
+    "ask_chatgptweb_permission_1": {
+        "message": "Ak chcete používať integráciu webového ChatGPT, musíte udeliť požadované oprávnenie."
+    },
+    "ask_anthropic_api_permission_1": {
+        "message": "Ak chcete používať integráciu Claude API, musíte udeliť požadované oprávnenie."
+    },
+    "ask_openai_api_permission_1": {
+        "message": "Ak chcete používať integráciu OpenAI API, musíte udeliť požadované oprávnenie."
+    },
+    "ask_integration_permission_2_popup": {
+        "message": "Kliknutím sem otvorte novú kartu a postupujte podľa pokynov."
+    },
+    "ask_integration_permission_2": {
+        "message": "Kliknutím sem pokračujte."
+    },
+    "ask_integration_permission_ok": {
+        "message": "Oprávnenie bolo udelené. Kliknutím sem môžete zatvoriť túto kartu a vrátiť sa do hlavného okna."
+    },
+    "AccountSelector_AutoTags": {
+        "message": "Vyberte účty, pre ktoré je povolené automatické pridávanie značiek"
+    },
+    "AccountSelector_AutoTags_infoline": {
+        "message": "Každá zmena sa okamžite uloží."
+    },
+    "AccountSelector_Spamfilter": {
+        "message": "Vyberte účty, pre ktoré je povolený automatický filter spamu"
+    },
+    "AccountSelector_managed_note": {
+        "message": "Účty sú vybrané podľa konfiguračných pravidiel vašej organizácie a nemožno ich tu zmeniť."
+    },
+    "AccountSelector_managed_none": {
+        "message": "Konfiguračné pravidlá vašej organizácie obmedzujú túto funkciu na účty, ktoré v tomto profile neexistujú, preto sa nespúšťa automaticky na žiadnom účte."
+    },
+    "prefs_OptionText_chatgpt_web_project": {
+        "message": "Projekt webového ChatGPT"
+    },
+    "prefs_OptionText_chatgpt_web_project_info": {
+        "message": "Projekt, ktorý sa vynúti vo webovom rozhraní ChatGPT."
+    },
+    "prefs_OptionText_chatgpt_web_custom_gpt": {
+        "message": "Vlastný GPT webového ChatGPT"
+    },
+    "prefs_OptionText_chatgpt_web_custom_gpt_info": {
+        "message": "Vlastný GPT, ktorý sa vynúti vo webovom rozhraní ChatGPT."
+    },
+    "prefs_OptionText_chatgpt_web_custom_data_info": {
+        "message": "Musí mať nasledujúci formát:"
+    },
+    "prefs_OptionText_chatgpt_web_custom_data_info2": {
+        "message": "Správnu hodnotu nájdete v adresnom riadku prehliadača po otvorení príslušnej stránky ChatGPT."
+    },
+    "customPrompts_Properties": {
+        "message": "Vlastnosti"
+    },
+    "customPrompts_show_additional_info": {
+        "message": "Zobraziť ďalšie vlastnosti"
+    },
+    "customPrompts_hide_additional_info": {
+        "message": "Skryť ďalšie vlastnosti"
+    },
+    "prefs_OptionText_CustomGPT_Warn": {
+        "message": "Ak je v nastaveniach alebo príkaze určený projekt, má prednosť pred nastavením vlastného GPT."
+    },
+    "prefs_OptionText_Project_No_temporary_chat_warn": {
+        "message": "Ak je v nastaveniach alebo príkaze určený projekt, dočasný čet sa nepoužije."
+    },
+    "prefs_Anthropic_API_Key": {
+        "message": "Kľúč API Claude"
+    },
+    "prefs_Connection_type_Anthropic_API": {
+        "message": "Claude API"
+    },
+    "Anthropic_Models": {
+        "message": "Modely Claude"
+    },
+    "Anthropic_Models_Error_fetching": {
+        "message": "Chyba pri načítaní modelov Claude"
+    },
+    "Anthropic_Version": {
+        "message": "Verzia Claude API"
+    },
+    "Anthropic_Version_Info": {
+        "message": "POVINNÉ. Nemeňte túto hodnotu, ak neviete, čo robíte. Viac informácií:"
+    },
+    "prefs_OptionText_anthropic_max_tokens": {
+        "message": "Maximum tokenov"
+    },
+    "prefs_OptionText_anthropic_max_tokens_Info": {
+        "message": "Maximálny počet tokenov, ktoré sa majú vygenerovať v odpovedi. Počet tokenov príkazu spolu s max_tokens nesmie prekročiť dĺžku kontextu modelu."
+    },
+    "prefs_OptionText_anthropic_top_p_Info": {
+        "message": "Jadrové vzorkovanie: model zvažuje iba tokeny, ktorých kumulatívna pravdepodobnosť dosahuje túto hodnotu. Rozsah je od 0,0 do 1,0. Ak chcete použiť predvolenú hodnotu modelu, nechajte pole prázdne. Anthropic odporúča upravovať buď teplotu, alebo Top P, nie obe naraz. Novšie modely Claude toto nastavenie vôbec neprijímajú a namiesto neho používajú nastavenie úsilia: pri výbere takého modelu je pole vypnuté a jeho hodnota sa neodosiela."
+    },
+    "prefs_OptionText_anthropic_top_k_Info": {
+        "message": "Pri každom ďalšom tokene vyberá iba z K najpravdepodobnejších možností, čím odstraňuje odpovede s nízkou pravdepodobnosťou. Ak chcete použiť predvolenú hodnotu modelu, nechajte pole prázdne. Novšie modely Claude toto nastavenie vôbec neprijímajú a namiesto neho používajú nastavenie úsilia: pri výbere takého modelu je pole vypnuté a jeho hodnota sa neodosiela."
+    },
+    "prefs_OptionText_anthropic_stop_sequences": {
+        "message": "Ukončovacie sekvencie"
+    },
+    "prefs_OptionText_anthropic_stop_sequences_Info": {
+        "message": "Vlastné textové sekvencie, pri ktorých model zastaví generovanie. Zadajte jednu sekvenciu na riadok; prázdne riadky sa ignorujú. Ak chcete funkciu vypnúť, nechajte pole prázdne. Toto nastavenie prijímajú všetky modely Claude."
+    },
+    "anthropic_warn_thinking_budget_min": {
+        "message": "Rozpočet rozšíreného uvažovania musí byť najmenej $MIN$ tokenov. Aktuálna hodnota sa neodošle a rozšírené uvažovanie sa nevyžiada.",
+        "placeholders": {
+            "min": {
+                "content": "$1"
+            }
+        }
+    },
+    "anthropic_warn_thinking_budget_max": {
+        "message": "Rozpočet rozšíreného uvažovania musí byť nižší ako maximum tokenov ($MAX$). Aktuálna hodnota sa neodošle a rozšírené uvažovanie sa nevyžiada.",
+        "placeholders": {
+            "max": {
+                "content": "$1"
+            }
+        }
+    },
+    "prefs_OptionText_anthropic_extended_thinking_budget": {
+        "message": "Rozpočet rozšíreného uvažovania (tokeny)"
+    },
+    "prefs_OptionText_anthropic_extended_thinking_budget_Info": {
+        "message": "Maximálny počet tokenov, ktoré môže model použiť na rozšírené uvažovanie. Hodnota 0 vypína rozšírené uvažovanie. Musí byť nižšia ako maximum tokenov. Novšie modely Claude neprijímajú ručne nastavený rozpočet a namiesto neho používajú nastavenie úsilia: pri výbere takého modelu je pole vypnuté a jeho hodnota sa neodosiela."
+    },
+    "anthropic_empty_apikey": {
+        "message": "Nezadali ste kľúč API pre Claude API. Zadajte ho na stránke nastavení."
+    },
+    "anthropic_empty_model": {
+        "message": "Nevybrali ste model pre Claude API. Vyberte ho na stránke nastavení."
+    },
+    "anthropic_empty_version": {
+        "message": "Nezadali ste reťazec verzie Claude API. Zadajte ho na stránke nastavení."
+    },
+    "anthropic_api_request_failed": {
+        "message": "Požiadavka Claude API zlyhala"
+    },
+    "anthropic_err_hint_temperature": {
+        "message": "Vybraný model Claude ($MODEL$) neprijíma nastavenie teploty. Vymažte pole teploty alebo namiesto neho použite nastavenie úsilia.",
+        "placeholders": {
+            "model": {
+                "content": "$1"
+            }
+        }
+    },
+    "anthropic_err_hint_budget_tokens": {
+        "message": "Vybraný model Claude ($MODEL$) neprijíma ručne nastavený rozpočet rozšíreného uvažovania. Nastavte rozpočet rozšíreného uvažovania na 0 a namiesto neho použite nastavenie úsilia.",
+        "placeholders": {
+            "model": {
+                "content": "$1"
+            }
+        }
+    },
+    "anthropic_err_hint_thinking_type": {
+        "message": "Vybraný model Claude ($MODEL$) neprijíma túto konfiguráciu uvažovania. Skontrolujte nastavenia rozpočtu rozšíreného uvažovania a úsilia.",
+        "placeholders": {
+            "model": {
+                "content": "$1"
+            }
+        }
+    },
+    "anthropic_err_hint_effort": {
+        "message": "Vybraný model Claude ($MODEL$) neprijíma túto úroveň úsilia. Vyberte inú úroveň na stránke nastavení.",
+        "placeholders": {
+            "model": {
+                "content": "$1"
+            }
+        }
+    },
+    "prefs_OptionText_anthropic_effort": {
+        "message": "Úsilie"
+    },
+    "prefs_OptionText_anthropic_effort_Info": {
+        "message": "Miera úsilia, ktoré má model vynaložiť na uvažovanie pri požiadavke. Vyššie úrovne poskytujú lepšie odpovede pri zložitých úlohách, ale spotrebujú viac tokenov a trvajú dlhšie. Ponechajte predvolenú hodnotu, aby rozhodlo Claude API. Staršie modely Claude toto nastavenie nepodporujú."
+    },
+    "anthropic_effort_default": {
+        "message": "Predvolené (určuje API)"
+    },
+    "prefs_level_off": {
+        "message": "Vypnuté"
+    },
+    "prefs_level_none": {
+        "message": "Žiadne"
+    },
+    "prefs_level_on": {
+        "message": "Zapnuté"
+    },
+    "prefs_level_minimal": {
+        "message": "Minimálne"
+    },
+    "prefs_level_low": {
+        "message": "Nízke"
+    },
+    "prefs_level_medium": {
+        "message": "Stredné"
+    },
+    "prefs_level_high": {
+        "message": "Vysoké"
+    },
+    "prefs_level_xhigh": {
+        "message": "Mimoriadne vysoké"
+    },
+    "prefs_level_max": {
+        "message": "Maximálne"
+    },
+    "anthropic_note_temperature_unsupported": {
+        "message": "Vybraný model neprijíma hodnotu teploty a ignoruje toto pole. Namiesto neho použite nastavenie úsilia. Hodnota sa zachová pre prípad návratu k staršiemu modelu."
+    },
+    "anthropic_note_budget_tokens_unsupported": {
+        "message": "Vybraný model neprijíma ručne nastavený rozpočet rozšíreného uvažovania a ignoruje toto pole. Namiesto neho použite nastavenie úsilia. Hodnota sa zachová pre prípad návratu k staršiemu modelu."
+    },
+    "anthropic_note_effort_unsupported": {
+        "message": "Vybraný model nepodporuje nastavenie úsilia. Namiesto neho použite rozpočet rozšíreného uvažovania."
+    },
+    "_api_connecting": {
+        "message": "Pokus o pripojenie k $api_string$ pomocou nasledujúcej konfigurácie...",
+        "placeholders": {
+            "api_string": {
+                "content": "$1"
+            }
+        }
+    },
+    "_api_connecting_model": {
+        "message": "Model"
+    },
+    "_api_connecting_host": {
+        "message": "Hostiteľ"
+    },
+    "_api_connecting_version": {
+        "message": "Verzia"
+    },
+    "prefs_OpenAIComp_AvailableServices": {
+        "message": "Dostupné služby"
+    },
+    "prefs_OpenAIComp_AvailableServices_Info": {
+        "message": "Vyberte jednu z dostupných služieb API kompatibilného s OpenAI alebo ju zadajte ručne."
+    },
+    "Custom": {
+        "message": "Vlastné"
+    },
+    "OpenAIComp_Configs_ConfirmApply": {
+        "message": "Naozaj chcete použiť konfiguráciu „$config_name$“?",
+        "placeholders": {
+            "config_name": {
+                "content": "$1"
+            }
+        }
+    },
+    "apiwebchat_selection_info": {
+        "message": "Ak označíte text, zohľadní sa iba označená časť."
+    },
+    "ChatGPT_chatgpt_api_store": {
+        "message": "Používať úložisko"
+    },
+    "ChatGPT_chatgpt_api_store_info": {
+        "message": "Ak je táto možnosť zapnutá, OpenAI bude ukladať vaše čety."
+    },
+    "prefs_chatgpt_api_temperature_Info": {
+        "message": "Teplota vzorkovania v rozsahu od 0 do 2. Vyššie hodnoty, napríklad 0,8, vedú k náhodnejším výstupom, zatiaľ čo nižšie hodnoty, napríklad 0,2, vedú k sústredenejším a predvídateľnejším výstupom."
+    },
+    "prefs_OptionText_chatgpt_reasoning_summary": {
+        "message": "Súhrn uvažovania"
+    },
+    "prefs_OptionText_chatgpt_reasoning_summary_Info": {
+        "message": "Požiadať API o súhrn uvažovania modelu zobrazený v čete v zbaliteľnom bloku. Podporujú ho iba novšie modely s uvažovaním, napríklad gpt-5, o3 a o4-mini: staršie modely ako o1-pro a o3-mini uvažujú interne, ale súhrn neposkytujú, takže blok zostáva skrytý. Pri modeloch bez podpory uvažovania ponechajte vypnuté."
+    },
+    "prefs_OptionText_chatgpt_reasoning_effort": {
+        "message": "Úsilie pri uvažovaní"
+    },
+    "prefs_OptionText_chatgpt_extra_body_info": {
+        "message": "Ďalšie parametre odosielané pri každom volaní API vo forme objektu JSON, napríklad {\"top_p\": 0.9}. Užitočné pre možnosti, ktoré OpenAI API podporuje, ale ThunderAI ich neponúka. Parametre spravované ThunderAI (model, input, streaming, temperature, reasoning, instructions) tu nemožno prepísať. Neplatná hodnota sa ignoruje."
+    },
+    "prefs_OptionText_chatgpt_reasoning_effort_Info": {
+        "message": "Miera úsilia, ktoré model vynakladá na uvažovanie pred odpoveďou. Nižšie hodnoty poskytujú rýchlejšie a lacnejšie odpovede, vyššie hodnoty dôkladnejšie odpovede. Ponechajte predvolenú hodnotu API, aby rozhodlo OpenAI. Modely bez podpory uvažovania ju ignorujú."
+    },
+    "prefs_OptionText_chatgpt_reasoning_disabled": {
+        "message": "Vypnuté"
+    },
+    "prefs_reasoning_api_default": {
+        "message": "Predvolené podľa API"
+    },
+    "prefs_OptionText_chatgpt_reasoning_summary_auto": {
+        "message": "Automaticky"
+    },
+    "prefs_OptionText_chatgpt_reasoning_summary_detailed": {
+        "message": "Podrobné"
+    },
+    "prefs_OptionText_chatgpt_max_output_tokens_Info": {
+        "message": "Horná hranica počtu tokenov, ktoré môže model vygenerovať v odpovedi, vrátane tokenov na uvažovanie pri modeloch s uvažovaním. Najnižšia prijateľná hodnota je 16. Nechajte pole prázdne alebo nastavte 0, aby rozhodlo API."
+    },
+    "prefs_OptionText_chatgpt_verbosity": {
+        "message": "Podrobnosť odpovede"
+    },
+    "prefs_OptionText_chatgpt_verbosity_Info": {
+        "message": "Požadovaná dĺžka a podrobnosť odpovede bez zmeny príkazu. Podporujú ju iba modely radu gpt-5: pri akomkoľvek inom modeli je pole vypnuté a jeho hodnota sa neodosiela."
+    },
+    "prefs_OptionText_chatgpt_text_format": {
+        "message": "Výstupný formát"
+    },
+    "prefs_OptionText_chatgpt_text_format_Info": {
+        "message": "Vynúti platnú odpoveď JSON. „Objekt JSON“ zaručuje iba platný JSON, preto musí príkaz stále opisovať požadovanú štruktúru, kým „Schéma JSON“ zabezpečuje aj dodržanie schémy uvedenej nižšie. Táto možnosť zmení odpoveď zobrazenú v okne četu na nespracovaný JSON."
+    },
+    "prefs_OptionText_chatgpt_text_format_json_object": {
+        "message": "Objekt JSON"
+    },
+    "prefs_OptionText_chatgpt_text_format_json_schema": {
+        "message": "Schéma JSON"
+    },
+    "prefs_OptionText_chatgpt_text_format_schema_name": {
+        "message": "Názov schémy JSON"
+    },
+    "prefs_OptionText_chatgpt_text_format_schema_name_Info": {
+        "message": "Názov schémy nižšie, ktorý API vyžaduje. Používajte iba písmená, číslice, podčiarkovníky a spojovníky. Ak je pole prázdne, výstupný formát sa vôbec neodosiela."
+    },
+    "prefs_OptionText_chatgpt_text_format_schema": {
+        "message": "Schéma JSON"
+    },
+    "prefs_OptionText_chatgpt_text_format_schema_Info": {
+        "message": "Schéma JSON, ktorú musí odpoveď dodržiavať, vo forme objektu JSON. Používa sa iba vtedy, ak je výstupný formát vyššie nastavený na „Schéma JSON“. Neplatná hodnota sa ignoruje a výstupný formát sa neodosiela."
+    },
+    "prefs_OptionText_chatgpt_top_p_Info": {
+        "message": "Jadrové vzorkovanie: model zvažuje iba tokeny, ktorých kumulatívna pravdepodobnosť dosahuje túto hodnotu. Rozsah je od 0,0 do 1,0. Ak chcete použiť predvolenú hodnotu modelu, nechajte pole prázdne. OpenAI odporúča upravovať buď teplotu, alebo Top P, nie obe naraz. Modely s uvažovaním toto nastavenie neprijímajú: pri výbere takého modelu je pole vypnuté a jeho hodnota sa neodosiela."
+    },
+    "prefs_OptionText_chatgpt_truncation": {
+        "message": "Skrátenie kontextu"
+    },
+    "prefs_OptionText_chatgpt_truncation_Info": {
+        "message": "Čo robiť, keď konverzácia prekročí kontextové okno modelu. Možnosť „Automaticky“ vynecháva správy zo stredu konverzácie, aby sa zmestila, zatiaľ čo možnosť „Vypnuté“ namiesto toho ukončí požiadavku s chybou."
+    },
+    "prefs_OptionText_chatgpt_truncation_auto": {
+        "message": "Automaticky"
+    },
+    "prefs_OptionText_chatgpt_truncation_disabled": {
+        "message": "Vypnuté"
+    },
+    "prefs_OptionText_chatgpt_prompt_cache_key": {
+        "message": "Kľúč vyrovnávacej pamäte príkazov"
+    },
+    "prefs_OptionText_chatgpt_prompt_cache_key_Info": {
+        "message": "Požiadavky s rovnakým kľúčom môžu opätovne využívať vyrovnávaciu pamäť príkazov OpenAI, čo znižuje náklady a oneskorenie pri opakovaných príkazoch. Funguje ľubovoľný zvolený reťazec: použite rovnaký kľúč pri požiadavkách začínajúcich rovnakým textom."
+    },
+    "prefs_OptionText_chatgpt_service_tier": {
+        "message": "Úroveň služby"
+    },
+    "prefs_OptionText_chatgpt_service_tier_Info": {
+        "message": "Úroveň spracovania požiadavky. Možnosti „Flex“ a „Priority“ sú dostupné len pri niektorých predplatných a modeloch. Ak zvolenú úroveň nemožno použiť, API použije predvolenú úroveň."
+    },
+    "prefs_OptionText_chatgpt_service_tier_auto": {
+        "message": "Automaticky"
+    },
+    "prefs_OptionText_chatgpt_service_tier_default": {
+        "message": "Predvolená"
+    },
+    "prefs_OptionText_chatgpt_service_tier_flex": {
+        "message": "Flexibilné spracovanie"
+    },
+    "prefs_OptionText_chatgpt_service_tier_priority": {
+        "message": "Prioritné spracovanie"
+    },
+    "prefs_OptionText_chatgpt_safety_identifier": {
+        "message": "Bezpečnostný identifikátor"
+    },
+    "prefs_OptionText_chatgpt_safety_identifier_Info": {
+        "message": "Stály identifikátor koncového používateľa, ktorý pomáha OpenAI zisťovať zneužitie pochádzajúce od jedného používateľa. Nepoužívajte e-mailovú adresu ani iné osobné údaje: zahashujte ich alebo použite ľubovoľný iný reťazec, ktorý zostáva rovnaký pri vašich požiadavkách. Nahrádza zastaraný parameter „user“."
+    },
+    "prefs_OptionText_chatgpt_include_encrypted_reasoning": {
+        "message": "Zahrnúť šifrované uvažovanie"
+    },
+    "prefs_OptionText_chatgpt_include_encrypted_reasoning_Info": {
+        "message": "Požiadať API o vrátenie uvažovania modelu v šifrovanej podobe, aby sa dalo opakovane použiť medzi požiadavkami bez uloženia v OpenAI. Má význam len pri vypnutej možnosti „Používať úložisko“ a len pri modeloch s uvažovaním."
+    },
+    "chatgpt_note_sampling_unsupported": {
+        "message": "Vybraný model toto nastavenie neprijíma a ignoruje toto pole. Namiesto neho použite nastavenie úsilia pri uvažovaní. Hodnota sa zachová pre prípad návratu k inému modelu."
+    },
+    "chatgpt_note_reasoning_unsupported": {
+        "message": "Vybraný model nepodporuje uvažovanie, takže sa toto nastavenie neodosiela. Hodnota sa zachová pre prípad návratu k modelu s uvažovaním."
+    },
+    "chatgpt_note_verbosity_unsupported": {
+        "message": "Vybraný model nepodporuje nastavenie podrobnosti odpovede, takže sa neodosiela. Hodnota sa zachová pre prípad návratu k modelu, ktorý ho podporuje."
+    },
+    "prefs_ollama_temperature_Info": {
+        "message": "Teplota modelu. Zvýšením teploty bude model odpovedať kreatívnejšie. Predvolená hodnota je 0,8. Odporúča sa používať hodnoty od 0 do 1."
+    },
+    "prefs_ollama_think": {
+        "message": "Zapnúť uvažovanie"
+    },
+    "prefs_ollama_think_Info": {
+        "message": "Nechať model uvažovať pred odpoveďou. Možnosť „Predvolené podľa modelu“ nič neodosiela a necháva rozhodnutie na modeli, čo pri niektorých modeloch znamená, že aj tak uvažujú: ak chcete uvažovanie výslovne vypnúť, vyberte „Vypnuté“. Dostupné úrovne uvažovania závisia od vybraného modelu a zobrazia sa po jeho výbere."
+    },
+    "prefs_ollama_think_default": {
+        "message": "Predvolené podľa modelu"
+    },
+    "ollama_note_thinking_unsupported": {
+        "message": "Vybraný model nehlási podporu uvažovania, preto sa toto nastavenie ignoruje."
+    },
+    "ollama_num_ctx_max_info": {
+        "message": "Tento model podporuje až $MAX$ kontextových tokenov.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "131072"
+            }
+        }
+    },
+    "prefs_Ollama_API_Key": {
+        "message": "Kľúč API Ollama"
+    },
+    "prefs_Ollama_API_Key_Info": {
+        "message": "Potrebný iba pre hostované API na ollama.com alebo pre vlastný server za proxy vyžadujúci overenie. Pri štandardnej lokálnej inštalácii Ollama nechajte pole prázdne."
+    },
+    "prefs_ollama_keep_alive": {
+        "message": "Ponechať model načítaný"
+    },
+    "prefs_ollama_keep_alive_Info": {
+        "message": "Ako dlho Ollama ponechá model v pamäti po požiadavke: trvanie napríklad 5m alebo 30m, -1 na trvalé načítanie alebo 0 na okamžité uvoľnenie. Ak chcete použiť predvolenú hodnotu servera (5 minút), nechajte pole prázdne. Zvýšenie je užitočné pri automatickom označovaní, filtrovaní spamu alebo vytváraní súhrnov prijatej pošty, pretože inak by sa model načítaval pri každej správe."
+    },
+    "Ollama_System_Prompt": {
+        "message": "Systémový príkaz"
+    },
+    "Ollama_System_Prompt_Info": {
+        "message": "Odosiela sa ako systémová správa na začiatku každej konverzácie, aby modelu určil rolu alebo trvalé pokyny."
+    },
+    "prefs_OptionText_ollama_extra_options": {
+        "message": "Dodatočné možnosti"
+    },
+    "prefs_OptionText_ollama_extra_options_info": {
+        "message": "Ďalšie parametre odosielané v objekte 'options' rozhrania Ollama ako objekt JSON. Užitočné pre možnosti, ktoré ThunderAI neponúka, napríklad {\"top_p\": 0.9, \"seed\": 42} alebo {\"num_predict\": 512}. Parametre spravované ThunderAI (počet kontextových tokenov, teplota) tu nemožno prepísať. Neplatná hodnota sa ignoruje."
+    },
+    "prefs_ollama_format_json": {
+        "message": "Vynútiť výstup JSON"
+    },
+    "prefs_ollama_format_json_Info": {
+        "message": "Ak je táto možnosť zapnutá, Ollama musí vrátiť platnú odpoveď JSON. Funguje iba s modelmi, ktoré podporujú štruktúrovaný výstup."
+    },
+    "chatgpt_win_change_reply_type": {
+        "message": "Kliknutím zmeníte typ odpovede"
+    },
+    "prefs_OptionText_add_tags_exclusions_exact_match": {
+        "message": "Presná zhoda vylúčených položiek"
+    },
+    "prefs_OptionText_add_tags_exclusions_exact_match_Info": {
+        "message": "Ak je táto možnosť zapnutá, slová v zozname vylúčených položiek sa musia presne zhodovať so značkami. V opačnom prípade sa za zhodu považuje aj výskyt slova v značke."
+    },
+    "customDataPH_manageDataPH": {
+        "message": "Správa zástupných premenných údajov"
+    },
+    "customDataPH_placeholdersCount": {
+        "message": "Počet zástupných premenných údajov: $COUNT$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "customDataPH_manageDataPH_info_default_3": {
+        "message": "Predvolené zástupné premenné údajov môžete používať aj s automatickým dopĺňaním, rovnako ako pri písaní vlastných príkazov."
+    },
+    "customDataPH_manageDataPH_info_default": {
+        "message": "Na tejto stránke môžete definovať vlastné zástupné premenné údajov používané vo vlastných príkazoch."
+    },
+    "customDataPH_manageDataPH_info_default_2": {
+        "message": "Existujúce zástupné premenné údajov s rovnakým ID sa prepíšu. Premenné s novými ID sa pridajú."
+    },
+    "customDataPH_ExportAll": {
+        "message": "Exportovať všetky vlastné zástupné premenné údajov"
+    },
+    "customDataPH_Import": {
+        "message": "Importovať nové zástupné premenné údajov"
+    },
+    "customDataPH_form_label_Text": {
+        "message": "Text zástupnej premennej údajov"
+    },
+    "customDataPH_saving_custom": {
+        "message": "Ukladajú sa vlastné zástupné premenné údajov..."
+    },
+    "customDataPH_saved": {
+        "message": "Vlastné zástupné premenné údajov boli uložené!"
+    },
+    "customDataPH_save_error": {
+        "message": "Chyba pri ukladaní vlastných zástupných premenných údajov:"
+    },
+    "customDataPH_btnAddNewCommit": {
+        "message": "Pridať zástupnú premennú údajov"
+    },
+    "importCustomDataPH_confirmText": {
+        "message": "Chystáte sa importovať nové vlastné zástupné premenné údajov."
+    },
+    "importCustomDataPH_start_import": {
+        "message": "Spúšťa sa import vlastných zástupných premenných údajov..."
+    },
+    "importCustomDataPH_import_completed": {
+        "message": "Import vlastných zástupných premenných údajov bol dokončený! Ak chcete uložiť zmeny, kliknite na tlačidlo „Uložiť všetko“."
+    },
+    "importCustomDataPH_invalidFile": {
+        "message": "Súbor, ktorý sa pokúšate importovať, nie je platným súborom vlastných zástupných premenných údajov."
+    },
+    "importCustomDataPH_invalidDataPHs": {
+        "message": "Súbor, ktorý sa pokúšate importovať, neobsahuje žiadne platné vlastné zástupné premenné údajov."
+    },
+    "customDataPH_add_to_menu": {
+        "message": "Použiteľné v príkazoch pridaných do ponuky"
+    },
+    "prefs_OptionText_chatgpt_web_br_replace_info": {
+        "message": "Upozorňujeme, že všetky značky <br> v odpovedi AI sa nahradia zalomeniami riadkov."
+    },
+    "prefs_OpenAIComp_AddManually": {
+        "message": "Pridať ručne"
+    },
+    "prefs_OpenAIComp_ClearList": {
+        "message": "Vymazať zoznam"
+    },
+    "OpenAIComp_ClearModelsList_Confirm": {
+        "message": "Naozaj chcete vymazať zoznam modelov? Túto akciu nemožno vrátiť späť."
+    },
+    "prefs_api_temperature": {
+        "message": "Teplota"
+    },
+    "prefs_openai_comp_temperature_Info": {
+        "message": "Teplota vzorkovania v rozsahu od 0 do 2. Vyššie hodnoty, napríklad 0,8, vedú k náhodnejším výstupom, zatiaľ čo nižšie hodnoty, napríklad 0,2, vedú k sústredenejším a predvídateľnejším výstupom."
+    },
+    "chatgpt_click_force_completion": {
+        "message": "Zdá sa, že nie je možné zistiť, či ChatGPT dokončil svoju prácu. Kliknite sem a vynúťte dokončenie úlohy."
+    },
+    "warn_API_needed": {
+        "message": "Ak chcete využívať túto funkciu, potrebujete integráciu cez API namiesto webovej integrácie ChatGPT. Konkrétne API môžete určiť na stránke nastavení funkcie: najprv začiarknite políčko vyššie a potom kliknite na tlačidlo vľavo."
+    },
+    "specific_integration_mandatory_badge": {
+        "message": "Povinné"
+    },
+    "specific_integration_mandatory_chatgpt_web": {
+        "message": "Táto možnosť je povinná a nemožno ju vypnúť: webová integrácia ChatGPT vybraná ako globálne pripojenie túto funkciu nedokáže spustiť. Vyberte konkrétne API nižšie."
+    },
+    "specific_integration_mandatory_no_connection": {
+        "message": "Táto možnosť je povinná a nemožno ju vypnúť: zatiaľ nie je vybrané žiadne globálne pripojenie AI. Vyberte konkrétne API nižšie alebo nastavte globálne pripojenie v nastaveniach ThunderAI."
+    },
+    "prefs_specific_api_indicator": {
+        "message": "Používa sa $1",
+        "placeholders": {
+            "1": {
+                "content": "$1"
+            }
+        }
+    },
+    "prefs_google_gemini_thinking_budget": {
+        "message": "Rozpočet uvažovania"
+    },
+    "prefs_google_gemini_thinking_budget_Info": {
+        "message": "Určte počet tokenov používaných na uvažovanie. Ak vybraný model nepodporuje uvažovanie alebo chcete použiť predvolenú metódu, nechajte pole prázdne. Zadajte 0 na vypnutie uvažovania alebo -1 na zapnutie dynamického uvažovania."
+    },
+    "prefs_api_max_output_tokens": {
+        "message": "Maximum výstupných tokenov"
+    },
+    "prefs_api_top_p": {
+        "message": "Top P"
+    },
+    "prefs_api_top_k": {
+        "message": "Top K"
+    },
+    "prefs_api_extra_body": {
+        "message": "Dodatočné údaje tela požiadavky"
+    },
+    "prefs_api_extra_headers": {
+        "message": "Dodatočné hlavičky"
+    },
+    "prefs_google_gemini_max_output_tokens_Info": {
+        "message": "Maximálny počet tokenov, ktoré možno vygenerovať v odpovedi. Nechajte pole prázdne alebo nastavte 0, aby rozhodol model."
+    },
+    "prefs_google_gemini_top_p_Info": {
+        "message": "Jadrové vzorkovanie: model zvažuje iba tokeny, ktorých kumulatívna pravdepodobnosť dosahuje túto hodnotu. Prípustný rozsah a predvolená hodnota sa líšia v závislosti od modelu. Nechajte pole prázdne, ak nechcete nastavovať parameter vo volaní API."
+    },
+    "prefs_google_gemini_top_k_Info": {
+        "message": "Pri každom ďalšom tokene vyberá iba z K najpravdepodobnejších možností, čím odstraňuje odpovede s nízkou pravdepodobnosťou. Nie každý model tento parameter podporuje. Nechajte pole prázdne, ak nechcete nastavovať parameter vo volaní API."
+    },
+    "prefs_google_gemini_extra_body_Info": {
+        "message": "Ďalšie parametre odosielané pri každom volaní API vo forme objektu JSON. Užitočné pre možnosti, ktoré Gemini API podporuje, ale ThunderAI ich neponúka, napríklad {\"safetySettings\": []} alebo {\"generationConfig\": {\"seed\": 42}}. Kľúče v \"generationConfig\" sa zlúčia s kľúčmi vytvorenými ThunderAI. Parametre spravované ThunderAI (contents, system instruction, thinking, temperature, max output tokens, top P, top K) tu nemožno prepísať. Neplatná hodnota sa ignoruje."
+    },
+    "prefs_google_gemini_temperature_Info": {
+        "message": "Tento parameter musí byť číslo od 0,0 do 2,0. Reguluje náhodnosť výstupu. Predvolená hodnota závisí od modelu. Nechajte pole prázdne, ak nechcete nastavovať parameter vo volaní API."
+    },
+    "SelectAll": {
+        "message": "Vybrať všetko"
+    },
+    "DeselectAll": {
+        "message": "Zrušiť celý výber"
+    },
+    "Anthropic_System_Prompt": {
+        "message": "Systémový príkaz"
+    },
+    "Anthropic_System_Prompt_Info": {
+        "message": "Výkon Claude môžete zlepšiť určením jeho roly pomocou systémového príkazu. Táto technika, známa ako priraďovanie rolí, je najúčinnejším spôsobom používania systémových príkazov v Claude. Vhodná rola môže z univerzálneho asistenta Claude vytvoriť vášho virtuálneho odborníka na konkrétnu oblasť."
+    },
+    "prefs_anthropic_temperature_Info": {
+        "message": "Miera náhodnosti v odpovedi. Rozsah je od 0,0 do 1,0 a pri prázdnom poli je predvolená hodnota 1,0. Novšie modely Claude toto nastavenie vôbec neprijímajú a namiesto neho používajú nastavenie úsilia: pri výbere takého modelu je pole vypnuté a jeho hodnota sa neodosiela."
+    },
+    "Optional_Permission_Denied_Model_Fetching": {
+        "message": "Zamietli ste voliteľné oprávnenie potrebné na načítanie modelov pre túto integráciu."
+    },
+    "prefs_OptionText_auto_summary_Info": {
+        "message": "Ak je táto možnosť zapnutá, ThunderAI pri otvorení e-mailových správ automaticky vytvára a zobrazuje súhrny AI nad správami. Znamená to, že všetky správy, ktorých náhľad zobrazíte, sa okamžite odošlú nastavenej službe AI."
+    },
+    "customPrompts_export_include_api_settings": {
+        "message": "Chcete zahrnúť nastavenia API do exportu? Upozorňujeme, že do súboru sa uloží aj kľúč API!"
+    },
+    "prefs_OptionText_calendar_no_selection": {
+        "message": "Nevyžadovať označenie textu"
+    },
+    "prefs_OptionText_calendar_no_selection_Info": {
+        "message": "Ak je táto možnosť zapnutá, text nemusíte označovať. Na získanie udalosti kalendára sa použije celé telo správy."
+    },
+    "prefs_OptionText_calendar_no_selection_missing_placeholder": {
+        "message": "Na zapnutie tejto možnosti musí príkaz obsahovať zástupnú premennú {%mail_text_body_or_selected%} alebo {%mail_html_body_or_selected%}. Pridajte jednu z nich do príkazu alebo obnovte predvolený príkaz."
+    },
+    "prefs_OptionText_calendar_no_selection_save_missing_placeholder": {
+        "message": "Možnosť „Nevyžadovať označenie textu“ je zapnutá, preto musí príkaz obsahovať zástupnú premennú {%mail_text_body_or_selected%} alebo {%mail_html_body_or_selected%}. Pridajte jednu z nich do príkazu alebo obnovte predvolený príkaz."
+    },
+    "prefs_OptionText_calendar_no_selection_policy_missing_placeholder": {
+        "message": "Vaša organizácia túto možnosť zapla, ale príkaz neobsahuje ani {%mail_text_body_or_selected%}, ani {%mail_html_body_or_selected%}, takže telo správy sa neodosiela AI. Pridajte jednu z týchto zástupných premenných do príkazu alebo obnovte predvolený príkaz."
+    },
+    "managed_banner": {
+        "message": "Niektoré nastavenia spravuje vaša organizácia a nemožno ich zmeniť."
+    },
+    "managed_banner_org": {
+        "message": "Niektoré nastavenia spravuje $ORG$ a nemožno ich zmeniť.",
+        "placeholders": {
+            "org": {
+                "content": "$1",
+                "example": "ACME Corp"
+            }
+        }
+    },
+    "managed_marker": {
+        "message": "Spravované"
+    },
+    "managed_marker_org": {
+        "message": "Spravuje $ORG$",
+        "placeholders": {
+            "org": {
+                "content": "$1",
+                "example": "ACME Corp"
+            }
+        }
+    },
+    "managed_marker_tooltip": {
+        "message": "Toto nastavenie určujú konfiguračné pravidlá vašej organizácie a nemožno ho tu zmeniť."
+    },
+    "managed_prompt_text_tooltip": {
+        "message": "Tento text príkazu určujú konfiguračné pravidlá vašej organizácie a nemožno ho tu zmeniť. Stále ho môžete označiť a skopírovať."
+    },
+    "managed_restriction_tooltip": {
+        "message": "Túto akciu zakazujú konfiguračné pravidlá vašej organizácie."
+    },
+    "managed_restriction_prompts": {
+        "message": "Správa príkazov je vypnutá konfiguračnými pravidlami vašej organizácie. Príkazy nemožno vytvárať, kopírovať, importovať ani exportovať; vaše existujúce vlastné príkazy sú iba na čítanie a nie sú dostupné v ponukách."
+    },
+    "customPrompts_policy_inert_note": {
+        "message": "Iba na čítanie a nedostupné v ponukách: konfiguračné pravidlá vašej organizácie zakazujú správu príkazov. Váš príkaz nie je odstránený."
+    },
+    "managed_restriction_default_prompts": {
+        "message": "Vstavané príkazy sú vypnuté konfiguračnými pravidlami vašej organizácie. Stále sú tu uvedené, ale nie sú dostupné v ponukách."
+    },
+    "customPrompts_policy_default_inert_note": {
+        "message": "Nedostupné v ponukách: konfiguračné pravidlá vašej organizácie zakazujú vstavané príkazy."
+    },
+    "menu_order_badge_policy_inactive": {
+        "message": "Zakázané pravidlami"
+    },
+    "menu_order_badge_shadowed": {
+        "message": "Vypnuté: duplicitné ID"
+    },
+    "managed_restriction_wizard": {
+        "message": "Sprievodca nastavením je vypnutý konfiguračnými pravidlami vašej organizácie. Vaše pripojenie AI je nastavené centrálne."
+    },
+    "managed_restriction_wizard_title": {
+        "message": "Sprievodca nastavením je nedostupný"
+    },
+    "managed_restriction_add_tags_account_settings": {
+        "message": "Nastavenia jednotlivých účtov sú vypnuté konfiguračnými pravidlami vašej organizácie. Všetky účty používajú nastavenia vyššie."
+    },
+    "customPrompts_org_badge": {
+        "message": "Organizácia"
+    },
+    "customPrompts_org_shadowing_note": {
+        "message": "Jeden z vašich príkazov používa rovnaké ID a je vypnutý, kým je tento príkaz organizácie aktívny."
+    },
+    "customPrompts_shadowed_note": {
+        "message": "Vypnuté: príkaz organizácie používa rovnaké ID. Váš príkaz sa zachová a bude znova fungovať po odstránení príkazu organizácie."
+    },
+    "copy_text": {
+        "message": "kópia"
+    },
+    "spam_check_in_progress": {
+        "message": "Prebieha kontrola spamu..."
+    },
+    "prefs_OptionText_summarize_auto": {
+        "message": "Automaticky vytvárať súhrny správ"
+    },
+    "prefs_OptionText_summarize_auto_Info": {
+        "message": "Vyberte, či sa majú pri zobrazení správ automaticky vytvárať súhrny. Vyžaduje pripojenie cez API (nie webové rozhranie ChatGPT)."
+    },
+    "prefs_OptionText_summarize_display_mode": {
+        "message": "Zobraziť súhrn v"
+    },
+    "prefs_OptionText_summarize_display_mode_Info": {
+        "message": "Vyberte, kde sa zobrazí výsledok súhrnu. Vložený režim zobrazí panel súhrnu priamo v oblasti správy. Režim okna četu otvorí okno četu AI."
+    },
+    "prefs_OptionText_summarize_max_display_length": {
+        "message": "Maximálna dĺžka zobrazenia"
+    },
+    "prefs_OptionText_summarize_max_display_length_Info": {
+        "message": "Maximálny počet znakov zobrazených vo vloženom súhrne. Hodnota 0 znamená bez obmedzenia."
+    },
+    "prefs_OptionText_max_messages": {
+        "message": "Maximálny počet správ"
+    },
+    "prefs_OptionText_summarize_max_messages_Info": {
+        "message": "Maximálny počet správ, pre ktoré možno naraz vytvoriť súhrn v režime webového četu. Pri prekročení limitu sa operácia zablokuje s upozornením. Hodnota 0 znamená bez obmedzenia."
+    },
+    "prefs_OptionText_summarize_strip_formatting": {
+        "message": "Odstrániť formátovanie"
+    },
+    "prefs_OptionText_summarize_strip_formatting_Info": {
+        "message": "Odstráni formátovanie HTML a Markdown zo súhrnu vytvoreného AI a zobrazí iba obyčajný text."
+    },
+    "prefs_OptionText_summarize_force_lang": {
+        "message": "Vynútiť jazyk súhrnu"
+    },
+    "prefs_OptionText_summarize_force_lang_Info": {
+        "message": "Ak je táto možnosť zapnutá, súhrn sa vždy napíše vo vybranom jazyku bez ohľadu na jazyk e-mailov. Už vytvorené súhrny sa neaktualizujú: na ich opätovné vytvorenie použite „Obnoviť súhrn“."
+    },
+    "prefs_OptionText_summarize_lang_Info": {
+        "message": "Jazyk súhrnu. Ak chcete použiť predvolený jazyk z nastavení ThunderAI, nechajte pole prázdne. Ak sú obe polia prázdne, jazyk sa nevynúti."
+    },
+    "prompt_summarize_force_lang": {
+        "message": "Súhrn musí byť napísaný v jazyku"
+    },
+    "summarize_info_additional_statements": {
+        "message": "Na koniec príkazu sa pridá tento pokyn:"
+    },
+    "Summarize_auto_senders_title": {
+        "message": "Zoznam odosielateľov na automatické vytváranie súhrnov"
+    },
+    "Summarize_auto_senders_infoline": {
+        "message": "Súhrny e-mailov od týchto odosielateľov sa vytvárajú automaticky, bez kliknutia. Súhrn sa vytvorí pri prijatí e-mailu alebo pri jeho otvorení, ak sa nevytvoril pri prijatí."
+    },
+    "Summarize_auto_senders_infoline2": {
+        "message": "Zadajte jednu e-mailovú adresu na riadok alebo ich oddeľte čiarkami. Použite „@domain.com“ pre všetkých odosielateľov z celej domény."
+    },
+    "Summarize_auto_senders_notice": {
+        "message": "Automatické vytváranie súhrnov je vypnuté, ale pre odosielateľov v zozname nižšie sa súhrny stále vytvárajú automaticky."
+    },
+    "Summarize_auto_senders_disabled_note": {
+        "message": "Nie je dostupné pri nastavení automatického súhrnu pri prijatí e-mailu: v tomto režime sa súhrn vytvára pre každý prichádzajúci e-mail."
+    },
+    "prefs_OptionText_summarize_auto_senders": {
+        "message": "Automaticky vytvárať súhrny správ od týchto odosielateľov"
+    },
+    "prefs_OptionText_summarize_auto_senders_Info": {
+        "message": "Ak je táto možnosť zapnutá, súhrny e-mailov od odosielateľov uvedených nižšie sa vytvárajú automaticky, aj keď je automatické vytváranie súhrnov vyššie vypnuté."
+    },
+    "prefs_OptionText_summarize_auto_senders_list_Info": {
+        "message": "Adresy odosielateľov pre automatické vytváranie súhrnov:"
+    },
+    "summarize_see_more": {
+        "message": "Zobraziť viac"
+    },
+    "summarize_see_less": {
+        "message": "Zobraziť menej"
+    },
+    "summarize_title": {
+        "message": "Prehľad ThunderAI"
+    },
+    "summarize_too_many_messages": {
+        "message": "Označili ste $SELECTED$ správ, ale naraz možno vytvoriť súhrn najviac $MAX$ správ. Označte menej správ.",
+        "placeholders": {
+            "selected": {
+                "content": "$1"
+            },
+            "max": {
+                "content": "$2"
+            }
+        }
+    },
+    "get_ai_summary": {
+        "message": "Súhrn AI"
+    },
+    "batch_stop_processing": {
+        "message": "Zastaviť spracovanie"
+    },
+    "batch_stopping": {
+        "message": "Zastavuje sa..."
+    },
+    "batch_stop_tooltip": {
+        "message": "Zastaviť prebiehajúce úlohy spracovania e-mailov (automatické pridávanie značiek, filter spamu, vytváranie súhrnov, preklady)"
+    },
+    "batch_progress_x": {
+        "message": "Spracované správy: $COUNT$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "batch_stopped_notice": {
+        "message": "Spracovanie e-mailov bolo zastavené. Počet spracovaných správ: $COUNT$.",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "batch_stop_source": {
+        "message": "Zastavenie dávky"
+    },
+    "batch_stopped_rate_limit": {
+        "message": "Spracovanie e-mailov bolo zastavené po $COUNT$ správach: bol prekročený limit požiadaviek alebo kvóta poskytovateľa AI. Skúste znova neskôr.",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "batch_stopped_retry_after": {
+        "message": "Spracovanie e-mailov bolo zastavené po $COUNT$ správach: poskytovateľ AI neprijíma požiadavky a žiada o opakovanie pokusu o $WAIT$.",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            },
+            "wait": {
+                "content": "$2"
+            }
+        }
+    },
+    "api_retry_after_hint": {
+        "message": "Poskytovateľ AI žiada o opakovanie pokusu o $WAIT$.",
+        "placeholders": {
+            "wait": {
+                "content": "$1"
+            }
+        }
+    },
+    "add_tags_too_many_messages": {
+        "message": "Označili ste $SELECTED$ správ, ale naraz možno pridať značky najviac k $MAX$ správam. Označte menej správ.",
+        "placeholders": {
+            "selected": {
+                "content": "$1"
+            },
+            "max": {
+                "content": "$2"
+            }
+        }
+    },
+    "summarize_generating": {
+        "message": "Vytvára sa súhrn..."
+    },
+    "summarize_error": {
+        "message": "Súhrn sa nepodarilo vytvoriť"
+    },
+    "summarize_error_no_message_id": {
+        "message": "Správu sa nepodarilo prečítať: súhrn by sa vytvoril iba z predmetu."
+    },
+    "summarize_click_to_generate": {
+        "message": "Kliknutím sem vytvoríte súhrn"
+    },
+    "summarize_chatgpt_web_not_supported": {
+        "message": "Automatické vytváranie súhrnov vyžaduje pripojenie cez API. Nastavte pripojenie cez API v nastaveniach ThunderAI."
+    },
+    "summarize_refresh": {
+        "message": "Obnoviť súhrn"
+    },
+    "spamfilter_refresh": {
+        "message": "Obnoviť hlásenie spamu"
+    },
+    "spamfilter_delete": {
+        "message": "Odstrániť hlásenie spamu"
+    },
+    "summarize_delete": {
+        "message": "Odstrániť súhrn"
+    },
+    "generic_error_dismiss": {
+        "message": "Zavrieť upozornenie"
+    },
+    "prefs_OptionText_translate": {
+        "message": "Preložiť e-mail"
+    },
+    "prefs_OptionText_translate_use_specific_integration_Info": {
+        "message": "Ak je táto možnosť zapnutá, na preklad e-mailov sa použije model a API uvedené nižšie bez ohľadu na výber na stránke nastavení ThunderAI."
+    },
+    "prefs_OptionText_translate_Info": {
+        "message": "Ak je táto možnosť zapnutá, do tela správy sa pridá tlačidlo prekladu."
+    },
+    "prefs_OptionText_btnManageTranslateInfo": {
+        "message": "Spravovať nastavenia prekladu"
+    },
+    "Translate_PageTitle": {
+        "message": "Správa nastavení prekladu"
+    },
+    "Translate_info_default": {
+        "message": "Na tejto stránke môžete upraviť predvolený príkaz používaný na preklad e-mailov."
+    },
+    "Translate_prompt_text_title": {
+        "message": "Aktuálny text príkazu"
+    },
+    "prefs_OptionText_translate_auto": {
+        "message": "Automaticky prekladať správy"
+    },
+    "prefs_OptionText_action_auto_disabled": {
+        "message": "Vypnuté"
+    },
+    "prefs_OptionText_action_auto_manual": {
+        "message": "Iba ručne pomocou tlačidla"
+    },
+    "prefs_OptionText_action_auto_automatic": {
+        "message": "Pri otvorení e-mailu"
+    },
+    "prefs_OptionText_translate_auto_Info": {
+        "message": "Vyberte, kedy sa majú správy prekladať: vypnuté, iba po kliknutí na tlačidlo alebo automaticky pri otvorení správy."
+    },
+    "prefs_OptionText_display_mode_inline": {
+        "message": "Panel správy (vložené zobrazenie)"
+    },
+    "prefs_OptionText_display_mode_webchat": {
+        "message": "Okno četu"
+    },
+    "prefs_OptionText_translate_max_display_length": {
+        "message": "Maximálna dĺžka zobrazeného prekladu"
+    },
+    "prefs_OptionText_translate_max_display_length_Info": {
+        "message": "Maximálny počet znakov zobrazených vo vloženom preklade. 0 = bez obmedzenia. Pri nastavenom limite sa dlhší text skráti a zobrazí sa prepínač „Zobraziť viac“."
+    },
+    "translate_see_more": {
+        "message": "Zobraziť viac"
+    },
+    "translate_see_less": {
+        "message": "Zobraziť menej"
+    },
+    "prefs_OptionText_translate_lang": {
+        "message": "Cieľový jazyk prekladu"
+    },
+    "prefs_OptionText_translate_lang_Info": {
+        "message": "Jazyk, do ktorého sa majú e-maily prekladať. Ak je prázdny, použije sa nastavenie predvoleného jazyka."
+    },
+    "prefs_OptionText_translate_exclude_lang": {
+        "message": "Vylúčiť jazyky"
+    },
+    "prefs_OptionText_translate_exclude_lang_Info": {
+        "message": "Zoznam kódov jazykov oddelených čiarkami (napr. en, fr, it), ktoré sa nemajú prekladať. Ak je e-mail v niektorom z týchto jazykov, AI preklad preskočí a označí ho ako preskočený."
+    },
+    "prefs_OptionText_Translate_main_prompt": {
+        "message": "Príkaz opisujúci úlohu prekladu:"
+    },
+    "translate_generating": {
+        "message": "Prekladá sa..."
+    },
+    "translate_click_to_generate": {
+        "message": "Kliknutím sem preložíte tento e-mail"
+    },
+    "get_ai_translation": {
+        "message": "Preklad AI"
+    },
+    "translate_chatgpt_web_not_supported": {
+        "message": "Automatický preklad vyžaduje pripojenie cez API. Nastavte pripojenie cez API v nastaveniach ThunderAI."
+    },
+    "translate_refresh": {
+        "message": "Obnoviť preklad"
+    },
+    "translate_delete": {
+        "message": "Odstrániť preklad"
+    },
+    "translate_banner_title": {
+        "message": "Preklad AI"
+    },
+    "translate_error": {
+        "message": "Preklad zlyhal."
+    },
+    "translate_error_no_message_id": {
+        "message": "Správu sa nepodarilo prečítať: preklad by sa vytvoril iba z predmetu."
+    },
+    "translate_no_language_configured": {
+        "message": "Jazyk prekladu nie je nastavený. Nastavte jazyk v nastaveniach prekladu alebo predvolený jazyk vo všeobecných nastaveniach."
+    },
+    "translate_skipped": {
+        "message": "Preklad bol preskočený: jazyk je vylúčený alebo zhodný s cieľovým jazykom."
+    },
+    "antispam_by": {
+        "message": "Kontrola spamu od"
+    },
+    "spam_badge_tooltip": {
+        "message": "Hodnotenie spamu — kliknutím zobrazíte vysvetlenie"
+    },
+    "summary_by": {
+        "message": "Súhrn od"
+    },
+    "translate_by": {
+        "message": "Preklad od"
+    },
+    "prefs_THStats_1": {
+        "message": "Chcete prehľadné štatistiky svojich e-mailov?"
+    },
+    "prefs_THStats_2": {
+        "message": "Vyskúšajte ThunderStats!"
+    },
+    "prefs_OptionText_chatgpt_win_pos_text": {
+        "message": "Poloha okna četu AI"
+    },
+    "prefs_OptionText_chatgpt_win_top": {
+        "message": "Zhora"
+    },
+    "prefs_OptionText_chatgpt_win_left": {
+        "message": "Zľava"
+    },
+    "prefs_chatgpt_win_save_position": {
+        "message": "Automaticky uložiť polohu okna pri použití tlačidla Zatvoriť."
+    },
+    "prefs_chatgpt_win_position_info": {
+        "message": "Ak chcete použiť predvolenú polohu, nechajte pole prázdne."
+    },
+    "prefs_OptionText_action_auto_batch": {
+        "message": "Pri prijatí e-mailu"
+    },
+    "placeholder_string": {
+        "message": "Zástupná premenná"
+    },
+    "menu_order_title": {
+        "message": "Poradie ponuky"
+    },
+    "menu_order_popup_list_title": {
+        "message": "Rozbaľovacia ponuka"
+    },
+    "menu_order_context_list_title": {
+        "message": "Kontextová ponuka"
+    },
+    "menu_order_saved": {
+        "message": "Poradie ponuky bolo uložené!"
+    },
+    "menu_order_save_error": {
+        "message": "Chyba pri ukladaní poradia ponuky:"
+    },
+    "menu_order_reset_all": {
+        "message": "Obnoviť všetko"
+    },
+    "menu_order_reset_all_tooltip": {
+        "message": "Obnoví predvolené poradie, viditeľnosť a ikony všetkých položiek ponuky. Zmeny uplatníte stlačením tlačidla „Uložiť všetko“."
+    },
+    "menu_order_tab_reading": {
+        "message": "Čítanie"
+    },
+    "menu_order_tab_composing": {
+        "message": "Písanie"
+    },
+    "menu_order_tab_dot_tooltip": {
+        "message": "Vybraný príkaz sa zobrazuje aj v tomto zozname"
+    },
+    "menu_order_badge_default": {
+        "message": "Predvolený"
+    },
+    "menu_order_badge_special": {
+        "message": "Špeciálny"
+    },
+    "menu_order_badge_custom": {
+        "message": "Vlastný"
+    },
+    "menu_order_badge_org": {
+        "message": "Organizácia"
+    },
+    "menu_order_type_reading": {
+        "message": "Čítanie"
+    },
+    "menu_order_type_composing": {
+        "message": "Písanie"
+    },
+    "menu_order_type_always": {
+        "message": "Vždy"
+    },
+    "menu_order_btn_label": {
+        "message": "Spravovať nastavenia poradia ponuky"
+    },
+    "menu_position_btn_label": {
+        "message": "Poradie v ponuke"
+    },
+    "menu_order_info": {
+        "message": "Presúvajte položky myšou, aby ste zmenili ich poradie, alebo ich presúvajte medzi viditeľnými a skrytými položkami, aby ste ich v jednotlivých ponukách zobrazili alebo skryli. Príkaz skrytý vo všetkých ponukách je vypnutý, kým ho znova nezviditeľníte."
+    },
+    "menu_order_active_items": {
+        "message": "Viditeľné položky"
+    },
+    "menu_order_hidden_items": {
+        "message": "Skryté položky"
+    },
+    "menu_order_icon_label": {
+        "message": "Vybrať ikonu"
+    },
+    "menu_order_icon_none": {
+        "message": "(žiadna)"
+    },
+    "menu_order_icon_default": {
+        "message": "Predvolená ikona"
+    },
+    "menu_order_legend_type": {
+        "message": "Kedy sa zobrazuje:"
+    },
+    "menu_order_legend_type_always": {
+        "message": "Zobrazuje sa pri čítaní aj písaní"
+    },
+    "menu_order_legend_type_reading": {
+        "message": "Zobrazuje sa iba pri čítaní správy"
+    },
+    "menu_order_legend_type_composing": {
+        "message": "Zobrazuje sa iba pri písaní správy"
+    },
+    "menu_order_legend_source": {
+        "message": "Typ príkazu:"
+    },
+    "menu_order_legend_source_default": {
+        "message": "Vstavaný príkaz zahrnutý v ThunderAI"
+    },
+    "menu_order_legend_source_special": {
+        "message": "Príkaz súvisiaci s funkciou (napr. značky, kalendár)"
+    },
+    "menu_order_legend_source_custom": {
+        "message": "Vami vytvorený príkaz"
+    },
+    "prefs_ConnectionSettingsTitle": {
+        "message": "Nastavenia pripojenia"
+    },
+    "prefs_BasicSettingsTitle": {
+        "message": "Základné nastavenia"
+    },
+    "prefs_FeaturesTitle": {
+        "message": "Funkcie"
+    },
+    "prefs_FeaturesSubtitle": {
+        "message": "Zapnite to, čo potrebujete. Každú funkciu upravte na jej vlastnej stránke nastavení."
+    },
+    "prefs_FeaturesNoConnection": {
+        "message": "Ak chcete povoliť tieto funkcie, vyberte vyššie pripojenie AI."
+    },
+    "prefs_advanced_options": {
+        "message": "Rozšírené nastavenia"
+    },
+    "prefs_privacy_more_info": {
+        "message": "Kliknutím sem získate viac informácií o ochrane súkromia"
+    },
+    "connTest_idle": {
+        "message": "Pripojenie ešte nebolo otestované"
+    },
+    "connTest_testing": {
+        "message": "Testuje sa pripojenie…"
+    },
+    "connTest_ok": {
+        "message": "Pripojené — $API$ je dostupné",
+        "placeholders": {
+            "api": {
+                "content": "$1",
+                "example": "Anthropic Claude"
+            }
+        }
+    },
+    "connTest_ok_redirect": {
+        "message": "Pripojené — $API$ je dostupné, ale server presmerúva na $TO$: zadajte priamo túto adresu. Pri niektorých presmerovaniach sa stráca obsah požiadaviek a čet potom nefunguje.",
+        "placeholders": {
+            "api": {
+                "content": "$1",
+                "example": "Ollama API"
+            },
+            "to": {
+                "content": "$2",
+                "example": "http://localhost:11434/v2"
+            }
+        }
+    },
+    "connTest_error": {
+        "message": "Chyba — $DETAIL$",
+        "placeholders": {
+            "detail": {
+                "content": "$1",
+                "example": "401 — invalid API key"
+            }
+        }
+    },
+    "connTest_error_auth": {
+        "message": "Overenie zlyhalo — skontrolujte kľúč API"
+    },
+    "connTest_error_network": {
+        "message": "Chyba siete — koncový bod je nedostupný"
+    },
+    "connTest_error_timeout": {
+        "message": "Vypršal časový limit — koncový bod neodpovedá"
+    },
+    "connTest_managed_api_key": {
+        "message": "Kľúč API nastavila vaša organizácia a odtiaľto ho nemožno otestovať"
+    },
+    "connTest_link_test": {
+        "message": "Otestovať teraz"
+    },
+    "connTest_link_retest": {
+        "message": "Otestovať znova"
+    },
+    "connTest_link_retry": {
+        "message": "Skúsiť znova"
+    },
+    "wizard_title": {
+        "message": "Sprievodca nastavením"
+    },
+    "wizard_step_provider_title": {
+        "message": "Vyberte svoju AI"
+    },
+    "wizard_step_provider_sub": {
+        "message": "Každá služba má vlastnú farbu, ktorá sa bude používať počas zvyšku nastavovania."
+    },
+    "wizard_step_connect_sub": {
+        "message": "Zadajte prihlasovacie údaje nižšie, vyberte model a potom otestujte pripojenie."
+    },
+    "wizard_step_connect_sub_web": {
+        "message": "Tu takmer nič netreba nastavovať."
+    },
+    "wizard_step_tools_title": {
+        "message": "Vyberte svoje nástroje"
+    },
+    "wizard_step_tools_sub": {
+        "message": "Ktorúkoľvek z týchto možností môžete neskôr zmeniť v nastaveniach."
+    },
+    "wizard_done_title": {
+        "message": "Všetko je pripravené"
+    },
+    "wizard_done_body": {
+        "message": "ThunderAI je pripravený. Vyskúšajte ho kliknutím pravým tlačidlom na správu alebo otvorením okna písania správy. Neskôr môžete všetko doladiť v nastaveniach."
+    },
+    "wizard_run_again": {
+        "message": "Spustiť znova"
+    },
+    "wizard_connect_heading": {
+        "message": "Pripojiť $PROVIDER$",
+        "placeholders": {
+            "provider": {
+                "content": "$1",
+                "example": "Claude API"
+            }
+        }
+    },
+    "wizard_back": {
+        "message": "Späť"
+    },
+    "wizard_continue": {
+        "message": "Pokračovať"
+    },
+    "wizard_finish": {
+        "message": "Dokončiť nastavenie"
+    },
+    "wizard_provider_tag_chatgpt_web": {
+        "message": "Bez kľúča API — prihlásenie pri prvom použití"
+    },
+    "wizard_provider_tag_chatgpt_api": {
+        "message": "Vyžaduje kľúč API a model"
+    },
+    "wizard_provider_tag_google_gemini_api": {
+        "message": "Vyžaduje kľúč API a model"
+    },
+    "wizard_provider_tag_anthropic_api": {
+        "message": "Vyžaduje kľúč API, model a verziu"
+    },
+    "wizard_provider_tag_ollama_api": {
+        "message": "Adresa lokálneho servera a model"
+    },
+    "wizard_provider_tag_openai_comp_api": {
+        "message": "Adresa servera a model"
+    },
+    "onboarding_wizard_banner_text": {
+        "message": "Používate ThunderAI prvýkrát? Sprievodca nastavením vás prevedie pripojením AI."
+    },
+    "onboarding_wizard_banner_link": {
+        "message": "Spustiť sprievodcu nastavením"
+    },
+    "prefs_doc_setup_wizard_launch": {
+        "message": "Sprievodca nastavením"
+    },
+    "popup_setup_wizard_text": {
+        "message": "ThunderAI ešte nie je pripojený k AI."
+    },
+    "popup_setup_wizard_link": {
+        "message": "Spustiť sprievodcu nastavením"
+    },
+    "prefs_Connection_type_none": {
+        "message": "— Vyberte pripojenie AI —"
+    },
+    "options_no_connection_text": {
+        "message": "Zatiaľ nie je vybrané žiadne pripojenie AI. ThunderAI ho potrebuje na fungovanie."
+    },
+    "options_no_connection_link": {
+        "message": "Spustiť sprievodcu nastavením"
+    },
+    "msg_no_connection_selected": {
+        "message": "Nie je vybrané žiadne pripojenie AI. Otvorte nastavenia ThunderAI a spustite sprievodcu nastavením, aby ste ho vybrali."
+    },
+    "onboarding_tab_title": {
+        "message": "Vitajte v ThunderAI!"
+    },
+    "onboarding_welcome_2": {
+        "message": "Tento doplnok je navrhnutý tak, aby zlepšil správu vašich e-mailov pomocou AI."
+    },
+    "onboarding_welcome_3": {
+        "message": "S ThunderAI môžete zefektívniť správu doručenej pošty, vytvárať inteligentné odpovede, súhrny e-mailov, automaticky pridávať značky, filtrovať spam a mnoho ďalšieho s pomocou umelej inteligencie."
+    },
+    "onboarding_welcome_4": {
+        "message": "Na tejto stránke nájdete prehľad hlavných funkcií, ktoré vám pomôžu využiť ThunderAI naplno."
+    },
+    "onboarding_welcome_5": {
+        "message": "Pripravte sa na inteligentnejší a efektívnejší spôsob správy svojich e-mailov!"
+    },
+    "onboarding_welcome_6": {
+        "message": "Pozrime sa, ako tento doplnok čo najlepšie využívať!"
+    },
+    "onboarding_using_prompts_title": {
+        "message": "Používanie príkazov"
+    },
+    "onboarding_using_prompts_alt": {
+        "message": "Tlačidlo ponuky príkazov"
+    },
+    "onboarding_using_prompts_1": {
+        "message": "Pri každej správe je tlačidlo, ktoré umožňuje otvoriť ponuku príkazov."
+    },
+    "onboarding_using_prompts_2": {
+        "message": "Tu môžete príkaz vybrať rôznymi spôsobmi:"
+    },
+    "onboarding_using_prompts_li1_b": {
+        "message": "Vyhľadávacie pole"
+    },
+    "onboarding_using_prompts_li1": {
+        "message": "Použite ho na vyhľadanie časti príkazu."
+    },
+    "onboarding_using_prompts_li2_b": {
+        "message": "Šípka nadol/nahor"
+    },
+    "onboarding_using_prompts_li2": {
+        "message": "Presúvajte sa medzi príkazmi."
+    },
+    "onboarding_using_prompts_li3_b": {
+        "message": "Stlačte číslo"
+    },
+    "onboarding_using_prompts_li3": {
+        "message": "Stlačením čísla na klávesnici vyberiete príslušný príkaz."
+    },
+    "onboarding_using_prompts_li4_b": {
+        "message": "Enter"
+    },
+    "onboarding_using_prompts_li4": {
+        "message": "Keď vyberiete požadovaný príkaz, spustite ho stlačením klávesu Enter."
+    },
+    "onboarding_using_prompts_3": {
+        "message": "Na stránke nastavení ThunderAI nájdete možnosti týkajúce sa tejto ponuky."
+    },
+    "onboarding_using_prompts_4": {
+        "message": "Prvé dva príkazy sú špeciálne a sú dostupné iba pri integrácii cez API. Fungujú priamo bez otvárania webovej stránky četu AI."
+    },
+    "onboarding_custom_prompts_title": {
+        "message": "Definovanie vlastných príkazov"
+    },
+    "onboarding_custom_prompts_alt": {
+        "message": "Správa vlastných príkazov"
+    },
+    "onboarding_custom_prompts_p1_1": {
+        "message": "Zo stránky nastavení môžete otvoriť stránku vlastných príkazov."
+    },
+    "onboarding_custom_prompts_p1_3": {
+        "message": "Tam môžete pridávať vlastné príkazy a vypínať predvolené príkazy."
+    },
+    "onboarding_custom_prompts_p1_4": {
+        "message": "Viac informácií nájdete tu."
+    },
+    "onboarding_custom_prompts_p2_1": {
+        "message": "Pri definovaní vlastných príkazov môžete používať aj"
+    },
+    "onboarding_custom_prompts_bold_dp": {
+        "message": "zástupné premenné údajov"
+    },
+    "onboarding_custom_prompts_p2_2": {
+        "message": ", ktoré sa pri použití príkazu nahradia príslušnými informáciami."
+    },
+    "onboarding_custom_prompts_p3": {
+        "message": "Napríklad pomocou zástupnej premennej $PH_SUBJECT$ môžete odkázať na predmet e-mailu alebo pomocou $PH_TAGS$ na značky aktuálneho e-mailu.",
+        "placeholders": {
+            "ph_subject": {
+                "content": "{%mail_subject%}"
+            },
+            "ph_tags": {
+                "content": "{%tags_current_email%}"
+            }
+        }
+    },
+    "onboarding_automatic_features_title": {
+        "message": "Automatické funkcie"
+    },
+    "onboarding_automatic_features_alt": {
+        "message": "Automatický filter spamu"
+    },
+    "onboarding_automatic_features_1": {
+        "message": "Pri integrácii cez API sú dostupné aj dve automatické funkcie, ktoré možno aktivovať na stránke nastavení:"
+    },
+    "onboarding_automatic_features_li1_b": {
+        "message": "Automatický filter spamu"
+    },
+    "onboarding_automatic_features_li1": {
+        "message": "automaticky presunie e-mail do priečinka nevyžiadanej pošty, ak sa vyhodnotí ako spam."
+    },
+    "onboarding_automatic_features_li2_b": {
+        "message": "Automatické pridávanie značiek"
+    },
+    "onboarding_automatic_features_li2": {
+        "message": "automaticky priraďuje značky k e-mailu."
+    },
+    "onboarding_automatic_features_2": {
+        "message": "Každá z týchto funkcií má stránku nastavení, kde možno určiť nastavenia a vlastný príkaz, ktorý sa má použiť."
+    },
+    "onboarding_footer_1": {
+        "message": "Ak máte otázky alebo návrhy, vytvorte hlásenie na stránke GitHub."
+    },
+    "onboarding_footer_3": {
+        "message": "Páči sa vám ThunderAI?"
+    },
+    "editor_placeholder_missing": {
+        "message": "Táto zástupná premenná neexistuje"
+    },
+    "editor_placeholder_partial_type": {
+        "message": "Táto zástupná premenná funguje iba v časti kontextov, v ktorých sa tento príkaz spúšťa: v ostatných zostane prázdna"
+    },
+    "editor_placeholder_wrong_type": {
+        "message": "Táto zástupná premenná nie je pre tento typ príkazu dostupná"
+    },
+    "editor_placeholder_unterminated": {
+        "message": "Neukončená zástupná premenná: chýba uzatváracie %}"
+    },
+    "endpoint_error_invalid": {
+        "message": "Adresa servera nie je platná. Zadajte úplnú adresu, napríklad http://localhost:11434 alebo https://api.example.com."
+    },
+    "endpoint_error_scheme": {
+        "message": "Adresa servera musí začínať na http:// alebo https://."
+    },
+    "endpoint_error_credentials": {
+        "message": "Adresa servera obsahuje meno používateľa alebo heslo. Z dôvodu vašej bezpečnosti ich ThunderAI v adrese neprijíma: odstráňte ich a použite pole kľúča API, ak ho server vyžaduje."
+    },
+    "endpoint_insecure_not_confirmed": {
+        "message": "Na $origin$ sa nič neodoslalo: ThunderAI umožňuje používať nešifrované pripojenie (http://) iba pre server na tomto počítači (localhost). Zmeňte adresu v nastaveniach ThunderAI na https://. Ak server nepodporuje HTTPS, umiestnite ho za reverzný proxy server s TLS alebo k nemu pristupujte cez localhost.",
+        "placeholders": {
+            "origin": {
+                "content": "$1"
+            }
+        }
+    },
+    "endpoint_insecure_note": {
+        "message": "Nešifrované pripojenie (http://) k inému počítaču: ThunderAI nedovoľuje odosielať nič na tento server. Použite adresu https://. Ak server nepodporuje HTTPS, umiestnite ho za reverzný proxy server s TLS alebo k nemu pristupujte cez localhost."
+    },
+    "endpoint_upgraded_note": {
+        "message": "Adresa bola zmenená na https://: ThunderAI povoľuje odosielanie údajov na iný počítač iba cez šifrované pripojenie. Ak server nepodporuje HTTPS, umiestnite ho za reverzný proxy server s TLS alebo k nemu pristupujte cez localhost."
+    },
+    "endpoint_tls_hint": {
+        "message": "Ak server nepodporuje HTTPS, umiestnite ho za reverzný proxy server s TLS alebo k nemu pristupujte cez localhost."
+    },
+    "api_error_redirect": {
+        "message": "Server odpovedal presmerovaním, ktoré sa nepodarilo nasledovať: zadajte konečnú adresu servera priamo v nastaveniach."
+    },
+    "endpoint_redirect_note": {
+        "message": "Tento server presmerúva požiadavky na $to$. ThunderAI presmerovanie nasleduje, ale je lepšie zadať priamo túto adresu.",
+        "placeholders": {
+            "to": {
+                "content": "$1"
+            }
+        }
+    },
+    "endpoint_redirect_note_unverified": {
+        "message": "Tento server presmerúva požiadavky na $to$. Zadajte priamo túto adresu: pri niektorých presmerovaniach sa stráca obsah požiadaviek a čet potom nefunguje.",
+        "placeholders": {
+            "to": {
+                "content": "$1"
+            }
+        }
+    },
+    "endpoint_redirect_failed_note": {
+        "message": "Server odpovedá presmerovaním, ktoré nemožno nasledovať: požiadavky budú zlyhávať, kým nezadáte konečnú adresu servera."
+    },
+    "endpoint_redirect_failed_note_to": {
+        "message": "Tento server presmerúva požiadavky na $to$ a po presmerovaní zlyhávajú (ich obsah sa môže stratiť): namiesto toho zadajte túto adresu.",
+        "placeholders": {
+            "to": {
+                "content": "$1"
+            }
+        }
+    },
+    "placeholder_calendar_categories": {
+        "message": "Existujúce kategórie kalendára Thunderbirdu (pole JSON; [] ak Sparks nie je dostupný)"
+    }
+}

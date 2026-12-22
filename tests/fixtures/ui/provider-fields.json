@@ -20,7 +20,7 @@
         "chatgpt_service_tier": "flex",
         "chatgpt_safety_identifier": "user-hash-1",
         "chatgpt_include_encrypted_reasoning": true,
-        "ollama_host": "http://ollama.fixture:11434",
+        "ollama_host": "https://ollama.fixture:11434",
         "ollama_api_key": "ollama-fixture-key",
         "ollama_model": "llama3:8b",
         "ollama_num_ctx": 8192,
