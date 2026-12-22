@@ -204,15 +204,15 @@ export class OpenResponses {
       ...(!Number.isNaN(maxOutputTokensInt) && maxOutputTokensInt >= OPEN_RESPONSES_MIN_MAX_OUTPUT_TOKENS ? { 'max_output_tokens': maxOutputTokensInt } : {}),
     };
 
-    // Stateless by default: nothing is stored, the whole history goes with every turn and
-    // neither store nor previous_response_id is sent (some servers, such as Ollama, support
-    // only this). With the store option on, the response is stored and the next turn
-    // continues it.
-    if (this.store) {
-      body.store = true;
+    // Stateless by default: the whole history goes with every turn, with no
+    // previous_response_id (some servers, such as Ollama, support only this). store: false
+    // is sent explicitly, as a server may store the response when the field is missing
+    // (the OpenAI API does). With the store option on, the response is stored and the next
+    // turn continues it.
+    body.store = !!this.store;
+    if (body.store) {
       if (previous_response_id) body.previous_response_id = previous_response_id;
     } else {
-      delete body.store;
       delete body.previous_response_id;
     }
     return body;

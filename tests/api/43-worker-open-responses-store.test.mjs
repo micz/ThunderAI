@@ -3,7 +3,7 @@
 //  - turn 1: store: true, the message, no previous_response_id yet;
 //  - the next turn: only the new message, with the id of the last COMPLETED response as
 //    previous_response_id;
-//  - a turn that fails is not chained: the next one refers to the last completed response;
+//  - a turn that fails, or is cut before response.completed, is not chained: the next one refers to the last completed response;
 //  - a turn stopped by the user never completed and cannot be continued: the chain is dropped,
 //    and the next turn sends the whole history (the stopped answer included), with no
 //    previous_response_id.
@@ -69,6 +69,18 @@ k.test('failed-turn-unchained', 'a turn that fails (response.failed) is not chai
     assert.equal(body.previous_response_id, RESPONSE_ID);
     assert.notEqual(body.previous_response_id, FX.failed_stream.events[0].response.id);
     assert.deepEqual(texts(body), ['And now?']);
+});
+
+k.test('cut-turn-unchained', 'a turn cut before response.completed is not chained either', async () => {
+    const [created, ...rest] = FX.text_stream.events.slice(0, 5);
+    const cut = [{ ...created, response: { ...created.response, id: 'resp_cut' } }, ...rest];
+    net.expect(URL_, () => streamResponse([wire(cut)]));
+    await startTurn(w, 'This one is cut').done;
+    net.expect(URL_, stream);
+    await startTurn(w, 'Still there?').done;
+    const body = net.calls[1].json();
+    assert.equal(body.previous_response_id, RESPONSE_ID);
+    assert.deepEqual(texts(body), ['Still there?']);
 });
 
 k.test('stopped-turn-unchains', 'after a Stop the chain is dropped: the next turn sends the whole history, no previous_response_id', async () => {

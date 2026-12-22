@@ -1089,7 +1089,8 @@ The two optional registry fields:
   `/api/tags`: it is what populates the model dropdown. **Open Responses sets it to
   `'testResponse'`**, a real non-streamed `POST /responses` with the selected model, because
   `/models` is not part of its spec and answering it proves nothing about `/responses`; its entry
-  also names a `modelId` and a `missingModelKey`, so a test with no model ends before any
+  raises the 10 s limit of the test to 60 s (`timeoutMs`), as a local server may have to load the
+  model first, and also names a `modelId` and a `missingModelKey`, so a test with no model ends before any
   permission is asked or anything is sent, with `open_responses_empty_model` (see
   [04-api-integrations.md](04-api-integrations.md#open-responses-open_responses_api)).
 

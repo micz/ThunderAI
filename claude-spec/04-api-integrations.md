@@ -325,7 +325,7 @@ knows a provider or reads a preference:
   `output_text` for an `assistant` message and `input_text` for every other role (see "Content
   part types" above);
 - `parseSSEDataLines(lines, logger)`: the parsed events of the complete SSE lines of a chunk; only
-  `data: ` lines count, a literal `[DONE]` and a line that is not JSON (with a warning) are skipped;
+  `data:` lines count (the space after the colon is optional), a literal `[DONE]` and a line that is not JSON (with a warning) are skipped;
 - `extractResponsesUsage(raw, provider, label)`: the usage of a streamed terminal event
   (`event.response.usage`) or of a plain body, normalized; never throws. Each module's
   `extractUsage()` wraps it with its own provider name;
@@ -510,9 +510,11 @@ only), LM Studio, vLLM, Hugging Face and others [#1059].
   a provider's own value (Perplexity's `max`) can be sent that way. A policy value must be one of
   the selects' options (`CONNECTION_FIELD_ENUMS`).
 - **Stateless by default** (`open_responses_store` off): the worker sends the whole
-  `conversationHistory` every turn, and the request carries neither `store` nor
-  `previous_response_id`, **even from the extra body** (both are removed), since some servers
-  (Ollama, Perplexity's Orchestrator) support only this. With the option on, every request sends
+  `conversationHistory` every turn, and the request carries `store: false` and no
+  `previous_response_id`, **whatever the extra body says**, since some servers
+  (Ollama, Perplexity's Orchestrator) support only this. `store: false` is explicit because the
+  spec gives no default for a missing `store`, and a server may store the response then, as the
+  OpenAI API does. With the option on, every request sends
   `store: true`, and once a response **completed** the next turn sends only the new message with
   that response's id as `previous_response_id` (the id of `response.created`, adopted only at the
   end of a completed stream). A failed turn goes back to the last completed response; a turn the
@@ -530,7 +532,9 @@ only), LM Studio, vLLM, Hugging Face and others [#1059].
   for the wrong endpoint) is never reported as connected. Without a model the test sends nothing and
   answers `open_responses_empty_model`. A 200 whose body is not a response object is an exception;
   a response with `status: "failed"` is an error carrying its error; an `incomplete` one (cut by the
-  16 tokens) still counts as connected.
+  16 tokens) still counts as connected. Its limit is 60 s instead of the 10 s of the other tests
+  (`timeoutMs` of its entry in `js/mzta-connection-test.js`): being a generation, it may have to wait
+  for a local server to load the model.
 - **The stream** (the worker): `response.output_text.delta` → `newToken`;
   `response.reasoning_summary_text.delta`, `response.reasoning.delta` (the spec's raw reasoning) and
   `response.reasoning_text.delta` → `newThinkingToken`; a reasoning `response.output_item.done`
@@ -539,11 +543,14 @@ only), LM Studio, vLLM, Hugging Face and others [#1059].
   spec requires: the spec's own (`response.in_progress`, `response.content_part.*`, annotations,
   function calls) and a provider's (Perplexity's `response.reasoning.search_*` events and its
   `search_results` items). The stream may end after its terminal event with or without
-  `data: [DONE]`.
+  `data: [DONE]`, and its last event may have no newline after it; a stream that ends **before**
+  `response.completed` was cut and is an error, never a complete answer. A refusal
+  (`response.refusal.delta` / `response.refusal.done`) is an error too, carrying the model's text:
+  as an answer, a special command would parse it.
 - **Errors**: an HTTP error as OpenAI-Compatible (`findErrorMessage()` / `extractErrorMessage()`,
   the text `<open_responses_api_request_failed>: <status> <statusText>, Detail: …`); mid-stream,
-  `response.failed`, `response.incomplete` (`response.incomplete (<reason>)`) and the `error` event
-  each end the turn with one `error` (see [Failures in the middle of the
+  `response.failed`, `response.incomplete` (`response.incomplete (<reason>)`), the `error` event,
+  a refusal and a stream ended before `response.completed` each end the turn with one `error` (see [Failures in the middle of the
   stream](#error-contract-between-jsapi-and-workers)).
 
 ### Extra body data
@@ -1182,6 +1189,8 @@ is never silent either: the worker cancels the reader and posts exactly one `err
 | Open Responses | `response.failed` | `response.error.message`, else the event's own `error.message` (Perplexity's Agent API) |
 | Open Responses | `response.incomplete` | `response.incomplete (<response.incomplete_details.reason>)` |
 | Open Responses | an `error` event (a `response.failed` may follow: not reported again) | `error.message` |
+| Open Responses | `response.refusal.delta` / `response.refusal.done`, reported when the stream ends | the refusal text |
+| Open Responses | the stream ends with no `response.completed` | none: the payload is `error_connection_interrupted` alone |
 | any | the connection breaks while reading (`reader.read()` rejects) | the error's message; Firefox's `TypeError` "Error in input stream" uses `error_connection_interrupted` instead of the provider string |
 | any | no data for `api_stream_idle_timeout` ms (see [Stream idle timeout](#stream-idle-timeout)) | `error_stream_idle_timeout`, its `$SECONDS$` filled in with the timeout |
 
@@ -1412,7 +1421,7 @@ query string.
 - A 429 still failing after the retries marks the `error` message `rateLimited`, which stops a
   running batch (#901): retrying the next message against a used-up daily quota cannot help.
 - The connection test (`js/mzta-connection-test.js`) passes `{maxRetries: 0}`: it must report the
-  current state right away, within its 10 s race.
+  current state right away, within its 10 s race (60 s for Open Responses, whose test is a generation).
 
 **Known trade-off:** `fetchResponse()` sends non-idempotent POSTs. Retrying a 500/504 (or a
 timeout) may re-run a generation that actually succeeded server-side, so the tokens can be billed

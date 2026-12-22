@@ -88,7 +88,7 @@ ThunderAI sends the prompt to the server you configured, which must support the 
 
 A preset only fills in the server address for you. Nothing is sent to these services unless you select one and use it. With a custom address, data goes only to the server you entered.
 
-**Stored responses:** the "Store the responses" option is off by default. If you turn it on, ThunderAI asks the service to store each response, so that the next message of the chat can continue from it. When it is off, ThunderAI does not ask the service to store anything, but the service may still keep data under its own policy.
+**Stored responses:** the "Store the responses" option is off by default. If you turn it on, ThunderAI asks the service to store each response, so that the next message of the chat can continue from it. When it is off, ThunderAI asks the service not to store the responses, but the service may still keep data under its own policy.
 
 How the data is handled depends on the service you connect to. Please read its privacy policy:
 
@@ -110,7 +110,7 @@ A feature runs only after you turn it on, and only for the accounts and with the
 
 Some emails are never sent:
 
-- drafts, templates, the outbox and sent messages are skipped;
+- drafts, templates and the outbox are skipped, and so are sent messages, unless you turn on "Also add tags to sent emails" for auto-tagging (off by default);
 - for the spam filter, senders on the skip list or block list, or in your address book when you turn on that option, are decided locally, without asking the AI. ThunderAI only reads your address books, never changes them, and does not send their contents to the AI service.
 
 How the data is handled depends on the service you connect to.

@@ -49,7 +49,7 @@ k.test('input-roles', 'buildResponsesInput: the model turns as output_text, ever
     ]);
 });
 
-k.test('sse-lines', 'parseSSEDataLines: only the data lines, [DONE], event lines, comments and bad JSON skipped', () => {
+k.test('sse-lines', 'parseSSEDataLines: only the data lines, with or without a space after the colon; [DONE], event lines, comments and bad JSON skipped', () => {
     const warnings = [];
     const parsed = core.parseSSEDataLines([
         'event: response.output_text.delta',
@@ -58,7 +58,8 @@ k.test('sse-lines', 'parseSSEDataLines: only the data lines, [DONE], event lines
         '',
         'data: not json',
         'data: [DONE]',
-        'data: {"type":"response.completed"}',
+        'data:{"type":"response.completed"}',
+        'data:[DONE]',
     ], { ...silent, warn: (m) => warnings.push(m) });
     assert.deepEqual(parsed, [{ type: 'response.output_text.delta', delta: 'Hi' }, { type: 'response.completed' }]);
     assert.equal(warnings.length, 1);

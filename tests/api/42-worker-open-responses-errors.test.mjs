@@ -10,7 +10,8 @@
 //  - "Failures in the middle of the stream" (Open Responses): response.failed (the error on
 //    response.error as in the spec, or on the event as Perplexity's Agent API sends it),
 //    response.incomplete (with its reason) and the error event each end the turn with one error,
-//    no tokensDone, not rateLimited; a connection cut while reading too;
+//    no tokensDone, not rateLimited; a connection cut while reading too, a stream that just
+//    ends before response.completed, and a refusal (its text);
 //  - a failed turn leaves neither its question nor its partial answer in the history.
 // Inputs: fixtures/api/open_responses.json. Realm: no browser global.
 
@@ -241,6 +242,39 @@ k.test('stream-cut', 'a connection cut mid-stream: one error, connection interru
     assert.equal(errs[0].payload, INTERRUPTED + ': Error in input stream');
     assert.equal(t.posted().some(m => m.type === 'tokensDone'), false);
 });
+
+k.test('stream-ended-early', 'a stream that ends cleanly before response.completed: one error, connection interrupted, no tokensDone', async () => {
+    net.expect(URL_, () => streamResponse([wire(FX.text_stream.events.slice(0, 5))]));
+    const t = startTurn(w, 'q');
+    await t.done;
+    assert.deepEqual(errorOf(t).map(m => m.payload), [INTERRUPTED]);
+    assert.equal(t.posted().some(m => m.type === 'tokensDone'), false);
+});
+
+k.test('failed-no-final-newline', 'response.failed as the last event, with no newline after it: its error is reported', async () => {
+    net.expect(URL_, () => streamResponse([wire(FX.failed_stream.events).trimEnd()]));
+    const t = startTurn(w, 'q');
+    await t.done;
+    assert.deepEqual(errorOf(t).map(m => m.payload), [FAILED + ': The model failed to generate a response.']);
+});
+
+for (const [id, withDone] of [['refusal', true], ['refusal-deltas-only', false]]) {
+    k.test(id, 'a refusal' + (withDone ? '' : ' with no response.refusal.done') + ': one error with its text, never an empty answer', async () => {
+        const part = { item_id: 'msg_r', output_index: 0, content_index: 0 };
+        const events = [
+            FX.text_stream.events[0],
+            { type: 'response.refusal.delta', ...part, delta: 'I cannot ' },
+            { type: 'response.refusal.delta', ...part, delta: 'help with that.' },
+            ...(withDone ? [{ type: 'response.refusal.done', ...part, refusal: 'I cannot help with that.' }] : []),
+            FX.text_stream.events.at(-1),
+        ];
+        net.expect(URL_, () => streamResponse([wire(events)]));
+        const t = startTurn(w, 'q');
+        await t.done;
+        assert.deepEqual(errorOf(t).map(m => m.payload), [FAILED + ': I cannot help with that.']);
+        assert.equal(t.posted().some(m => m.type === 'tokensDone'), false);
+    });
+}
 
 /** An HTTP error whose body has started but never ends (until cancelled or errored). */
 function stalledError() {

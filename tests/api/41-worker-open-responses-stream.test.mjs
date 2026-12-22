@@ -9,8 +9,9 @@
 //    spec's own, and a provider's: Perplexity's response.reasoning.search_* events and its
 //    search_results items); the stream may end with or without [DONE];
 //  - "Per-provider support" (open_responses): the usage on response.completed;
-//  - stateless: every turn resends the whole history, model turns as output_text, never store
-//    nor previous_response_id;
+//    the last event may have no newline after it;
+//  - stateless: every turn resends the whole history, model turns as output_text, with
+//    store: false and never a previous_response_id;
 //  - "Emitting to the chat window": usage immediately before tokensDone, one id per response.
 // Inputs: fixtures/api/open_responses.json, each event sent with its `event:` line. Realm: no
 // browser global.
@@ -80,6 +81,7 @@ k.test('turn1-text', 'turn 1: the output_text deltas in order, usage from respon
         input: [{ role: 'user', content: [{ type: 'input_text', text: 'Reply to Anna' }] }],
         stream: true,
         instructions: 'Answer briefly.',
+        store: false,
     });
     assert.deepEqual(shape(t.posted()), [
         ['newToken', 'Dear Anna, '],
@@ -111,14 +113,14 @@ k.test('turn2-raw-reasoning', 'turn 2: response.reasoning.delta is thinking; the
     assert.deepEqual(usageTokens(t.posted().find(m => m.type === 'usage').payload), { input: 40, output: 30, total: 70, cached: 12, reasoning: 22 });
 });
 
-k.test('turn2-stateless-history', 'turn 2 resends the whole history, the answer as output_text; no store, no previous_response_id', () => {
+k.test('turn2-stateless-history', 'turn 2 resends the whole history, the answer as output_text; store: false, no previous_response_id', () => {
     assert.ok(turn2Request, 'turn 2 ran');
     assert.deepEqual(turn2Request.input.map(m => [m.role, m.content.map(c => c.type).join(), m.content.map(c => c.text).join()]), [
         ['user', 'input_text', 'Reply to Anna'],
         ['assistant', 'output_text', 'Dear Anna, thank you for your message.'],
         ['user', 'input_text', 'Be short'],
     ]);
-    assert.equal('store' in turn2Request, false);
+    assert.equal(turn2Request.store, false);
     assert.equal('previous_response_id' in turn2Request, false);
 });
 
@@ -184,10 +186,17 @@ k.test('done-marker', 'a [DONE] after the terminal event, or a stream that just 
     assert.equal(t.posted().some(m => m.type === 'error'), false);
 });
 
+k.test('no-final-newline', 'response.completed with no newline after it is read: a complete turn, with its usage', async () => {
+    net.expect({ method: 'POST', url: URL_ }, () => streamResponse([wire(FX.text_stream.events).trimEnd()]));
+    const t = startTurn(w, 'No final newline');
+    await t.done;
+    assert.deepEqual(shape(t.posted()).map(([type]) => type), ['newToken', 'newToken', 'newToken', 'usage', 'tokensDone']);
+});
+
 k.test('utf8-split', 'a multi-byte character split across two chunks arrives whole ("Reading the stream")', async () => {
     const text = 'Formalità: 95%';
     const ev = { type: 'response.output_text.delta', sequence_number: 1, item_id: 'msg_utf8', output_index: 0, content_index: 0, delta: text };
-    net.expect({ method: 'POST', url: URL_ }, () => streamResponse(splitInsideChar(sse(ev, ev.type), 'à')));
+    net.expect({ method: 'POST', url: URL_ }, () => streamResponse(splitInsideChar(sse(ev, ev.type) + wire(FX.text_stream.events.slice(-1)), 'à')));
     const t = startTurn(w, 'utf8');
     await t.done;
     assert.deepEqual(t.posted().filter(m => m.type === 'newToken').map(m => m.payload.token), [text]);

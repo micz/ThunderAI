@@ -1620,7 +1620,7 @@
     "description": "Connection panel (Open Responses API): label of the switch that makes the service store the responses and continue the chat from them."
   },
   "prefs_OptionText_open_responses_store_info": {
-    "message": "If checked, the service stores each response and the next message of the chat continues it (\"previous_response_id\") instead of sending the whole conversation again. Only for services that support it: Ollama, for example, doesn't. If unchecked, nothing is stored.",
+    "message": "If checked, the service stores each response and the next message of the chat continues it (\"previous_response_id\") instead of sending the whole conversation again. Only for services that support it: Ollama, for example, doesn't. If unchecked, ThunderAI asks the service not to store the responses.",
     "description": "Connection panel (Open Responses API): help text of the store switch. Keep \"previous_response_id\" unchanged."
   },
   "prefs_OptionText_open_responses_extra_body_info": {

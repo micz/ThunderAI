@@ -104,7 +104,7 @@ export function parseSSEDataLines(lines, logger) {
     parsedLines = lines
       .map((line) => line.trim())
       .filter((line) => line.startsWith("data:"))
-      .map((line) => line.replace(/^data: /, "").trim()) // Remove the "data: " prefix
+      .map((line) => line.replace(/^data:/, "").trim()) // Remove the "data:" prefix, the space after it is optional
       .filter((line) => line !== "" && line !== "[DONE]") // Remove empty lines and "[DONE]"
       .map((line) => {
            try {

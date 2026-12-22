@@ -6,7 +6,7 @@
 //    output_text for the model's), stream, and when configured instructions, temperature,
 //    top_p, max_output_tokens (16 or more) and reasoning {effort, summary}. Never the OpenAI-only
 //    fields of the OpenAI Responses integration (include, text, truncation, service_tier...);
-//  - stateless by default: no store, no previous_response_id, even from the extra body; with
+//  - stateless by default: store: false, no previous_response_id, whatever the extra body says; with
 //    the store option on, store: true and the previous_response_id given;
 //  - the extra body is spread at the top level FIRST: every managed field wins over it, except
 //    `reasoning`, which an extra entry replaces (a provider's own value, Perplexity's "max");
@@ -61,8 +61,8 @@ k.test('no-key', 'no key, no Authorization header (local servers)', async () => 
     assert.equal('authorization' in net.calls[0].headers, false);
 });
 
-k.test('base-body', 'nothing configured: model, input and stream only', async () => {
-    assert.deepEqual(await send({}), { model: 'openai/gpt-5.5', input: INPUT, stream: true });
+k.test('base-body', 'nothing configured: model, input and stream only, with an explicit store: false', async () => {
+    assert.deepEqual(await send({}), { model: 'openai/gpt-5.5', input: INPUT, stream: true, store: false });
 });
 
 k.test('input-roles', 'the history: the user turns as input_text, the model turns as output_text', async () => {
@@ -83,8 +83,8 @@ k.test('no-openai-only-fields', 'every option set: still only spec fields, none 
         instructions: 'Be brief.', temperature: '0.2', top_p: '0.9', max_output_tokens: 500,
         reasoning_effort: 'high', reasoning_summary: 'auto',
     });
-    assert.deepEqual(Object.keys(b).sort(), ['input', 'instructions', 'max_output_tokens', 'model', 'reasoning', 'stream', 'temperature', 'top_p']);
-    for (const field of ['include', 'text', 'truncation', 'service_tier', 'prompt_cache_key', 'safety_identifier', 'store', 'previous_response_id']) {
+    assert.deepEqual(Object.keys(b).sort(), ['input', 'instructions', 'max_output_tokens', 'model', 'reasoning', 'store', 'stream', 'temperature', 'top_p']);
+    for (const field of ['include', 'text', 'truncation', 'service_tier', 'prompt_cache_key', 'safety_identifier', 'previous_response_id']) {
         assert.equal(field in b, false, field);
     }
 });
@@ -152,12 +152,12 @@ k.test('extra-unmanaged-honoured', 'an extra entry for a parameter ThunderAI lea
 });
 
 k.test('extra-invalid', 'an invalid extra body is ignored', async () => {
-    assert.deepEqual(await send({ extra_body: '{"a":' }), { model: 'openai/gpt-5.5', input: INPUT, stream: true });
+    assert.deepEqual(await send({ extra_body: '{"a":' }), { model: 'openai/gpt-5.5', input: INPUT, stream: true, store: false });
 });
 
-k.test('stateless', 'store off: no store and no previous_response_id, even when given or in the extra body', async () => {
+k.test('stateless', 'store off: store: false (a missing one may mean true) and no previous_response_id, even when given or in the extra body', async () => {
     const b = await send({ store: false, extra_body: '{"store": true, "previous_response_id": "resp_x"}' }, MESSAGES, 'resp_prev');
-    assert.equal('store' in b, false);
+    assert.equal(b.store, false);
     assert.equal('previous_response_id' in b, false);
 });
 

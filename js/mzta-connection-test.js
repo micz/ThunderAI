@@ -41,6 +41,10 @@ import {
 
 const CONN_TEST_TIMEOUT_MS = 10000;
 
+// The limit of a test that is a real generation (Open Responses): a local server may have
+// to load the model before it answers.
+const CONN_TEST_GENERATION_TIMEOUT_MS = 60000;
+
 function _val(id) {
   const el = document.getElementById(id);
   return el ? el.value : '';
@@ -126,6 +130,7 @@ const TESTABLE = {
       });
     },
     testMethod: 'testResponse',
+    timeoutMs: CONN_TEST_GENERATION_TIMEOUT_MS,
     requestPermission: async (p) => _requestHostPermission(_val(p + 'open_responses_host')),
   },
 };
@@ -243,8 +248,9 @@ export async function runConnectionTest(connType, idPrefix = '') {
 
   const client = entry.makeClient(idPrefix);
 
+  const timeoutMs = entry.timeoutMs || CONN_TEST_TIMEOUT_MS;
   const timeout = new Promise((resolve) =>
-    setTimeout(() => resolve({ __timeout: true }), CONN_TEST_TIMEOUT_MS));
+    setTimeout(() => resolve({ __timeout: true }), timeoutMs));
 
   // Most providers probe with fetchModels(); an entry may name a cheaper or more
   // precise endpoint instead (Ollama uses fetchVersion()). Every such method shares
@@ -255,9 +261,9 @@ export async function runConnectionTest(connType, idPrefix = '') {
   try {
     // The probe resolves with {ok, error, is_exception}; the catch is a safety net for an unexpected throw.
     // No automatic retry: the test must report the current state of the
-    // connection right away, well within CONN_TEST_TIMEOUT_MS. fetchVersion()
+    // connection right away, well within timeoutMs. fetchVersion()
     // ignores the argument.
-    data = await Promise.race([client[probe]({ maxRetries: 0, timeoutMs: CONN_TEST_TIMEOUT_MS }), timeout]);
+    data = await Promise.race([client[probe]({ maxRetries: 0, timeoutMs }), timeout]);
   } catch (error) {
     return { status: 'error', message: _networkError(host) };
   }

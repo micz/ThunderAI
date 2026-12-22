@@ -275,6 +275,65 @@ self.onmessage = async function(event) {
             streamError = true;
         };
 
+        // response.completed arrived: without it the answer may be cut.
+        let completed = false;
+        // The text of a refusal, sent by the model in place of an answer.
+        let refusal = '';
+
+        const handleEvents = (parsedLines) => {
+            for (const parsedLine of parsedLines) {
+                const type = parsedLine.type;
+                if (type === 'response.created' && parsedLine.response && parsedLine.response.id) {
+                    turnResponseId = parsedLine.response.id;
+                } else if (type === 'response.output_text.delta' && typeof parsedLine.delta === 'string' && parsedLine.delta !== '') {
+                    assistantResponseAccumulator += parsedLine.delta;
+                    postMessage({ type: 'newToken', payload: { token: parsedLine.delta } });
+                } else if (type === 'response.refusal.delta' && typeof parsedLine.delta === 'string') {
+                    refusal += parsedLine.delta;
+                } else if (type === 'response.refusal.done' && typeof parsedLine.refusal === 'string' && parsedLine.refusal !== '') {
+                    // The whole text again: it replaces the deltas.
+                    refusal = parsedLine.refusal;
+                } else if (REASONING_DELTA_EVENTS.includes(type) && typeof parsedLine.delta === 'string' && parsedLine.delta !== '') {
+                    thinkingAccumulator += parsedLine.delta;
+                    postMessage({ type: 'newThinkingToken', payload: { token: parsedLine.delta } });
+                } else if (type === 'response.output_item.done' && parsedLine.item && parsedLine.item.type === 'reasoning' && thinkingAccumulator === '') {
+                    // A server that streams no reasoning delta: the whole reasoning at once,
+                    // the summary first, else the raw content. Never emitted twice.
+                    const text = reasoningSummaryText(parsedLine.item) || reasoningContentText(parsedLine.item);
+                    if (text !== '') {
+                        thinkingAccumulator += text;
+                        postMessage({ type: 'newThinkingToken', payload: { token: text } });
+                    }
+                } else if (type === 'response.completed') {
+                    completed = true;
+                    if (parsedLine.response && parsedLine.response.id) turnResponseId = parsedLine.response.id;
+                    const usage = extractUsage(parsedLine);
+                    if (usage !== null) {
+                        usageData = usage;
+                        logUsageData(usageData);
+                    }
+                } else if (type === 'response.failed') {
+                    const detail = responseFailedText(parsedLine) || 'response.failed';
+                    taLog.error("response.failed: " + detail);
+                    failTurn(detail);
+                    break;
+                } else if (type === 'response.incomplete') {
+                    // The answer was cut (max_output_tokens, a content filter...): reported,
+                    // with its reason, as a failed turn.
+                    const reason = incompleteReason(parsedLine);
+                    taLog.error("response.incomplete: " + reason);
+                    failTurn('response.incomplete' + (reason !== '' ? ' (' + reason + ')' : ''));
+                    break;
+                } else if (type === 'error') {
+                    const detail = errorEventText(parsedLine) || 'error';
+                    taLog.error("error event: " + detail);
+                    failTurn(detail);
+                    break;
+                }
+                // Any other event or item type (the spec's own, a provider's) is ignored.
+            }
+        };
+
         try {
             while (true) {
                 if (stopStreaming) {
@@ -286,7 +345,23 @@ self.onmessage = async function(event) {
                 // Any bytes are activity, keep-alives included.
                 idle.touch();
                 if (done) {
-                    // A stream may end after its terminal event with or without [DONE].
+                    // The last event may come with no newline after it.
+                    handleEvents(parseSSEDataLines([buffer + decoder.decode()], taLog));
+                    if (streamError) break;
+                    // An error, never an answer: a special command would parse it as one.
+                    if (refusal !== '') {
+                        taLog.error("refusal: " + refusal);
+                        failTurn(refusal);
+                        break;
+                    }
+                    // A stream may end after its terminal event with or without [DONE], but
+                    // one that ends before it was cut (by a proxy, a server that stopped).
+                    if (!completed) {
+                        console.error('[ThunderAI] Open Responses stream ended before response.completed');
+                        abandonTurn();
+                        postMessage({ type: 'error', payload: i18nStrings['error_connection_interrupted'] });
+                        break;
+                    }
                     if (turnResponseId !== null) previous_response_id = turnResponseId;
                     taLog.log("AI full reasoning: " + thinkingAccumulator);
                     taLog.log("AI full response: " + assistantResponseAccumulator);
@@ -301,53 +376,7 @@ self.onmessage = async function(event) {
                 buffer += decoder.decode(value, { stream: true });
                 const lines = buffer.split("\n");
                 buffer = lines.pop();
-                const parsedLines = parseSSEDataLines(lines, taLog);
-
-                for (const parsedLine of parsedLines) {
-                    const type = parsedLine.type;
-                    if (type === 'response.created' && parsedLine.response && parsedLine.response.id) {
-                        turnResponseId = parsedLine.response.id;
-                    } else if (type === 'response.output_text.delta' && typeof parsedLine.delta === 'string' && parsedLine.delta !== '') {
-                        assistantResponseAccumulator += parsedLine.delta;
-                        postMessage({ type: 'newToken', payload: { token: parsedLine.delta } });
-                    } else if (REASONING_DELTA_EVENTS.includes(type) && typeof parsedLine.delta === 'string' && parsedLine.delta !== '') {
-                        thinkingAccumulator += parsedLine.delta;
-                        postMessage({ type: 'newThinkingToken', payload: { token: parsedLine.delta } });
-                    } else if (type === 'response.output_item.done' && parsedLine.item && parsedLine.item.type === 'reasoning' && thinkingAccumulator === '') {
-                        // A server that streams no reasoning delta: the whole reasoning at once,
-                        // the summary first, else the raw content. Never emitted twice.
-                        const text = reasoningSummaryText(parsedLine.item) || reasoningContentText(parsedLine.item);
-                        if (text !== '') {
-                            thinkingAccumulator += text;
-                            postMessage({ type: 'newThinkingToken', payload: { token: text } });
-                        }
-                    } else if (type === 'response.completed') {
-                        if (parsedLine.response && parsedLine.response.id) turnResponseId = parsedLine.response.id;
-                        const usage = extractUsage(parsedLine);
-                        if (usage !== null) {
-                            usageData = usage;
-                            logUsageData(usageData);
-                        }
-                    } else if (type === 'response.failed') {
-                        const detail = responseFailedText(parsedLine) || 'response.failed';
-                        taLog.error("response.failed: " + detail);
-                        failTurn(detail);
-                        break;
-                    } else if (type === 'response.incomplete') {
-                        // The answer was cut (max_output_tokens, a content filter...): reported,
-                        // with its reason, as a failed turn.
-                        const reason = incompleteReason(parsedLine);
-                        taLog.error("response.incomplete: " + reason);
-                        failTurn('response.incomplete' + (reason !== '' ? ' (' + reason + ')' : ''));
-                        break;
-                    } else if (type === 'error') {
-                        const detail = errorEventText(parsedLine) || 'error';
-                        taLog.error("error event: " + detail);
-                        failTurn(detail);
-                        break;
-                    }
-                    // Any other event or item type (the spec's own, a provider's) is ignored.
-                }
+                handleEvents(parseSSEDataLines(lines, taLog));
                 if (streamError) break;
             }
         } catch (error) {

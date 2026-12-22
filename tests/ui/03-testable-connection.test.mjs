@@ -95,6 +95,12 @@ test('`testMethod`: Ollama probes with fetchVersion, Open Responses with a real 
     }
 });
 
+test('`timeoutMs`: only Open Responses, whose test is a generation, raises the limit of the test', () => {
+    for (const type of API_TYPES) {
+        assert.equal(ct.getTestableConnection(type).timeoutMs, type === 'open_responses_api' ? 60000 : undefined, type);
+    }
+});
+
 // ---- the field-id prefix ---------------------------------------------------------------------
 
 // Two forms on the same "page": the unprefixed one (options page / wizard) and a feature's own
