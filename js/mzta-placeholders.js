@@ -861,16 +861,18 @@ export const placeholdersUtils = {
                 case 'mail_links': {
                     // From the full HTML, before any length limit of the other placeholders.
                     // selection_links: what the selection touches, read by js/mzta-menus.js (an
-                    // array, [] included, when there is a selection). Clipboard text has no
-                    // links, and the HTML in hand is the mail on screen, not its source.
+                    // array, [] included, when there is a selection; null when there is none or
+                    // a blank one, whose selection_html can still hold a <br>). Clipboard text
+                    // has no links, and the HTML in hand is the mail on screen, not its source.
                     const max_links = parseInt(currPH.custom_value, 10);
                     const has_limit = max_links > 0;
                     const limit = has_limit ? max_links : undefined;
+                    const source_html = msg_text?.selection_links === null ? msg_text.html : (selection_html || msg_text?.html);
                     let links = [];
                     if (!msg_text?.from_clipboard) {
                         links = Array.isArray(msg_text?.selection_links)
                             ? mailLinksFromDescriptions(msg_text.selection_links, limit)
-                            : getMailLinks(selection_html || msg_text?.html, limit, msg_text?.base_href);
+                            : getMailLinks(source_html, limit, msg_text?.base_href);
                     }
                     finalSubs['mail_links' + (has_limit ? ':' + currPH.custom_value : '')] = JSON.stringify(links);
                     break;

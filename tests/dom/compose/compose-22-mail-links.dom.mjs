@@ -125,6 +125,7 @@ k.test('source', S, 'the body without a selection, the links of the selection wi
     const value = async args => JSON.parse((await ph.getPlaceholdersValues({ prompt_text: '{%mail_links%}', ...args })).mail_links).map(l => l.text);
     assert.deepEqual(await value({ msg_text: { html } }), ['Body']);
     assert.deepEqual(await value({ msg_text: { html, selection_links: null } }), ['Body']);
+    assert.deepEqual(await value({ msg_text: { html, selection_links: null }, selection_html: '<br>' }), ['Body'], 'a blank selection is none, whatever markup it holds');
     assert.deepEqual(await value({ msg_text: { html, selection_links: [{ text: 'Selected', href: URL_A, hidden: false }] } }), ['Selected']);
     assert.deepEqual(await value({ msg_text: { html, selection_links: [] } }), []);
     assert.deepEqual(await value({ msg_text: { html }, selection_html: `<a href="${URL_A}">Fallback</a>` }), ['Fallback'], 'the request failed: the selected HTML is read');
