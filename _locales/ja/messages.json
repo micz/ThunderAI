@@ -1326,6 +1326,69 @@
     "prefs_OptionText_openai_comp_extra_headers_info": {
         "message": "このサービスへのすべてのリクエストで送信する追加のHTTPヘッダーです。{\"x-opencode-session\": \"thunderai\"} や {\"api-key\": \"your-key\"} のように、テキスト値のJSONオブジェクトで指定します。独自のヘッダーを必要とするサービスやゲートウェイで便利です。ThunderAIが設定するヘッダー（Content-Type、およびAPIキー設定時のAuthorization）はここで上書きできません。無効なヘッダーは無視されます。"
     },
+    "prefs_Connection_type_Open_Responses_API": {
+        "message": "Open Responses API"
+    },
+    "prefsInfoDesc_open_responses": {
+        "message": "この連携を使用するには、Perplexity、OpenRouter、Ollama、LM StudioなどのOpen Responses APIを実装したサービスまたはサーバーが必要です。利用可能なサービスから1つを選択するかサーバーアドレスを入力し、その後モデルを選択してください。ローカルサーバーの場合、サーバーのCORS設定、またはThunderAIがサーバーに接続するための権限が必要になることがあります。"
+    },
+    "open_responses_api_request_failed": {
+        "message": "Open Responses APIリクエストが失敗しました"
+    },
+    "open_responses_empty_host": {
+        "message": "Open Responses APIのホストアドレスが設定されていません。オプションページで設定してください。"
+    },
+    "open_responses_empty_model": {
+        "message": "Open Responses APIのモデルが選択されていません。オプションページで選択してください。"
+    },
+    "open_responses_Models": {
+        "message": "Open Responses APIモデル"
+    },
+    "open_responses_Models_Error_fetching": {
+        "message": "Open Responses APIモデルの取得中にエラーが発生しました。モデルを手動で追加することもできます。"
+    },
+    "prefs_open_responses_AvailableServices_Info": {
+        "message": "Open Responses APIに対応しているサービスから1つを選択するか、手動で入力してください。"
+    },
+    "prefs_open_responses_API_Key": {
+        "message": "Open Responses APIキー"
+    },
+    "maybe_CORS_open_responses": {
+        "message": "ローカルサーバーでOpen Responses APIを使用するには、サーバーでCORS設定が必要な場合があります。"
+    },
+    "prefs_OptionText_open_responses_use_v1_info": {
+        "message": "チェックすると、APIコールのパスに「v1」セグメントが維持されます（例：「http://localhost:11434/v1/responses」）。"
+    },
+    "prefs_OptionText_open_responses_instructions": {
+        "message": "指示"
+    },
+    "prefs_OptionText_open_responses_instructions_Info": {
+        "message": "すべてのリクエストで \"instructions\" パラメーターとして送信されるシステムメッセージです。すべてのプロンプトに適用されるコンテキストやガイドラインをモデルに与えます。送信しない場合は空のままにしてください。"
+    },
+    "prefs_OptionText_open_responses_top_p_Info": {
+        "message": "Nucleus sampling：モデルは、累積確率がこの値に達するまでのトークンのみを考慮します。範囲は0.0から1.0です。モデルのデフォルトを使用するには空のままにしてください。"
+    },
+    "prefs_OptionText_open_responses_reasoning_effort_Info": {
+        "message": "推論モデルが回答前に考えるためにかける労力で、\"reasoning.effort\" として送信されます。対応していないサービスやモデルでは APIのデフォルト のままにしてください。Perplexityの \"max\" など、ここにない値は追加のボディデータで送信できます: {\"reasoning\": {\"effort\": \"max\"}}。"
+    },
+    "prefs_OptionText_open_responses_reasoning_summary_concise": {
+        "message": "簡潔"
+    },
+    "prefs_OptionText_open_responses_reasoning_summary_Info": {
+        "message": "モデルの推論の要約を要求します。\"reasoning.summary\" として送信され、チャットに折りたたみ可能なブロックとして表示されます。対応しているのは一部のサービスとモデルのみです。それ以外では無効のままにしてください。"
+    },
+    "prefs_OptionText_open_responses_store": {
+        "message": "応答を保存する"
+    },
+    "prefs_OptionText_open_responses_store_info": {
+        "message": "チェックすると、サービスが各応答を保存し、チャットの次のメッセージは会話全体を再送信する代わりに、その応答の続きとして送信されます（\"previous_response_id\"）。対応しているサービスでのみ使用してください。たとえばOllamaは対応していません。チェックしない場合、ThunderAIは応答を保存しないようサービスに要求します。"
+    },
+    "prefs_OptionText_open_responses_extra_body_info": {
+        "message": "すべてのAPI呼び出しで送信する追加パラメーターをJSONオブジェクトで指定します。このサービスは対応しているがThunderAIが公開していないオプション、たとえばPerplexityのウェブ検索などに便利です: {\"tools\": [{\"type\": \"web_search\"}]}。ThunderAIが設定するパラメーター（model、input、stream、instructions...）はここで上書きできません。"
+    },
+    "prefs_OptionText_chat_show_usage_data_open_responses_note": {
+        "message": "Open Responses APIの場合、利用できるかどうかはサービスによって異なります。トークン使用量をまったく報告しないサーバーもあります。"
+    },
     "prefs_extra_headers_error_name": {
         "message": "「$header_name$」は有効なヘッダー名ではありません。英字、数字、および - や _ などの文字のみを使用してください。",
         "placeholders": {

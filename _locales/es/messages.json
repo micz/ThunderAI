@@ -811,6 +811,69 @@
     "prefs_OptionText_openai_comp_extra_headers_info": {
         "message": "Cabeceras HTTP adicionales que se envían con cada solicitud a este servicio, como un objeto JSON de valores de texto, por ejemplo {\"x-opencode-session\": \"thunderai\"} o {\"api-key\": \"your-key\"}. Útil para servicios y pasarelas que requieren sus propias cabeceras. Las cabeceras establecidas por ThunderAI (Content-Type, y Authorization cuando se ha configurado una clave API) no se pueden sobrescribir aquí. Una cabecera no válida se ignora."
     },
+    "prefs_Connection_type_Open_Responses_API": {
+        "message": "Open Responses API"
+    },
+    "prefsInfoDesc_open_responses": {
+        "message": "Para usar esta integración, necesitas un servicio o un servidor que implemente la Open Responses API, como Perplexity, OpenRouter, Ollama o LM Studio. Elige uno de los servicios disponibles o introduce la dirección del servidor y, después, elige un modelo. Un servidor local puede necesitar que se configuren sus ajustes CORS, o ThunderAI el permiso para acceder a él."
+    },
+    "open_responses_api_request_failed": {
+        "message": "Solicitud a la Open Responses API fallida"
+    },
+    "open_responses_empty_host": {
+        "message": "No has añadido una dirección de host para la Open Responses API. Por favor, insértala en la página de opciones."
+    },
+    "open_responses_empty_model": {
+        "message": "No has elegido un modelo para la Open Responses API. Por favor, elige uno en la página de opciones."
+    },
+    "open_responses_Models": {
+        "message": "Modelos de la Open Responses API"
+    },
+    "open_responses_Models_Error_fetching": {
+        "message": "Error al intentar obtener los modelos de la Open Responses API. También puedes añadir el modelo manualmente."
+    },
+    "prefs_open_responses_AvailableServices_Info": {
+        "message": "Elige uno de los servicios compatibles con la Open Responses API o insértalo manualmente."
+    },
+    "prefs_open_responses_API_Key": {
+        "message": "Clave API de Open Responses"
+    },
+    "maybe_CORS_open_responses": {
+        "message": "Usar la Open Responses API con un servidor local puede requerir configurar los ajustes CORS en el servidor."
+    },
+    "prefs_OptionText_open_responses_use_v1_info": {
+        "message": "Si está marcado, se mantendrá el segmento \"v1\" en la ruta de las llamadas API, como \"http://localhost:11434/v1/responses\"."
+    },
+    "prefs_OptionText_open_responses_instructions": {
+        "message": "Instrucciones"
+    },
+    "prefs_OptionText_open_responses_instructions_Info": {
+        "message": "Un mensaje de sistema que se envía con cada solicitud como el parámetro \"instructions\", para dar al modelo contexto o directrices que se aplican a todos los prompts. Déjalo vacío para no enviar ninguno."
+    },
+    "prefs_OptionText_open_responses_top_p_Info": {
+        "message": "Muestreo de núcleo: el modelo solo considera los tokens cuya probabilidad acumulada alcanza este valor. Varía de 0.0 a 1.0. Déjalo vacío para usar el valor predeterminado del modelo."
+    },
+    "prefs_OptionText_open_responses_reasoning_effort_Info": {
+        "message": "Cuánto esfuerzo dedica un modelo de razonamiento a pensar antes de responder, enviado como \"reasoning.effort\". Déjalo en Predeterminado de la API para los servicios y modelos que no lo admiten. Un valor que no aparece aquí, como \"max\" de Perplexity, se puede enviar mediante los datos adicionales del cuerpo: {\"reasoning\": {\"effort\": \"max\"}}."
+    },
+    "prefs_OptionText_open_responses_reasoning_summary_concise": {
+        "message": "Conciso"
+    },
+    "prefs_OptionText_open_responses_reasoning_summary_Info": {
+        "message": "Pide un resumen del razonamiento del modelo, enviado como \"reasoning.summary\" y mostrado en el chat como un bloque contraíble. Solo lo admiten algunos servicios y modelos: déjalo desactivado para los demás."
+    },
+    "prefs_OptionText_open_responses_store": {
+        "message": "Almacenar las respuestas"
+    },
+    "prefs_OptionText_open_responses_store_info": {
+        "message": "Si está marcado, el servicio almacena cada respuesta y el siguiente mensaje del chat continúa a partir de ella (\"previous_response_id\") en lugar de volver a enviar toda la conversación. Solo para los servicios que lo admiten: Ollama, por ejemplo, no lo admite. Si no está marcado, ThunderAI pide al servicio que no almacene las respuestas."
+    },
+    "prefs_OptionText_open_responses_extra_body_info": {
+        "message": "Parámetros adicionales que se envían con cada llamada a la API, como un objeto JSON. Útil para opciones que este servicio admite pero que ThunderAI no ofrece, como la búsqueda web de Perplexity: {\"tools\": [{\"type\": \"web_search\"}]}. Los parámetros establecidos por ThunderAI (model, input, stream, instructions...) no se pueden sobrescribir aquí."
+    },
+    "prefs_OptionText_chat_show_usage_data_open_responses_note": {
+        "message": "Con la Open Responses API, la disponibilidad depende del servicio: algunos servidores nunca informan del uso de tokens."
+    },
     "prefs_extra_headers_error_name": {
         "message": "\"$header_name$\" no es un nombre de cabecera válido: usa solo letras, dígitos y caracteres como - o _.",
         "placeholders": {

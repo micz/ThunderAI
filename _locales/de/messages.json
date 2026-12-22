@@ -628,6 +628,69 @@
     "prefs_OptionText_openai_comp_extra_headers_info": {
         "message": "Zusätzliche HTTP-Header, die bei jeder Anfrage an diesen Dienst mitgesendet werden, als JSON-Objekt mit Textwerten, zum Beispiel {\"x-opencode-session\": \"thunderai\"} oder {\"api-key\": \"your-key\"}. Nützlich für Dienste und Gateways, die eigene Header verlangen. Die von ThunderAI gesetzten Header (Content-Type und Authorization, wenn ein API-Schlüssel gesetzt ist) können hier nicht überschrieben werden. Ein ungültiger Header wird ignoriert."
     },
+    "prefs_Connection_type_Open_Responses_API": {
+        "message": "Open Responses API"
+    },
+    "prefsInfoDesc_open_responses": {
+        "message": "Um diese Integration zu verwenden, benötigen Sie einen Dienst oder einen Server, der die Open Responses API implementiert, wie Perplexity, OpenRouter, Ollama oder LM Studio. Wählen Sie einen der verfügbaren Dienste aus oder geben Sie die Serveradresse ein und wählen Sie dann ein Modell. Bei einem lokalen Server müssen eventuell die CORS-Einstellungen konfiguriert werden, oder ThunderAI benötigt die Berechtigung, ihn zu erreichen."
+    },
+    "open_responses_api_request_failed": {
+        "message": "Open Responses API-Anfrage fehlgeschlagen"
+    },
+    "open_responses_empty_host": {
+        "message": "Sie haben keine Host-Adresse für die Open Responses API hinzugefügt. Bitte fügen Sie eine auf der Optionsseite ein."
+    },
+    "open_responses_empty_model": {
+        "message": "Sie haben kein Modell für die Open Responses API ausgewählt. Bitte wählen Sie eines auf der Optionsseite aus."
+    },
+    "open_responses_Models": {
+        "message": "Open Responses API-Modelle"
+    },
+    "open_responses_Models_Error_fetching": {
+        "message": "Fehler beim Abrufen der Open Responses API-Modelle. Sie können das Modell auch manuell hinzufügen."
+    },
+    "prefs_open_responses_AvailableServices_Info": {
+        "message": "Wählen Sie einen der Dienste aus, die die Open Responses API unterstützen, oder fügen Sie einen manuell ein."
+    },
+    "prefs_open_responses_API_Key": {
+        "message": "Open Responses API-Schlüssel"
+    },
+    "maybe_CORS_open_responses": {
+        "message": "Die Verwendung der Open Responses API mit einem lokalen Server kann erfordern, die CORS-Einstellungen auf dem Server zu konfigurieren."
+    },
+    "prefs_OptionText_open_responses_use_v1_info": {
+        "message": "Wenn aktiviert, wird das \"v1\"-Segment im Pfad der API-Aufrufe beibehalten, z.B. \"http://localhost:11434/v1/responses\"."
+    },
+    "prefs_OptionText_open_responses_instructions": {
+        "message": "Anweisungen"
+    },
+    "prefs_OptionText_open_responses_instructions_Info": {
+        "message": "Eine Systemnachricht, die bei jeder Anfrage als Parameter \"instructions\" gesendet wird, um dem Modell Kontext oder Richtlinien zu geben, die für jeden Prompt gelten. Leer lassen, um keine zu senden."
+    },
+    "prefs_OptionText_open_responses_top_p_Info": {
+        "message": "Nucleus Sampling: Das Modell berücksichtigt nur die Tokens, deren kumulative Wahrscheinlichkeit diesen Wert erreicht. Bereich von 0,0 bis 1,0. Leer lassen, um den Standardwert des Modells zu verwenden."
+    },
+    "prefs_OptionText_open_responses_reasoning_effort_Info": {
+        "message": "Wie viel Aufwand ein Reasoning-Modell vor der Antwort ins Nachdenken steckt, gesendet als \"reasoning.effort\". Belassen Sie es bei Diensten und Modellen, die dies nicht unterstützen, auf API-Standard. Ein hier nicht aufgeführter Wert, wie \"max\" bei Perplexity, kann über die zusätzlichen Body-Daten gesendet werden: {\"reasoning\": {\"effort\": \"max\"}}."
+    },
+    "prefs_OptionText_open_responses_reasoning_summary_concise": {
+        "message": "Knapp"
+    },
+    "prefs_OptionText_open_responses_reasoning_summary_Info": {
+        "message": "Fordert eine Zusammenfassung des Reasoning des Modells an, gesendet als \"reasoning.summary\" und im Chat als einklappbarer Block angezeigt. Nur einige Dienste und Modelle unterstützen dies: Lassen Sie es für die anderen deaktiviert."
+    },
+    "prefs_OptionText_open_responses_store": {
+        "message": "Antworten speichern"
+    },
+    "prefs_OptionText_open_responses_store_info": {
+        "message": "Wenn aktiviert, speichert der Dienst jede Antwort, und die nächste Nachricht im Chat knüpft daran an (\"previous_response_id\"), statt die gesamte Unterhaltung erneut zu senden. Nur für Dienste, die dies unterstützen: Ollama zum Beispiel nicht. Wenn deaktiviert, bittet ThunderAI den Dienst, die Antworten nicht zu speichern."
+    },
+    "prefs_OptionText_open_responses_extra_body_info": {
+        "message": "Zusätzliche Parameter, die bei jedem API-Aufruf mitgesendet werden, als JSON-Objekt. Nützlich für Optionen, die dieser Dienst unterstützt, ThunderAI aber nicht anbietet, wie die Websuche von Perplexity: {\"tools\": [{\"type\": \"web_search\"}]}. Die von ThunderAI gesetzten Parameter (model, input, stream, instructions...) können hier nicht überschrieben werden."
+    },
+    "prefs_OptionText_chat_show_usage_data_open_responses_note": {
+        "message": "Bei der Open Responses API hängt die Verfügbarkeit vom Dienst ab: Manche Server melden die Token-Nutzung nie."
+    },
     "prefs_extra_headers_error_name": {
         "message": "\"$header_name$\" ist kein gültiger Header-Name: Verwenden Sie nur Buchstaben, Ziffern und Zeichen wie - oder _.",
         "placeholders": {
