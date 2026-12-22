@@ -27,8 +27,9 @@ Example in a prompt: `"Summarize this email: {%mail_text_body_or_selected%}"`
 
 Defined in `js/mzta-placeholders.js` as the `defaultPlaceholders` array — that
 array is the source of truth for IDs. Listed here in source order. `Dyn` marks
-placeholders with `is_dynamic: "1"` (take a parameter after `:`); `mail_text_body` and
-`mail_text_body_or_selected` also have `param_optional: "1"`, since their parameter may be left out.
+placeholders with `is_dynamic: "1"` (take a parameter after `:`); `mail_text_body`,
+`mail_text_body_or_selected` and `mail_links` also have `param_optional: "1"`, since their parameter
+may be left out.
 
 | ID | Description | Type | Dyn |
 |----|-------------|------|-----|
@@ -62,6 +63,7 @@ placeholders with `is_dynamic: "1"` (take a parameter after `:`); `mail_text_bod
 | `mail_attachments_info` | Information about the email's attachments | 1 | |
 | `mail_text_body_or_selected` | Plain text body, or selected text if any; `{%mail_text_body_or_selected:N%}` cuts it to N characters | 0 | ✓ |
 | `mail_html_body_or_selected` | HTML body, or selected HTML if any | 0 | |
+| `mail_links` | Links of the email, or of the selection if any, as a JSON array of displayed text and real address; `{%mail_links:N%}` lists up to N of them instead of 30 (see *Mail links*) | 0 | ✓ |
 | `mail_plain_text_part` | The original `text/plain` MIME part, verbatim (no HTML conversion) | 1 | |
 | `qnote_text` | Text of the QNote note attached to the email (see *The QNote placeholders*) | 1 | |
 | `qnote_datetime` | Date and time of that note, formatted like `mail_datetime` | 1 | |
@@ -462,6 +464,7 @@ chain of `replacePlaceholders()` (see *Placeholder Resolution Order*).
 | `mail_attachments_info` | one line per attachment of `browser.messages.listAttachments(curr_message.id)`: `"<name>" [<contentType>] (<size> KB)`, the size in KB rounded to the nearest integer; lines joined with `\n`. No attachment: `""` |
 | `mail_headers:<name>` | the value of header `<name>` from `browser.messages.getFull()`, the name matched **case-insensitively**; a multi-valued header joined with `", "`. Header absent: `""` |
 | `mail_full_headers` | every header as `<name>: <value>` (multi-valued joined with `", "`), one per line (`\n`), names as Thunderbird returns them |
+| `mail_links` | `JSON.stringify()` of the entries described in *Mail links*; `[]` when there is none |
 | `tags_full_list` | the names of every Thunderbird tag joined with `", "` — the first element of the `getTagsList()` pair, the caller's when it supplies one, otherwise read by `getPlaceholdersValues()` itself |
 | `calendar_categories` | `JSON.stringify()` of the category names Sparks advertises: `msg_text.calendar_capabilities` when the calendar event action has already asked, else one `getSparksCapabilities()` per resolution; `[]` when Sparks is unavailable or its reply is invalid |
 | `tags_current_email` | the **names** (not the keys) of the tags on the email, looked up by key in the second element of that pair, joined with `", "`. A key not in the list (a tag deleted from Thunderbird) is kept as its raw key (e.g. `$label5`), with a console warning — legible in the prompt, where a silent omission would hide the tag [#911]; an email with no tags, or a ComposeDetails (no `tags` field: the compose window), gives `""`. Never an error: a failure here would fail the whole prompt |
@@ -925,6 +928,54 @@ Three things bite when adding one:
   `/{%\s*(.*?)\s*%}/` literal and *do* accept spaces. That mismatch let a guard substitute a token
   whose value was never gathered (fixed for all four call sites: the `mail_plain_text_part` fetch
   in `js/mzta-menus.js`, `mail_typed_text` ×2, and `additional_text`).
+
+## Mail links
+
+`{%mail_links%}` gives the targets of the message's links, which the text placeholders lose: a text
+`https://www.paypal.com` pointing to another domain is one of the strongest phishing signals [#1072].
+
+```json
+[{"text":"https://www.paypal.com","url":"https://suspicious-domain.example/login"},
+ {"text":"Unsubscribe","url":"https://tracking.example/u?id=123","hidden":true}]
+```
+
+**Privacy.** The full addresses are sent to the AI provider, and they often carry personal tokens,
+tracking parameters or meeting passwords (Zoom's `pwd=`). So **no shipped prompt uses it**: only
+users who add it to their own prompt send these addresses. It is not in `contentPlaceholders` of
+`SPECIAL_PROMPT_TEXT_CONTRACT` either: a list of links is not the message.
+
+**Source.** The full HTML body, whatever length limit the prompt puts on another placeholder, so a
+link at the end of a long message is kept. With a selection, the links it touches: the menu action
+asks the content script (`getSelectedLinks`, only when the token is in the prompt), because
+`getSelectedHtml` clones a selection made inside a link's text without its `<a>`. A selection
+touching no link gives `[]`, not the links of the body; a blank one (a space, an empty paragraph) is
+no selection. As for the `_or_selected` placeholders, a compose prompt that holds
+`{%mail_typed_text%}` and runs without a selection works on the typed text.
+Clipboard text gives `[]` (`msg_text.from_clipboard`): the HTML in hand is the mail on screen. So
+does a message with no HTML part, except in the message display, where Thunderbird itself turns the
+addresses of a plain text mail into links, and for HTML source written in the text part, which
+`getMailInlineTextParts()` does not escape.
+
+**Entries.** `mztaFindLinks()` and `mztaDescribeLink()` (`js/lib/mzta-html-lines.js`) read the links
+on both paths, `mailLinksFromDescriptions()` (`js/mzta-utils.js`) builds the entries:
+
+- `<a href>` and `<area href>` with an HTTP/HTTPS target. `mailto:`, `#anchor` and empty targets are
+  skipped, and so is a relative one, unless the mail has a `<base href>`: Thunderbird honors it, so the
+  link does lead there, and the resolved address is listed. The `<base>` sits in the mail's `<head>`,
+  which no HTML value keeps, so its address travels apart, in `msg_text.base_href`
+  (`getMailInlineTextParts()` on the automatic paths, `getSelectedLinks` in a menu action).
+- `url` is the address as the browser reads it (`URL.href`), never cut: a homograph domain shows as
+  `xn--…`, and credentials before the host are kept (`https://paypal.com@evil.example/`).
+- `text` is what the reader sees: on one line, whitespace collapsed, the hidden parts of the label left
+  out, cut to 100 characters with `truncateText()`. A link showing only an image takes the image's
+  `alt`.
+- `hidden: true` marks a link that is hidden, or inside a hidden element, by the rule of the text side
+  (`mztaIsHiddenElement()`: the `hidden` attribute, inline `display:none` / `visibility:hidden`; no CSS
+  class rule). Its `text` is then the whole label. It is kept because hiding a link is a spam signal.
+- Links inside ThunderAI's own panels are left out.
+- Identical entries are listed once, in document order, up to 30 or the N of `{%mail_links:N%}`; an N
+  that is not a positive integer falls back to 30. Whole entries are dropped, so the value is always
+  valid JSON, and nothing says that some were dropped.
 
 ## Native calendar categories
 

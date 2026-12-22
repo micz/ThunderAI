@@ -292,9 +292,13 @@ export async function getMailSubject(tab){
 //
 // Encryption: the API decrypts by default and omits the parts it cannot decrypt.
 // No distinction is lost - the old walk never read part.decryptionStatus either.
+//
+// html is the body only. base_href, present only when the mail has a <base href>, is that address:
+// the <base> sits in the dropped <head>, and {%mail_links%} needs it to resolve a relative link.
 export async function getMailInlineTextParts(messageId) {
   let text = "";
   let html = "";
+  let base_href = null;
   try {
     const parts = await browser.messages.listInlineTextParts(messageId);
     for (const part of parts ?? []) {
@@ -319,8 +323,9 @@ export async function getMailInlineTextParts(messageId) {
     const doc = parser.parseFromString(html, 'text/html');
     removeMozMainHeader(doc.body);
     html = doc.body.innerHTML;
+    base_href = doc.querySelector('base[href]')?.getAttribute('href');
   }
-  return {text, html};
+  return base_href ? {text, html, base_href} : {text, html};
 }
 
 // Is this compose window composing in plain text?
@@ -590,6 +595,44 @@ export function truncateText(text, maxChars) {
     cutPos = maxChars;
   }
   return text.substring(0, cutPos).trimEnd() + ' [...]';
+}
+
+export const MAIL_LINKS_MAX = 30;
+const MAIL_LINK_TEXT_MAX = 100;
+
+// The {%mail_links%} entries of links described by mztaDescribeLink(): [{text, url}], plus
+// hidden: true on a link the reader cannot see. In document order, each entry once, the first
+// maxLinks. HTTP/HTTPS targets only, as the browser reads them (URL.href: a homograph domain shows
+// as xn--..., credentials before the host are kept), since that is what a phishing check compares
+// with the text.
+export function mailLinksFromDescriptions(descriptions, maxLinks = MAIL_LINKS_MAX) {
+  const links = new Map();
+  for (const { text, href, hidden } of descriptions) {
+    if (links.size >= maxLinks) break;
+    let url;
+    try {
+      url = new URL(href);
+    } catch (e) {
+      continue; // no usable address
+    }
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') continue;
+    const link = { text: truncateText(text, MAIL_LINK_TEXT_MAX), url: url.href, ...(hidden ? { hidden: true } : {}) };
+    links.set(JSON.stringify(link), link);
+  }
+  return [...links.values()];
+}
+
+// The links of an HTML body. The parsed document is detached: nothing is loaded from it. baseHref:
+// the address its relative links are resolved on, when the mail has one (<base href>).
+export function getMailLinks(htmlString, maxLinks = MAIL_LINKS_MAX, baseHref = null) {
+  const doc = new DOMParser().parseFromString(htmlString || '', 'text/html');
+  if (baseHref) {
+    const base = doc.createElement('base');
+    base.setAttribute('href', baseHref);
+    doc.head.prepend(base); // the first one counts
+  }
+  return mailLinksFromDescriptions(
+    globalThis.mztaFindLinks(doc).map(link => globalThis.mztaDescribeLink(link)), maxLinks);
 }
 
 // Collapses the source newlines of an HTML string without turning them into markup.

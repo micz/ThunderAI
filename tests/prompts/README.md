@@ -79,6 +79,8 @@ tests/
     ├── 25-calendar-categories.test.mjs    spec 02 "Calendar event: native categories", spec 03 "Native
     │                                      calendar categories": the placeholder, getSparksCapabilities(),
     │                                      normalizeCalendarCategories(), the placeholder as the switch
+    ├── 26-mail-links.test.mjs             spec 03 "Mail links" (#1072): the entries built from links
+    │                                      already read, the limit, the empty cases, no shipped prompt
     └── 99-harness-known-issues.test.mjs   the known-issue shape
 ```
 

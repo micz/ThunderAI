@@ -15,6 +15,7 @@
         <li><i>[Ollama API, OpenAI Comp API]</i> <b>Breaking change:</b> data sent to another computer now always travels over an encrypted connection. A plain <i>http://</i> address of another computer (a LAN address, <i>*.local</i>, <i>0.0.0.0</i>…) is changed to <i>https://</i>, both in the saved settings and when you type it. You can no longer allow unencrypted servers, and the policy cannot either. Plain <i>http://</i> keeps working for a server on this computer (<i>localhost</i>, <i>127.0.0.1</i>, <i>[::1]</i>). If your server does not support HTTPS, put it behind a reverse proxy with TLS (such as Caddy or nginx), or reach it through <i>localhost</i> [<a href="https://github.com/micz/ThunderAI/issues/1062">#1062</a>].</li>
         <li>Slovak (sk) translation added, thanks to <a href="https://github.com/yachtshop-sk">YACHTSHOP.SK</a>.</li>
         <li>Markdown library updated.</li>
+        <li>New <i>{%mail_links%}</i> placeholder: the links of the message, or of the selected text, as a JSON list of the displayed text and the real address, hidden links included and marked. It gives a prompt that uses the plain text body the link targets, for instance to detect phishing. <i>{%mail_links:N%}</i> lists up to N links instead of 30. No default prompt uses it: the full addresses are sent to the AI provider, and they can hold personal tokens or meeting passwords [<a href="https://github.com/micz/ThunderAI/issues/1072">#1072</a>].</li>
         <li>...</li>
       </ul>
       <h2>Version 5.3.0 - 28/11/2026</h2>
