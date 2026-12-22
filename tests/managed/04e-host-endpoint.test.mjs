@@ -21,9 +21,11 @@ let access;
 before(async () => {
     ctx = await startBackground({ policy: {
         ollama_host: 'http://ollama.example.org:11434',
+        open_responses_host: 'http://responses.example.org:8000',
         openai_comp_host: 'http://localhost:1234/v1',
         _special_prompts_connection: {
             summarize: { api_type: 'openai_comp_api', openai_comp_host: 'http://gateway.example.org:8080/v1' },
+            translate: { api_type: 'open_responses_api', open_responses_host: 'http://lmstudio.example.org:1234' },
         },
         _org_id: 'acme',
         _org_prompts: [
@@ -51,12 +53,17 @@ test('a policy host with credentials is refused, and the warning hides them', as
 test('a global policy http: host on another machine is upgraded to https:, with a warning', () => {
     assert.equal(ctx.mztaManaged.getManagedValue('ollama_host'), 'https://ollama.example.org:11434');
     assert.ok(warned(/"ollama_host" is .*plain http:\/\/ is allowed only for a server on this computer.*read as "https:\/\/ollama\.example\.org:11434"/));
+    assert.equal(ctx.mztaManaged.getManagedValue('open_responses_host'), 'https://responses.example.org:8000');
+    assert.ok(warned(/"open_responses_host" is .*read as "https:\/\/responses\.example\.org:8000"/));
 });
 
 test('a per-feature connection http: host on another machine is upgraded to https:, with a warning', () => {
     const summarize = ctx.mztaManaged.getSpecialPromptsConnection().summarize;
     assert.equal(summarize.fields.openai_comp_host.value, 'https://gateway.example.org:8080/v1');
     assert.ok(warned(/\["openai_comp_host"\] is .*read as "https:\/\/gateway\.example\.org:8080\/v1"/));
+    const translate = ctx.mztaManaged.getSpecialPromptsConnection().translate;
+    assert.equal(translate.fields.open_responses_host.value, 'https://lmstudio.example.org:1234');
+    assert.ok(warned(/\["open_responses_host"\] is .*read as "https:\/\/lmstudio\.example\.org:1234"/));
 });
 
 test('an organization prompt http: host on another machine is upgraded to https:, with a warning', () => {

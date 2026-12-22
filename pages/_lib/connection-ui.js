@@ -28,6 +28,7 @@ import {
     OpenAIComp,
     filterChatModels
 } from '../../js/api/openai_comp.js'
+import { OpenResponses } from '../../js/api/open_responses.js';
 import { GoogleGemini } from '../../js/api/google_gemini.js';
 import {
   Anthropic,
@@ -47,6 +48,7 @@ import {
   hasNoConnectionSelected
 } from '../../js/mzta-utils.js';
 import { openAICompConfigs } from '../../js/api/openai_comp_configs.js';
+import { openResponsesConfigs } from '../../js/api/open_responses_configs.js';
 import { extraHeaderProblem } from '../../js/api/api-utils.js';
 import {
   loadPrompt,
@@ -78,7 +80,8 @@ import {
 export const varConnectionUI = {
   permission_all_urls: false,
   permission_ollama_host: false,
-  permission_openai_comp_host: false
+  permission_openai_comp_host: false,
+  permission_open_responses_host: false
 }
 
 // Selects that ship their own option for the empty value, either a disabled
@@ -87,7 +90,8 @@ export const varConnectionUI = {
 // these must keep that option selected, unlike every other select which has to show
 // a blank control instead.
 const selects_with_empty_option_suffixes = ['chatgpt_reasoning_summary', 'chatgpt_reasoning_effort', 'ollama_think',
-  'chatgpt_verbosity', 'chatgpt_text_format', 'chatgpt_truncation', 'chatgpt_service_tier', 'openai_comp_reasoning_effort'];
+  'chatgpt_verbosity', 'chatgpt_text_format', 'chatgpt_truncation', 'chatgpt_service_tier', 'openai_comp_reasoning_effort',
+  'open_responses_reasoning_effort', 'open_responses_reasoning_summary'];
 
 export function hasEmptyValueOption(elementId = '') {
   if (elementId === 'connection_type') return true;
@@ -134,7 +138,8 @@ const CONNECTION_TYPE_MSG_KEYS = {
   google_gemini_api: 'prefs_Connection_type_Google_Gemini_API',
   anthropic_api:     'prefs_Connection_type_Anthropic_API',
   ollama_api:        'prefs_Connection_type_Ollama_API',
-  openai_comp_api:   'prefs_Connection_type_OpenAI_Comp_API'
+  openai_comp_api:   'prefs_Connection_type_OpenAI_Comp_API',
+  open_responses_api: 'prefs_Connection_type_Open_Responses_API'
 };
 
 const CONNECTION_TYPE_OPTIONS = valid_connection_types.map(value => {
@@ -1025,6 +1030,232 @@ export async function injectConnectionUI({
       </label>
     </td>
   </tr>
+  <tr class="conntype_open_responses_api conn_adv${tr_class ? ` ${tr_class}` : ''}">
+    <td><label>
+      <span class="opt_title">__MSG_prefs_OpenAIComp_AvailableServices__</span>
+    </label></td>
+    <td>
+      <label>
+        <select id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_services_shortcut"></select>
+        <br>__MSG_prefs_open_responses_AvailableServices_Info__
+      </label>
+    </td>
+  </tr>
+  <tr class="conntype_open_responses_api${tr_class ? ` ${tr_class}` : ''}">
+    <td><label>
+      <span class="opt_title">__MSG_prefs_API_Host__</span>
+      <br><i class="small_info">__MSG_prefs_API_Host_Info__ http://localhost:11434</i>
+    </label></td>
+    <td>
+      <label>
+        <input type="text" id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_host" name="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_host" class="option-input" />
+        <br>__MSG_prefs_OptionText_openai_comp_info_remote__
+      </label>
+      <div id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_host_endpoint_note" class="endpoint_note" hidden></div>
+      <div id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_host_redirect_note" class="endpoint_note endpoint_note_warning" hidden></div>
+    </td>
+  </tr>
+  <tr class="conntype_open_responses_api${tr_class ? ` ${tr_class}` : ''}" id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_api_cors_warning">
+    <td colspan="2" style="text-align:center;">
+      __MSG_maybe_CORS_open_responses__ [<a href="https://micz.it/thunderbird-addon-thunderai/ollama-cors-information/">__MSG_more_info_string__</a>]
+      <br><br><b>__MSG_CORS_alternative_1__</b>
+      <br>__MSG_CORS_alternative_2_new__
+        <br><br><button id="${modelId_prefix ? `${modelId_prefix}` : ''}btnGiveAllUrlsPermission_open_responses_api">__MSG_CORS_give_host_perm__</button>
+        <br>__MSG_CORS_localhost_warn__
+    </td>
+  </tr>
+  <tr class="conntype_open_responses_api conn_adv${tr_class ? ` ${tr_class}` : ''}">
+    <td><label>
+      <span class="opt_title">__MSG_prefs_OptionText_openai_comp_use_v1__</span>
+    </label></td>
+    <td>
+      <label>
+        <input type="checkbox" id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_use_v1" name="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_use_v1" class="option-input" />
+        &nbsp;<span>__MSG_prefs_OptionText_open_responses_use_v1_info__</span>
+      </label>
+    </td>
+  </tr>
+  <tr class="conntype_open_responses_api${tr_class ? ` ${tr_class}` : ''}">
+    <td><label>
+      <span class="opt_title">__MSG_prefs_open_responses_API_Key__</span>
+      <br><i class="small_info">__MSG_Optional__</i>
+    </label></td>
+    <td>
+      <div class="api_key-container">
+        <label>
+          <input type="password" id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_api_key" name="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_api_key" class="option-input"/>
+        </label>
+        <span class="toggle-icon" id="${modelId_prefix ? `${modelId_prefix}` : ''}toggle_open_responses_api_key"><img src="/images/pwd-show.png" id="${modelId_prefix ? `${modelId_prefix}` : ''}pwd-icon_open_responses_api_key"></span>
+      </div>
+    </td>
+  </tr>
+  <tr class="conntype_open_responses_api${tr_class ? ` ${tr_class}` : ''}">
+    <td>
+      <div class="models_label_row">
+        <span class="opt_title">__MSG_open_responses_Models__</span>
+        <div class="models_label_actions">
+          <button type="button" id="${modelId_prefix ? `${modelId_prefix}` : ''}btnOpenResponsesForceModel" class="models_action_btn models_action_add">${MODELS_PLUS_SVG}<span>__MSG_prefs_OpenAIComp_AddManually__</span></button>
+          <span class="models_action_divider" aria-hidden="true"></span>
+          <button type="button" id="${modelId_prefix ? `${modelId_prefix}` : ''}btnOpenResponsesClearModelsList" class="models_action_btn models_action_clear">__MSG_prefs_OpenAIComp_ClearList__</button>
+        </div>
+      </div>
+    </td>
+    <td>
+      <div class="models_fetch_row">
+        <label class="models_fetch_select">
+          <select id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_model" name="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_model" class="option-input"></select>
+        </label>
+        <button id="${modelId_prefix ? `${modelId_prefix}` : ''}btnUpdateOpenResponsesModels">${MODELS_REFRESH_SVG}<span>__MSG_Models_Fetch__</span></button>
+        <span class="models_fetch_loading" id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_model_fetch_loading" style="display:none">${MODELS_REFRESH_SVG}<span>__MSG_Loading__</span></span>
+      </div>
+      <div class="models_fetch_status" id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_model_fetch_status" role="status" aria-live="polite" hidden></div>
+    </td>
+  </tr>
+  <tr class="conntype_open_responses_api conn_adv${tr_class ? ` ${tr_class}` : ''}">
+    <td><label>
+      <span class="opt_title">__MSG_prefs_OpenAIComp_ChatName__</span>
+    </label></td>
+    <td>
+      <label>
+        <input type="text" id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_chat_name" name="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_chat_name" class="option-input" />
+        <br>__MSG_prefs_OpenAIComp_ChatName_Info__
+      </label>
+    </td>
+  </tr>
+  <tr class="conntype_open_responses_api conn_adv${tr_class ? ` ${tr_class}` : ''}">
+    <td>
+      <label>
+        <span class="opt_title">__MSG_prefs_OptionText_open_responses_instructions__</span>
+      </label>
+    </td>
+    <td>
+      <label>
+        <textarea id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_instructions" name="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_instructions" class="option-input option-textarea"></textarea>
+        <br>__MSG_prefs_OptionText_open_responses_instructions_Info__
+      </label>
+    </td>
+  </tr>
+  <tr class="conntype_open_responses_api conn_adv${tr_class ? ` ${tr_class}` : ''}">
+    <td>
+      <label>
+        <span class="opt_title">__MSG_prefs_api_temperature__</span>
+      </label>
+    </td>
+    <td>
+      <label>
+        <input type="text" id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_temperature" name="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_temperature" class="option-input check-number" />
+        <br>__MSG_prefs_openai_comp_temperature_Info__
+      </label>
+    </td>
+  </tr>
+  <tr class="conntype_open_responses_api conn_adv${tr_class ? ` ${tr_class}` : ''}">
+    <td>
+      <label>
+        <span class="opt_title">__MSG_prefs_api_top_p__</span>
+      </label>
+    </td>
+    <td>
+      <label>
+        <input type="text" id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_top_p" name="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_top_p" class="option-input check-number" />
+        <br>__MSG_prefs_OptionText_open_responses_top_p_Info__
+      </label>
+    </td>
+  </tr>
+  <tr class="conntype_open_responses_api conn_adv${tr_class ? ` ${tr_class}` : ''}">
+    <td>
+      <label>
+        <span class="opt_title">__MSG_prefs_api_max_output_tokens__</span>
+      </label>
+    </td>
+    <td>
+      <label>
+        <input type="number" min="16" id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_max_output_tokens" name="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_max_output_tokens" class="option-input" />
+        <br>__MSG_prefs_OptionText_chatgpt_max_output_tokens_Info__
+      </label>
+    </td>
+  </tr>
+  <tr class="conntype_open_responses_api conn_adv${tr_class ? ` ${tr_class}` : ''}">
+    <td>
+      <label>
+        <span class="opt_title">__MSG_prefs_OptionText_chatgpt_reasoning_effort__</span>
+      </label>
+    </td>
+    <td>
+      <label>
+        <select id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_reasoning_effort" name="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_reasoning_effort" class="option-input">
+          <option value="">__MSG_prefs_reasoning_api_default__</option>
+          <option value="none">__MSG_prefs_level_none__</option>
+          <option value="low">__MSG_prefs_level_low__</option>
+          <option value="medium">__MSG_prefs_level_medium__</option>
+          <option value="high">__MSG_prefs_level_high__</option>
+          <option value="xhigh">__MSG_prefs_level_xhigh__</option>
+        </select>
+        <br>__MSG_prefs_OptionText_open_responses_reasoning_effort_Info__
+      </label>
+    </td>
+  </tr>
+  <tr class="conntype_open_responses_api conn_adv${tr_class ? ` ${tr_class}` : ''}">
+    <td>
+      <label>
+        <span class="opt_title">__MSG_prefs_OptionText_chatgpt_reasoning_summary__</span>
+      </label>
+    </td>
+    <td>
+      <label>
+        <select id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_reasoning_summary" name="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_reasoning_summary" class="option-input">
+          <option value="">__MSG_prefs_OptionText_chatgpt_reasoning_disabled__</option>
+          <option value="auto">__MSG_prefs_OptionText_chatgpt_reasoning_summary_auto__</option>
+          <option value="concise">__MSG_prefs_OptionText_open_responses_reasoning_summary_concise__</option>
+          <option value="detailed">__MSG_prefs_OptionText_chatgpt_reasoning_summary_detailed__</option>
+        </select>
+        <br>__MSG_prefs_OptionText_open_responses_reasoning_summary_Info__
+      </label>
+    </td>
+  </tr>
+  <tr class="conntype_open_responses_api conn_adv${tr_class ? ` ${tr_class}` : ''}">
+    <td>
+      <label>
+        <span class="opt_title">__MSG_prefs_OptionText_open_responses_store__</span>
+      </label>
+    </td>
+    <td>
+      <div style="display:flex;align-items:flex-start;gap:10px;">
+        <label class="mzta_switch">
+          <input type="checkbox" id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_store" name="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_store" class="option-input" />
+          <span class="track"></span>
+        </label>
+        <span>__MSG_prefs_OptionText_open_responses_store_info__</span>
+      </div>
+    </td>
+  </tr>
+  <tr class="conntype_open_responses_api conn_adv${tr_class ? ` ${tr_class}` : ''}">
+    <td>
+      <label>
+        <span class="opt_title">__MSG_prefs_api_extra_body__</span>
+      </label>
+    </td>
+    <td>
+      <label>
+        <textarea id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_extra_body" name="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_extra_body" class="option-input option-textarea check-json"></textarea>
+        <div class="json_error" id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_extra_body_error" hidden></div>
+        <br>__MSG_prefs_OptionText_open_responses_extra_body_info__
+      </label>
+    </td>
+  </tr>
+  <tr class="conntype_open_responses_api conn_adv${tr_class ? ` ${tr_class}` : ''}">
+    <td>
+      <label>
+        <span class="opt_title">__MSG_prefs_api_extra_headers__</span>
+      </label>
+    </td>
+    <td>
+      <label>
+        <textarea id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_extra_headers" name="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_extra_headers" class="option-input option-textarea check-json check-json-headers"></textarea>
+        <div class="json_error" id="${modelId_prefix ? `${modelId_prefix}` : ''}open_responses_extra_headers_error" hidden></div>
+        <br>__MSG_prefs_OptionText_openai_comp_extra_headers_info__
+      </label>
+    </td>
+  </tr>
   <tr class="conntype_anthropic_api${tr_class ? ` ${tr_class}` : ''}">
     <td><label>
       <span class="opt_title">__MSG_prefs_Anthropic_API_Key__</span>
@@ -1210,6 +1441,7 @@ export async function injectConnectionUI({
   conntype_select.addEventListener("change", () => warn_ChatGPT_APIKeyEmpty(modelId_prefix));
   conntype_select.addEventListener("change", () => warn_Ollama_HostEmpty(modelId_prefix));
   conntype_select.addEventListener("change", () => warn_OpenAIComp_HostEmpty(modelId_prefix));
+  conntype_select.addEventListener("change", () => warn_OpenResponses_HostEmpty(modelId_prefix));
   conntype_select.addEventListener("change", () => warn_GoogleGemini_APIKeyEmpty(modelId_prefix));
   conntype_select.addEventListener("change", () => warn_Anthropic_APIKeyEmpty(modelId_prefix));
   conntype_select.addEventListener("change", () => warn_Anthropic_VersionEmpty(modelId_prefix));
@@ -1221,6 +1453,7 @@ export async function injectConnectionUI({
   document.getElementById(getPrefixedId("chatgpt_api_key")).addEventListener("change", () => warn_ChatGPT_APIKeyEmpty(modelId_prefix));
   document.getElementById(getPrefixedId("ollama_host")).addEventListener("change", () => warn_Ollama_HostEmpty(modelId_prefix));
   document.getElementById(getPrefixedId("openai_comp_host")).addEventListener("change", () => warn_OpenAIComp_HostEmpty(modelId_prefix));
+  document.getElementById(getPrefixedId("open_responses_host")).addEventListener("change", () => warn_OpenResponses_HostEmpty(modelId_prefix));
   for (const integration of ENDPOINT_INTEGRATIONS) {
     const hostInput = document.getElementById(getPrefixedId(`${integration}_host`));
     // A plain http:// address of another machine becomes https:// as the field is left
@@ -1248,12 +1481,17 @@ export async function injectConnectionUI({
   document.getElementById(getPrefixedId("openai_comp_host")).addEventListener("input", () => resetOpenAICompConfigs(modelId_prefix));
   document.getElementById(getPrefixedId("openai_comp_chat_name")).addEventListener("input", () => resetOpenAICompConfigs(modelId_prefix));
   document.getElementById(getPrefixedId("openai_comp_use_v1")).addEventListener("input", () => resetOpenAICompConfigs(modelId_prefix));
+  document.getElementById(getPrefixedId("open_responses_host")).addEventListener("input", () => resetOpenResponsesConfigs(modelId_prefix));
+  document.getElementById(getPrefixedId("open_responses_chat_name")).addEventListener("input", () => resetOpenResponsesConfigs(modelId_prefix));
+  document.getElementById(getPrefixedId("open_responses_use_v1")).addEventListener("input", () => resetOpenResponsesConfigs(modelId_prefix));
 
   showConnectionOptions(conntype_select, modelId_prefix);
   loadOpenAICompConfigs(modelId_prefix);
+  loadOpenResponsesConfigs(modelId_prefix);
   warn_ChatGPT_APIKeyEmpty(modelId_prefix);
   warn_Ollama_HostEmpty(modelId_prefix);
   warn_OpenAIComp_HostEmpty(modelId_prefix);
+  warn_OpenResponses_HostEmpty(modelId_prefix);
   warn_GoogleGemini_APIKeyEmpty(modelId_prefix);
   warn_Anthropic_APIKeyEmpty(modelId_prefix);
   warn_Anthropic_VersionEmpty(modelId_prefix);
@@ -1295,6 +1533,18 @@ export async function injectConnectionUI({
       passwordField_openai_comp_api_key.setAttribute('type', type);
 
       icon_img_openai_comp_api_key.src = type === 'password' ? "/images/pwd-show.png" : "/images/pwd-hide.png";
+  });
+
+  const passwordField_open_responses_api_key = document.getElementById(getPrefixedId('open_responses_api_key'));
+  const toggleIcon_open_responses_api_key = document.getElementById(getPrefixedId('toggle_open_responses_api_key'));
+  const icon_img_open_responses_api_key = document.getElementById(getPrefixedId('pwd-icon_open_responses_api_key'));
+
+  toggleIcon_open_responses_api_key.addEventListener('click', () => {
+      // A policy-supplied key is only a placeholder here: nothing to reveal.
+      if (isManagedSecret(passwordField_open_responses_api_key.value) || toggleIcon_open_responses_api_key.classList.contains('managed_secret')) return;
+      const type = passwordField_open_responses_api_key.getAttribute('type') === 'password' ? 'text' : 'password';
+      passwordField_open_responses_api_key.setAttribute('type', type);
+      icon_img_open_responses_api_key.src = type === 'password' ? "/images/pwd-show.png" : "/images/pwd-hide.png";
   });
 
   const passwordField_ollama_api_key = document.getElementById(getPrefixedId('ollama_api_key'));
@@ -1339,6 +1589,7 @@ export async function injectConnectionUI({
     ['google_gemini_model', [warn_GoogleGemini_APIKeyEmpty]],
     ['ollama_model', [warn_Ollama_HostEmpty]],
     ['openai_comp_model', [warn_OpenAIComp_HostEmpty]],
+    ['open_responses_model', [warn_OpenResponses_HostEmpty]],
     ['anthropic_model', [warn_Anthropic_APIKeyEmpty, warn_Anthropic_VersionEmpty]],
   ].forEach(([model, checks]) => {
     getModelEl(model, modelId_prefix)?.addEventListener('mzta-managed', () => checks.forEach(check => check(modelId_prefix)));
@@ -1397,10 +1648,36 @@ export async function injectConnectionUI({
     }
   });
 
+  let select_open_responses_services_shortcut = document.getElementById(getPrefixedId('open_responses_services_shortcut'));
+  select_open_responses_services_shortcut.addEventListener("change", () => {
+    let selectedOption = select_open_responses_services_shortcut.options[select_open_responses_services_shortcut.selectedIndex];
+    const config = openResponsesConfigs.find(cfg => cfg.id === selectedOption.value);
+    if (config) {
+      if (!confirm(browser.i18n.getMessage('OpenAIComp_Configs_ConfirmApply', config.name))) {
+        return;
+      }
+      document.getElementById(getPrefixedId('open_responses_host')).value = config.host || '';
+      const openResponsesModelSelect = getModelEl('open_responses_model', modelId_prefix);
+      openResponsesModelSelect.value = '';
+      while (openResponsesModelSelect.options.length > 0) {
+        openResponsesModelSelect.remove(0);
+      }
+      syncTomSelect(openResponsesModelSelect);
+      document.getElementById(getPrefixedId('open_responses_use_v1')).checked = !!config.use_v1;
+      document.getElementById(getPrefixedId('open_responses_chat_name')).value = config.chat_name || '';
+      applyOpenResponsesPresetDefaults(config, modelId_prefix);
+      document.getElementById(getPrefixedId('open_responses_host')).dispatchEvent(new Event('change', { bubbles: true }));
+      getModelEl('open_responses_model', modelId_prefix).dispatchEvent(new Event('change', { bubbles: true }));
+      document.getElementById(getPrefixedId('open_responses_use_v1')).dispatchEvent(new Event('change', { bubbles: true }));
+      document.getElementById(getPrefixedId('open_responses_chat_name')).dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  });
+
   let prefs = await mztaPrefs.getPrefs([
     'chatgpt_model',
     'ollama_model',
     'openai_comp_model',
+    'open_responses_model',
     'google_gemini_model',
     'anthropic_model'
   ]);
@@ -1623,6 +1900,57 @@ export async function injectConnectionUI({
     fetchUI.done();
   });
 
+  // Open Responses API model fetching. /models is not part of the spec: when it fails,
+  // the model is entered by hand ("Add manually").
+  let select_open_responses_model = getModelEl('open_responses_model', modelId_prefix);
+  const open_responses_option = document.createElement('option');
+  open_responses_option.value = prefs.open_responses_model;
+  open_responses_option.text = prefs.open_responses_model;
+  select_open_responses_model.appendChild(open_responses_option);
+  select_open_responses_model.value = prefs.open_responses_model;
+  select_open_responses_model.addEventListener("change", () => warn_OpenResponses_HostEmpty(modelId_prefix));
+
+  document.getElementById(getPrefixedId('btnUpdateOpenResponsesModels')).addEventListener('click', async () => {
+    // The organization's key never reaches this page: the models cannot be fetched with it.
+    if (isManagedSecret(document.getElementById(getPrefixedId("open_responses_api_key")).value)) return;
+    const fetchUI = modelsFetchUI(modelId_prefix, 'btnUpdateOpenResponsesModels', 'open_responses');
+    // Checked before anything is sent: an unusable address, or plain http:// to another
+    // machine, ends here [#1000, #1062].
+    const access = resolveEndpointAccess(document.getElementById(getPrefixedId("open_responses_host")).value);
+    if (!access.ok) {
+      fetchUI.error(access.message);
+      return;
+    }
+    fetchUI.loading();
+    let open_responses = new OpenResponses({
+      host: document.getElementById(getPrefixedId("open_responses_host")).value,
+      apiKey: document.getElementById(getPrefixedId("open_responses_api_key")).value,
+      use_v1: document.getElementById(getPrefixedId("open_responses_use_v1")).checked,
+      extra_headers: document.getElementById(getPrefixedId("open_responses_extra_headers")).value,
+    });
+    warn_OpenResponses_HostEmpty(modelId_prefix);
+    let data = await fetchModelsWithTimeout(open_responses);
+    await saveEndpointRedirect(open_responses.host, open_responses.redirect_info);
+    if(!data.ok){
+      console.error("[ThunderAI] " + browser.i18n.getMessage("open_responses_Models_Error_fetching"));
+      fetchUI.error(browser.i18n.getMessage("open_responses_Models_Error_fetching") + ": " + parseModelsFetchError(data.error));
+      return;
+    }
+    taLog.log("Open Responses models: " + JSON.stringify(data));
+    data.response.forEach(model => {
+      if (!model || typeof model.id !== 'string') return;
+      if (!Array.from(select_open_responses_model.options).some(option => option.value === model.id)) {
+        const option = document.createElement('option');
+        option.value = model.id;
+        option.text = model.id;
+        select_open_responses_model.appendChild(option);
+      }
+    });
+    syncTomSelect(select_open_responses_model);
+    autoSelectSingleModel(select_open_responses_model);
+    fetchUI.done();
+  });
+
    // Anthropic API model fetching
   let select_anthropic_model = getModelEl('anthropic_model', modelId_prefix);
   const anthropic_option = document.createElement('option');
@@ -1711,6 +2039,33 @@ export async function injectConnectionUI({
       select_openai_comp_model.dispatchEvent(new Event('change', { bubbles: true }));
     });
   
+    document.getElementById(getPrefixedId('btnOpenResponsesForceModel')).addEventListener('click', () => {
+      let modelName = prompt(browser.i18n.getMessage('OpenAIComp_force_model_ask'))?.trim();
+      if ((modelName !== null) && (modelName !== undefined) && (modelName !== '')) {
+        let select_open_responses_model = getModelEl('open_responses_model', modelId_prefix);
+        let option = document.createElement('option');
+        option.value = modelName;
+        option.text = modelName;
+        select_open_responses_model.appendChild(option);
+        select_open_responses_model.value = modelName;
+        syncTomSelect(select_open_responses_model);
+        select_open_responses_model.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+
+    document.getElementById(getPrefixedId('btnOpenResponsesClearModelsList')).addEventListener('click', () => {
+      if (!confirm(browser.i18n.getMessage('OpenAIComp_ClearModelsList_Confirm'))) {
+        return;
+      }
+      let select_open_responses_model = getModelEl('open_responses_model', modelId_prefix);
+      while (select_open_responses_model.options.length > 0) {
+        select_open_responses_model.remove(0);
+      }
+      select_open_responses_model.value = '';
+      syncTomSelect(select_open_responses_model);
+      select_open_responses_model.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+
     document.getElementById(getPrefixedId('btnGiveAllUrlsPermission_ollama_api')).addEventListener('click', async () => {
       let ollama_host = document.getElementById(getPrefixedId("ollama_host")).value;
       if(ollama_host != ''){
@@ -1730,6 +2085,18 @@ export async function injectConnectionUI({
           varConnectionUI.permission_all_urls = await messenger.permissions.request({ origins: ["<all_urls>"] });  
         }else{
           varConnectionUI.permission_openai_comp_host = await messenger.permissions.request({ origins: [prepareOriginURL(openai_comp_host)] });
+        }
+        updateCORSWarnings(modelId_prefix);
+      }
+    });
+
+    document.getElementById(getPrefixedId('btnGiveAllUrlsPermission_open_responses_api')).addEventListener('click', async () => {
+      let open_responses_host = document.getElementById(getPrefixedId("open_responses_host")).value;
+      if(open_responses_host != ''){
+        if (open_responses_host.includes("localhost") || open_responses_host.includes("127.0.0.1")) {
+          varConnectionUI.permission_all_urls = await messenger.permissions.request({ origins: ["<all_urls>"] });
+        }else{
+          varConnectionUI.permission_open_responses_host = await messenger.permissions.request({ origins: [prepareOriginURL(open_responses_host)] });
         }
         updateCORSWarnings(modelId_prefix);
       }
@@ -1763,6 +2130,7 @@ export async function injectConnectionUI({
   warn_ChatGPT_APIKeyEmpty(modelId_prefix);
   warn_Ollama_HostEmpty(modelId_prefix);
   warn_OpenAIComp_HostEmpty(modelId_prefix);
+  warn_OpenResponses_HostEmpty(modelId_prefix);
   warn_GoogleGemini_APIKeyEmpty(modelId_prefix);
   warn_Anthropic_APIKeyEmpty(modelId_prefix);
   warn_Anthropic_VersionEmpty(modelId_prefix);
@@ -1779,7 +2147,7 @@ export async function injectConnectionUI({
 
   updateCORSWarnings(modelId_prefix);
 
-  ['chatgpt_model', 'google_gemini_model', 'ollama_model', 'openai_comp_model', 'anthropic_model'].forEach(id => {
+  ['chatgpt_model', 'google_gemini_model', 'ollama_model', 'openai_comp_model', 'open_responses_model', 'anthropic_model'].forEach(id => {
     const el = document.getElementById(getPrefixedId(id));
     if (el && !el.tomselect) {
       let deleting = false;
@@ -2245,6 +2613,7 @@ export function updateWarnings(modelId_prefix = '') {
   warn_ChatGPT_APIKeyEmpty(modelId_prefix);
   warn_Ollama_HostEmpty(modelId_prefix);
   warn_OpenAIComp_HostEmpty(modelId_prefix);
+  warn_OpenResponses_HostEmpty(modelId_prefix);
   warn_GoogleGemini_APIKeyEmpty(modelId_prefix);
   warn_Anthropic_APIKeyEmpty(modelId_prefix);
   warn_Anthropic_VersionEmpty(modelId_prefix);
@@ -2273,7 +2642,7 @@ export async function updateEndpointNotes(modelId_prefix = '') {
 }
 
 // The API key fields with a show/hide eye toggle.
-const SECRET_TOGGLE_FIELDS = ['chatgpt_api_key', 'google_gemini_api_key', 'openai_comp_api_key', 'ollama_api_key', 'anthropic_api_key'];
+const SECRET_TOGGLE_FIELDS = ['chatgpt_api_key', 'google_gemini_api_key', 'openai_comp_api_key', 'open_responses_api_key', 'ollama_api_key', 'anthropic_api_key'];
 
 export function updateSecretToggles(modelId_prefix = '') {
   SECRET_TOGGLE_FIELDS.forEach(field => syncSecretToggle(field, modelId_prefix));
@@ -2306,6 +2675,7 @@ export function changeConnTypeRowColor(conntype_row, conntype_select) {
   conntype_row.classList.toggle("conntype_chatgpt_api", (conntype_select.value === "chatgpt_api"));
   conntype_row.classList.toggle("conntype_ollama_api", (conntype_select.value === "ollama_api"));
   conntype_row.classList.toggle("conntype_openai_comp_api", (conntype_select.value === "openai_comp_api"));
+  conntype_row.classList.toggle("conntype_open_responses_api", (conntype_select.value === "open_responses_api"));
   conntype_row.classList.toggle("conntype_google_gemini_api", (conntype_select.value === "google_gemini_api"));
   conntype_row.classList.toggle("conntype_anthropic_api", (conntype_select.value === "anthropic_api"));  
 }
@@ -2320,6 +2690,7 @@ export function showConnectionOptions(conntype_select, modelId_prefix = '') {
   let chatgpt_api_display = 'none';
   let ollama_api_display = 'none';
   let openai_comp_api_display = 'none';
+  let open_responses_api_display = 'none';
   let google_gemini_api_display = 'none';
   let anthropic_api_display = 'none';
   let parent = conntype_select.parentElement.parentElement.parentElement;
@@ -2344,6 +2715,11 @@ export function showConnectionOptions(conntype_select, modelId_prefix = '') {
   }else{
     openai_comp_api_display = 'none';
   }
+  if (conntype_select.value === "open_responses_api") {
+    open_responses_api_display = '';
+  }else{
+    open_responses_api_display = 'none';
+  }
   if (conntype_select.value === "google_gemini_api") {
     google_gemini_api_display = '';
   }else{
@@ -2365,6 +2741,9 @@ export function showConnectionOptions(conntype_select, modelId_prefix = '') {
   });
   parent.parentElement.querySelectorAll(".conntype_openai_comp_api").forEach(element => {
     element.style.display = openai_comp_api_display;
+  });
+  parent.parentElement.querySelectorAll(".conntype_open_responses_api").forEach(element => {
+    element.style.display = open_responses_api_display;
   });
   parent.parentElement.querySelectorAll(".conntype_google_gemini_api").forEach(element => {
     element.style.display = google_gemini_api_display;
@@ -2808,9 +3187,39 @@ function warn_OpenAIComp_HostEmpty(modelId_prefix) {
   }
 }
 
+function warn_OpenResponses_HostEmpty(modelId_prefix) {
+  const getPrefixedId = (id) => `${modelId_prefix ? `${modelId_prefix}` : ''}${id}`;
+  let hostInput = document.getElementById(getPrefixedId('open_responses_host'));
+  let btnUpdateModels = document.getElementById(getPrefixedId('btnUpdateOpenResponsesModels'));
+  let btnGiveAllUrlsPermission = document.getElementById(getPrefixedId('btnGiveAllUrlsPermission_open_responses_api'));
+  let modelSelect = getModelEl('open_responses_model', modelId_prefix);
+  if (!hostInput || !btnUpdateModels || !btnGiveAllUrlsPermission || !modelSelect) return;
+  if(hostInput.value === ''){
+    hostInput.style.border = '2px solid red';
+    btnUpdateModels.disabled = true;
+    toggleTomSelectDisabled(modelSelect, true);
+    modelSelect.style.border = '';
+    btnGiveAllUrlsPermission.disabled = true;
+  }else{
+    hostInput.style.border = '';
+    // The API key is optional, but a policy-supplied one is only a placeholder on this
+    // page: the models cannot be fetched with it.
+    const apiKey = document.getElementById(getPrefixedId('open_responses_api_key'));
+    btnUpdateModels.disabled = isManagedModel(modelSelect)
+        || (!!apiKey && isManagedSecret(apiKey.value));
+    toggleTomSelectDisabled(modelSelect, false);
+    if((modelSelect.selectedIndex === -1)||(modelSelect.value === '')){
+      modelSelect.style.border = '2px solid red';
+    }else{
+      modelSelect.style.border = '';
+    }
+    btnGiveAllUrlsPermission.disabled = false;
+  }
+}
+
 // The integrations whose address the user types: their host fields carry the endpoint
 // notes [#1000].
-const ENDPOINT_INTEGRATIONS = ['ollama', 'openai_comp'];
+const ENDPOINT_INTEGRATIONS = ['ollama', 'openai_comp', 'open_responses'];
 
 // The value each host field held when its notes were last filled, by field id: a change
 // of the field removes the stored redirect of that previous address.
@@ -3316,6 +3725,39 @@ function applyOpenAICompPresetDefaults(config, modelId_prefix = ''){
   }
 }
 
+function resetOpenResponsesConfigs(modelId_prefix = ''){
+  let select_open_responses_services = document.getElementById((modelId_prefix ? modelId_prefix : '') + 'open_responses_services_shortcut');
+  select_open_responses_services.value = 'custom';
+}
+
+// Same as applyOpenAICompPresetDefaults(), for the Open Responses presets.
+function applyOpenResponsesPresetDefaults(config, modelId_prefix = ''){
+  const defaults = config?.defaults;
+  if (!defaults || typeof defaults !== 'object') return;
+  for (const [key, presetValue] of Object.entries(defaults)) {
+    if (!Object.prototype.hasOwnProperty.call(integration_options_config.open_responses, key)) continue;
+    const el = document.getElementById((modelId_prefix ? modelId_prefix : '') + 'open_responses_' + key);
+    if (!el || el.disabled) continue;
+    const defaultValue = integration_options_config.open_responses[key];
+    const isCheckbox = el.type === 'checkbox';
+    const current = isCheckbox ? el.checked : el.value;
+    if (current !== defaultValue || current === presetValue) continue;
+    if (isCheckbox) el.checked = presetValue === true;
+    else el.value = presetValue;
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+}
+
+function loadOpenResponsesConfigs(modelId_prefix = ''){
+  let select_open_responses_services = document.getElementById((modelId_prefix ? modelId_prefix : '') + 'open_responses_services_shortcut');
+  openResponsesConfigs.forEach(config => {
+    const option = document.createElement('option');
+    option.value = config.id;
+    option.text = config.name;
+    select_open_responses_services.appendChild(option);
+  });
+}
+
 function loadOpenAICompConfigs(modelId_prefix = ''){
   let select_openai_comp_model = document.getElementById((modelId_prefix ? modelId_prefix : '') + 'openai_comp_services_shortcut');
   openAICompConfigs.forEach(config => {
@@ -3335,6 +3777,10 @@ async function loadURLsPermissions(modelId_prefix = ''){
   if((openai_comp_host) && (openai_comp_host != '')){
     varConnectionUI.permission_openai_comp_host = await messenger.permissions.contains({ origins: [prepareOriginURL(openai_comp_host)] });
   }
+  let open_responses_host = document.getElementById((modelId_prefix ? modelId_prefix : '') + "open_responses_host")?.value;
+  if((open_responses_host) && (open_responses_host != '')){
+    varConnectionUI.permission_open_responses_host = await messenger.permissions.contains({ origins: [prepareOriginURL(open_responses_host)] });
+  }
   varConnectionUI.permission_all_urls = await messenger.permissions.contains({ origins: ["<all_urls>"] });
 }
 
@@ -3347,5 +3793,9 @@ async function updateCORSWarnings(modelId_prefix = ''){
   if (varConnectionUI.permission_all_urls || varConnectionUI.permission_openai_comp_host) {
     const openaiCompWarning = document.getElementById((modelId_prefix ? modelId_prefix : '') + 'openai_comp_api_cors_warning');
     if (openaiCompWarning) openaiCompWarning.style.display = 'none';
+  }
+  if (varConnectionUI.permission_all_urls || varConnectionUI.permission_open_responses_host) {
+    const openResponsesWarning = document.getElementById((modelId_prefix ? modelId_prefix : '') + 'open_responses_api_cors_warning');
+    if (openResponsesWarning) openResponsesWarning.style.display = 'none';
   }
 }

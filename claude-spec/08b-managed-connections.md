@@ -8,7 +8,7 @@ validation - is in [08-managed-configuration.md](08-managed-configuration.md).
 ## Locked model selects
 
 A locked `{provider}_model` (`chatgpt_model`, `google_gemini_model`, `ollama_model`,
-`openai_comp_model`, `anthropic_model`) also takes its "Fetch models" button away: fetching a
+`openai_comp_model`, `open_responses_model`, `anthropic_model`) also takes its "Fetch models" button away: fetching a
 list the user cannot pick from is pointless. In `pages/_lib/connection-ui.js`,
 `isManagedModel()` reads the `data-mzta-managed` mark `applyManagedUI()` sets, and:
 
@@ -151,7 +151,11 @@ still applies.
   | `google_gemini_thinking_budget` | `''` or an integer (`-1` is Gemini's "dynamic") |
   | `*_extra_body` | `''` or JSON that parses to a plain object, the `parseExtraBody()` contract |
   | `openai_comp_reasoning_effort` | one of the options of its select: `''`, `none`, `low`, `medium`, `high` (another value goes through the extra body data) |
-  | `openai_comp_extra_headers` | `''`, or a JSON object every entry of which `extraHeaderProblem()` accepts: stricter than `parseExtraHeaders()`, which drops a bad entry and keeps the rest. The warning names the header, never the value (`_logValue()` masks the whole value) |
+  | `openai_comp_extra_headers`, `open_responses_extra_headers` | `''`, or a JSON object every entry of which `extraHeaderProblem()` accepts: stricter than `parseExtraHeaders()`, which drops a bad entry and keeps the rest. The warning names the header, never the value (`_logValue()` masks the whole value) |
+  | `open_responses_reasoning_effort` | one of the options of its select, the Open Responses spec's values: `''`, `none`, `low`, `medium`, `high`, `xhigh` (a provider's own value goes through the extra body data) |
+  | `open_responses_reasoning_summary` | one of the options of its select: `''`, `auto`, `concise`, `detailed` |
+  | `*_top_p` | `''` or a number from 0 to 1 |
+  | `chatgpt_max_output_tokens`, `open_responses_max_output_tokens` | `0` (not set) or at least 16 |
 
   A policy host gets no exemption from the encryption rule [#1062]: plain `http:` to another
   machine is **upgraded** to `https:` (only the scheme changes) by `upgradePolicyHost()`, before the

@@ -6,6 +6,7 @@
 //      google_gemini_api  google_gemini_api_key, google_gemini_model
 //      ollama_api         ollama_host, ollama_model
 //      openai_comp_api    openai_comp_host, openai_comp_model
+//      open_responses_api open_responses_host, open_responses_model
 //      anthropic_api      anthropic_api_key, anthropic_model, anthropic_version
 //  - validation is skipped when use_specific_api is true (config.api_type non-empty: the
 //    credentials come from the prompt config, not the global prefs);
@@ -52,6 +53,7 @@ const REQUIRED = {
     google_gemini_api: ['google_gemini_api_key', 'google_gemini_model'],
     ollama_api: ['ollama_host', 'ollama_model'],
     openai_comp_api: ['openai_comp_host', 'openai_comp_model'],
+    open_responses_api: ['open_responses_host', 'open_responses_model'],
     anthropic_api: ['anthropic_api_key', 'anthropic_model', 'anthropic_version'],
 };
 const FILE = {
@@ -59,10 +61,12 @@ const FILE = {
     google_gemini_api: 'model-worker-google_gemini.js',
     ollama_api: 'model-worker-ollama.js',
     openai_comp_api: 'model-worker-openai_comp.js',
+    open_responses_api: 'model-worker-open_responses.js',
     anthropic_api: 'model-worker-anthropic.js',
 };
 const VALUE = { chatgpt_api_key: 'sk-FAKE', google_gemini_api_key: 'FAKE-KEY', anthropic_api_key: 'sk-ant-FAKE',
-    ollama_host: 'http://localhost:11434', openai_comp_host: 'https://api.example.test', anthropic_version: '2023-06-01' };
+    ollama_host: 'http://localhost:11434', openai_comp_host: 'https://api.example.test', open_responses_host: 'https://api.example.test',
+    anthropic_version: '2023-06-01' };
 
 /** Global prefs with every required field of every provider filled, then `override` on top. */
 async function setPrefs(override = {}) {
@@ -154,7 +158,7 @@ k.test('specific-api-skips', 'use_specific_api (config.api_type set): no validat
 
 // ---- spec 04 "Custom endpoint policy" [#1000, #1062]: checked before the worker exists, never asked --
 
-for (const [llm, field] of [['ollama_api', 'ollama_host'], ['openai_comp_api', 'openai_comp_host']]) {
+for (const [llm, field] of [['ollama_api', 'ollama_host'], ['openai_comp_api', 'openai_comp_host'], ['open_responses_api', 'open_responses_host']]) {
     const slug = llm.replace(/_/g, '-');
     k.test(`insecure-${slug}`, `${llm}: plain http to another machine is a config error, with no question and no worker, whatever an old approval list says`, async () => {
         await setPrefs({ [field]: 'http://192.168.1.10:11434' });

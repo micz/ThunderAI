@@ -1121,7 +1121,7 @@ function integrationOfField(name) {
 }
 
 // The host fields of the custom endpoints, in every place a policy can set them.
-const ENDPOINT_HOST_FIELDS = ['ollama_host', 'openai_comp_host'];
+const ENDPOINT_HOST_FIELDS = ['ollama_host', 'openai_comp_host', 'open_responses_host'];
 
 /**
  * A policy host on plain http:// to another machine, upgraded to https:// [#1062]: nothing
@@ -1168,7 +1168,7 @@ function connectionFieldProblem(integration, key, value, defaultValue) {
         if (key === 'max_tokens' && value < 1) return 'must be at least 1';
         // 0 is "not set" (the parameter is not sent); the settings input starts at 16, the
         // smallest value the Responses API accepts.
-        if (integration === 'chatgpt' && key === 'max_output_tokens' && value !== 0 && value < 16) {
+        if ((integration === 'chatgpt' || integration === 'open_responses') && key === 'max_output_tokens' && value !== 0 && value < 16) {
             return 'must be 0 (not set) or at least 16';
         }
         return '';
@@ -1269,6 +1269,9 @@ const CONNECTION_FIELD_ENUMS = {
     chatgpt_truncation: ['', 'auto', 'disabled'],
     chatgpt_service_tier: ['', 'auto', 'default', 'flex', 'priority'],
     openai_comp_reasoning_effort: ['', 'none', 'low', 'medium', 'high'],
+    // The Open Responses spec's ReasoningEffortEnum and ReasoningSummaryEnum.
+    open_responses_reasoning_effort: ['', 'none', 'low', 'medium', 'high', 'xhigh'],
+    open_responses_reasoning_summary: ['', 'auto', 'concise', 'detailed'],
 };
 
 /**

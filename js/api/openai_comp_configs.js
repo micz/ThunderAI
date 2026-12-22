@@ -68,11 +68,6 @@ export const openAICompConfigs = [
         host: 'https://openrouter.ai/api',
         use_v1: true,
     },
-    {
-        id: 'perplexity',
-        name: 'Perplexity API',
-        chat_name: 'Perplexity',
-        host: 'https://api.perplexity.ai',
-        use_v1: false,
-    },
+    // Perplexity is no longer here: it dropped Chat Completions, and its API is now an
+    // Open Responses one (js/api/open_responses_configs.js) [#1059].
 ];

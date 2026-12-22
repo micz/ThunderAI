@@ -225,7 +225,7 @@ export async function migrateOllamaThinkLevel() {
 
 // The custom endpoint host fields, in the global preferences and in the prompt payloads
 // (a prompt's own connection, a feature's connection in _special_prompts).
-const ENDPOINT_HOST_FIELDS = ['ollama_host', 'openai_comp_host'];
+const ENDPOINT_HOST_FIELDS = ['ollama_host', 'openai_comp_host', 'open_responses_host'];
 
 // The approvals of unencrypted servers kept by versions before #1062.
 const LEGACY_INSECURE_ORIGINS_KEY = '_approved_insecure_origins';
@@ -251,7 +251,7 @@ function upgradeHostFields(obj) {
  * machine becomes https:// (only the scheme changes; loopback addresses stay as they are),
  * and the list of approved unencrypted servers is removed: nothing reads it any more.
  *
- * The addresses live in the global ollama_host / openai_comp_host and in the three prompt
+ * The addresses live in the global ollama_host / openai_comp_host / open_responses_host and in the three prompt
  * payloads: a custom prompt's own connection (_custom_prompt), a feature's connection
  * (_special_prompts) and, should one ever hold one, _default_prompts_properties. A stored
  * address the request path would refuse anyway (js/mzta-endpoint-policy.js) is upgraded

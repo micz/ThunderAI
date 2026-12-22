@@ -15,6 +15,9 @@ tr.conntype_ollama_api, tr.conntype_ollama_api2{
 tr.conntype_openai_comp_api, tr.conntype_openai_comp_api2{
     background-color: rgb(213, 169, 238) !important;
 }
+tr.conntype_open_responses_api, tr.conntype_open_responses_api2{
+    background-color: rgb(169, 232, 232) !important;
+}
 
 tr.conntype_google_gemini_api, tr.conntype_google_gemini_api2{
     background-color: rgb(233, 238, 169) !important;
@@ -342,6 +345,9 @@ span.opt_title{
 
     tr.conntype_openai_comp_api, tr.conntype_openai_comp_api2{
         background-color: rgb(89, 20, 129) !important;
+    }
+    tr.conntype_open_responses_api, tr.conntype_open_responses_api2{
+        background-color: rgb(8, 82, 82) !important;
     }
 
     tr.conntype_google_gemini_api, tr.conntype_google_gemini_api2{

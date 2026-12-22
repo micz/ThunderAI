@@ -53,6 +53,10 @@ import { mztaPrefs } from './mzta-prefs.js';
             if (!prefs.openai_comp_host)  return browser.i18n.getMessage('OpenAIComp_empty_host');
             if (!prefs.openai_comp_model) return browser.i18n.getMessage('OpenAIComp_empty_model');
             break;
+        case 'open_responses_api':
+            if (!prefs.open_responses_host)  return browser.i18n.getMessage('open_responses_empty_host');
+            if (!prefs.open_responses_model) return browser.i18n.getMessage('open_responses_empty_model');
+            break;
         case 'anthropic_api':
             if (!prefs.anthropic_api_key) return browser.i18n.getMessage('anthropic_empty_apikey');
             if (!prefs.anthropic_model)   return browser.i18n.getMessage('anthropic_empty_model');
@@ -95,6 +99,7 @@ import { mztaPrefs } from './mzta-prefs.js';
             google_gemini_api: './workers/model-worker-google_gemini.js',
             ollama_api: './workers/model-worker-ollama.js',
             openai_comp_api: './workers/model-worker-openai_comp.js',
+            open_responses_api: './workers/model-worker-open_responses.js',
             anthropic_api: './workers/model-worker-anthropic.js',
         };
 

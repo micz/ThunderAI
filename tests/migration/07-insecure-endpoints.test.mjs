@@ -1,7 +1,7 @@
 // migrateInsecureEndpoints() (js/mzta-prefs-migration.js), from spec 04 "Custom endpoint policy"
 // [#1062]: nothing leaves the machine unencrypted any more, so every saved plain http:// address
 // of another machine becomes https:// (only the scheme changes), in the global ollama_host /
-// openai_comp_host and in the prompt payloads (_custom_prompt, _special_prompts,
+// openai_comp_host / open_responses_host and in the prompt payloads (_custom_prompt, _special_prompts,
 // _default_prompts_properties); a loopback http:// address, an https:// one and any other value
 // are kept. The list of approved unencrypted servers of older versions (_approved_insecure_origins)
 // is removed. No one-shot flag: it runs at every start, reads named keys only, and a start with
@@ -18,6 +18,7 @@ const run = 'migrateInsecureEndpoints';
 const PROFILE = {
     ollama_host: 'http://192.168.1.10:11434',
     openai_comp_host: 'http://localhost:1234/v1',
+    open_responses_host: 'http://responses.example.test:8000',
     ollama_model: 'llama3',
     _approved_insecure_origins: ['http://192.168.1.10:11434'],
     _custom_prompt: [
@@ -27,6 +28,7 @@ const PROFILE = {
     ],
     _special_prompts: [
         { id: 'prompt_summarize', ollama_host: 'HTTP://10.0.0.5:11434', openai_comp_host: 'https://api.example.test' },
+        { id: 'prompt_translate', open_responses_host: 'http://lmstudio.lan:1234' },
     ],
     _default_prompts_properties: {
         prompt_translate: { position_compose: 1, ollama_host: 'http://0.0.0.0:11434' },
@@ -54,6 +56,7 @@ k.test('global-upgraded', 'a global remote http:// host becomes https://; a loop
     assert.equal(r.error, null);
     assert.equal(r.local.ollama_host, 'https://192.168.1.10:11434');
     assert.equal(r.local.openai_comp_host, 'http://localhost:1234/v1');
+    assert.equal(r.local.open_responses_host, 'https://responses.example.test:8000');
     assert.equal(r.local.ollama_model, 'llama3', 'nothing else touched');
 });
 
@@ -66,6 +69,7 @@ k.test('prompts-upgraded', 'the hosts of the custom prompts, the special prompts
     ]);
     assert.deepEqual(r.local._special_prompts, [
         { id: 'prompt_summarize', ollama_host: 'https://10.0.0.5:11434', openai_comp_host: 'https://api.example.test' },
+        { id: 'prompt_translate', open_responses_host: 'https://lmstudio.lan:1234' },
     ]);
     assert.deepEqual(r.local._default_prompts_properties, {
         prompt_translate: { position_compose: 1, ollama_host: 'https://0.0.0.0:11434' },

@@ -18,6 +18,7 @@ const BY_TYPE = {
     google_gemini_api: 'google_gemini',
     ollama_api: 'ollama',
     openai_comp_api: 'openai_comp',
+    open_responses_api: 'open_responses',
 };
 
 k.test('agrees', 'each API connection type agrees with its module flag', async () => {

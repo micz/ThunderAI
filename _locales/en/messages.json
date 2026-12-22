@@ -1547,6 +1547,90 @@
     "message": "Additional HTTP headers to send with every request to this service, as a JSON object of text values, like {\"x-opencode-session\": \"thunderai\"} or {\"api-key\": \"your-key\"}. Useful for services and gateways that require their own headers. The headers set by ThunderAI (Content-Type, and Authorization when an API key is set) can't be overridden here. An invalid header is ignored.",
     "description": "Connection panel (OpenAI Compatible API): help text under the extra headers JSON field. Keep the JSON examples and the header names (x-opencode-session, api-key, Content-Type, Authorization) unchanged."
   },
+  "prefs_Connection_type_Open_Responses_API": {
+    "message": "Open Responses API",
+    "description": "Connection type name of the Open Responses API integration. \"Open Responses\" is the name of an open specification: keep it unchanged."
+  },
+  "prefsInfoDesc_open_responses": {
+    "message": "To use this integration, you need a service or a server that implements the Open Responses API, like Perplexity, OpenRouter, Ollama or LM Studio. Choose one of the available services or enter the server address, then choose a model. A local server may need its CORS settings, or ThunderAI the permission to reach it.",
+    "description": "Options page: setup note shown when the Open Responses API connection is selected. Keep the service names unchanged."
+  },
+  "open_responses_api_request_failed": {
+    "message": "Open Responses API request failed",
+    "description": "Error text prefix when a request to the Open Responses API fails."
+  },
+  "open_responses_empty_host": {
+    "message": "You've not added a Host Address for the Open Responses API. Please insert one in the options page.",
+    "description": "Error shown when the Open Responses API host is empty."
+  },
+  "open_responses_empty_model": {
+    "message": "You've not chosen a model for the Open Responses API. Please choose one in the options page.",
+    "description": "Error shown when no model is chosen for the Open Responses API (also by the connection test, which needs a model)."
+  },
+  "open_responses_Models": {
+    "message": "Open Responses API Models",
+    "description": "Connection panel (Open Responses API): label of the model selector."
+  },
+  "open_responses_Models_Error_fetching": {
+    "message": "Error trying to fetch the Open Responses API models. You can also add the model manually.",
+    "description": "Connection panel (Open Responses API): error shown when the model list cannot be fetched."
+  },
+  "prefs_open_responses_AvailableServices_Info": {
+    "message": "Choose one of the services that support the Open Responses API, or insert one manually.",
+    "description": "Connection panel (Open Responses API): help text under the available services selector."
+  },
+  "prefs_open_responses_API_Key": {
+    "message": "Open Responses API Key",
+    "description": "Connection panel (Open Responses API): label of the API key field."
+  },
+  "maybe_CORS_open_responses": {
+    "message": "Using the Open Responses API with a local server may require setting up CORS settings on the server.",
+    "description": "Connection panel (Open Responses API): CORS warning. Keep \"CORS\" unchanged."
+  },
+  "prefs_OptionText_open_responses_use_v1_info": {
+    "message": "If checked, the \"v1\" segment in the path of API calls will be kept, like \"http://localhost:11434/v1/responses\".",
+    "description": "Connection panel (Open Responses API): help text of the \"v1\" checkbox. Keep the URL unchanged."
+  },
+  "prefs_OptionText_open_responses_instructions": {
+    "message": "Instructions",
+    "description": "Connection panel (Open Responses API): label of the system instructions field (the \"instructions\" request parameter)."
+  },
+  "prefs_OptionText_open_responses_instructions_Info": {
+    "message": "A system message sent with every request as the \"instructions\" parameter, to give the model context or guidelines that apply to every prompt. Leave it empty to send none.",
+    "description": "Connection panel (Open Responses API): help text of the instructions field. Keep \"instructions\" unchanged."
+  },
+  "prefs_OptionText_open_responses_top_p_Info": {
+    "message": "Nucleus sampling: the model considers only the tokens whose cumulative probability reaches this value. Ranges from 0.0 to 1.0. Leave empty to use the model default.",
+    "description": "Connection panel (Open Responses API): help text of the Top P field."
+  },
+  "prefs_OptionText_open_responses_reasoning_effort_Info": {
+    "message": "How much effort a reasoning model spends thinking before answering, sent as \"reasoning.effort\". Leave it on API default for services and models that don't support it. A value not listed here, like Perplexity's \"max\", can be sent with the extra body data: {\"reasoning\": {\"effort\": \"max\"}}.",
+    "description": "Connection panel (Open Responses API): help text of the reasoning effort selector. Keep the parameter name and the JSON example unchanged."
+  },
+  "prefs_OptionText_open_responses_reasoning_summary_concise": {
+    "message": "Concise",
+    "description": "Connection panel (Open Responses API): reasoning summary option: a concise summary."
+  },
+  "prefs_OptionText_open_responses_reasoning_summary_Info": {
+    "message": "Ask for a summary of the model's reasoning, sent as \"reasoning.summary\" and shown in the chat as a collapsible block. Only some services and models support it: leave it disabled for the others.",
+    "description": "Connection panel (Open Responses API): help text of the reasoning summary selector. Keep the parameter name unchanged."
+  },
+  "prefs_OptionText_open_responses_store": {
+    "message": "Store the responses",
+    "description": "Connection panel (Open Responses API): label of the switch that makes the service store the responses and continue the chat from them."
+  },
+  "prefs_OptionText_open_responses_store_info": {
+    "message": "If checked, the service stores each response and the next message of the chat continues it (\"previous_response_id\") instead of sending the whole conversation again. Only for services that support it: Ollama, for example, doesn't. If unchecked, nothing is stored.",
+    "description": "Connection panel (Open Responses API): help text of the store switch. Keep \"previous_response_id\" unchanged."
+  },
+  "prefs_OptionText_open_responses_extra_body_info": {
+    "message": "Additional parameters to send with every API call, as a JSON object. Useful for options this service supports but ThunderAI doesn't expose, like Perplexity's web search: {\"tools\": [{\"type\": \"web_search\"}]}. The parameters set by ThunderAI (model, input, stream, instructions...) can't be overridden here.",
+    "description": "Connection panel (Open Responses API): help text under the extra body JSON field. Keep the JSON example and the parameter names unchanged."
+  },
+  "prefs_OptionText_chat_show_usage_data_open_responses_note": {
+    "message": "With the Open Responses API, availability depends on the service: some servers never report token usage.",
+    "description": "Options page: note under \"Show usage data in chat\", shown when the Open Responses API is in use."
+  },
   "prefs_extra_headers_error_name": {
     "message": "\"$header_name$\" is not a valid header name: use only letters, digits and characters such as - or _.",
     "description": "Connection panel: validation error shown under the extra headers JSON field when a key is not a valid HTTP header name.",
@@ -4648,7 +4732,7 @@
   },
   "wizard_provider_tag_openai_comp_api": {
     "message": "Server address + model",
-    "description": "Setup wizard provider card tag line for OpenAI Compatible API"
+    "description": "Setup wizard provider card tag line for OpenAI Compatible API and Open Responses API"
   },
   "onboarding_wizard_banner_text": {
     "message": "New to ThunderAI? Let the setup wizard walk you through connecting your AI.",

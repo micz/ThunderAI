@@ -36,7 +36,7 @@ before(async () => {
     };
     ct = await import(new URL('js/mzta-connection-test.js', REPO).href);
     globalThis.fetch = async (input, init = {}) => {
-        fetches.push({ url: String(input), headers: new Headers(init.headers) });
+        fetches.push({ url: String(input), headers: new Headers(init.headers), body: init.body });
         if (failNext) { failNext = false; throw new TypeError('NetworkError when attempting to fetch resource.'); }
         if (nextAnswer) { const a = nextAnswer; nextAnswer = null; return a(); }
         return new Response(JSON.stringify({ data: [], models: [], version: '0.6.0' }),
@@ -49,7 +49,7 @@ after(() => {
 });
 
 const msg = key => ctx.ctl.browser.i18n.getMessage(key);
-const API_TYPES = ['chatgpt_api', 'google_gemini_api', 'anthropic_api', 'ollama_api', 'openai_comp_api'];
+const API_TYPES = ['chatgpt_api', 'google_gemini_api', 'anthropic_api', 'ollama_api', 'openai_comp_api', 'open_responses_api'];
 
 // ---- which types are testable ---------------------------------------------------------------
 
@@ -78,6 +78,7 @@ test('each entry names the provider with the catalogue\'s label', () => {
         anthropic_api: 'prefs_Connection_type_Anthropic_API',
         ollama_api: 'prefs_Connection_type_Ollama_API',
         openai_comp_api: 'prefs_Connection_type_OpenAI_Comp_API',
+        open_responses_api: 'prefs_Connection_type_Open_Responses_API',
     };
     for (const type of API_TYPES) {
         const { nameKey } = ct.getTestableConnection(type);
@@ -86,10 +87,11 @@ test('each entry names the provider with the catalogue\'s label', () => {
     }
 });
 
-test('`testMethod`: Ollama probes with fetchVersion; every other provider keeps the default, fetchModels', () => {
+test('`testMethod`: Ollama probes with fetchVersion, Open Responses with a real request (testResponse); every other provider keeps the default, fetchModels', () => {
+    const METHOD = { ollama_api: 'fetchVersion', open_responses_api: 'testResponse' };
     for (const type of API_TYPES) {
         const { testMethod } = ct.getTestableConnection(type);
-        assert.equal(testMethod ?? 'fetchModels', type === 'ollama_api' ? 'fetchVersion' : 'fetchModels', type);
+        assert.equal(testMethod ?? 'fetchModels', METHOD[type] ?? 'fetchModels', type);
     }
 });
 
@@ -109,6 +111,10 @@ for (const [prefix, tag] of [['', 'global'], ['summarize_', 'feature']]) {
         [prefix + 'openai_comp_host']: { value: `https://llm-${tag}.example` },
         [prefix + 'openai_comp_api_key']: { value: 'oc-' + tag },
         [prefix + 'openai_comp_use_v1']: { checked: true },
+        [prefix + 'open_responses_host']: { value: `https://or-${tag}.example` },
+        [prefix + 'open_responses_api_key']: { value: 'or-' + tag },
+        [prefix + 'open_responses_model']: { value: 'model-' + tag },
+        [prefix + 'open_responses_use_v1']: { checked: true },
     });
 }
 const useForm = () => { globalThis.document = { getElementById: id => FIELDS[id] ?? null }; };
@@ -151,9 +157,17 @@ for (const [prefix, tag] of [['', 'global'], ['summarize_', 'feature']]) {
         for (const r of [ollama, comp]) assert.ok(!r.url.includes(other), r.url);
     });
 
+    test(`makeClient("${prefix}"): the Open Responses host, key and model come from ${form}; the test is a request to /responses`, async () => {
+        const req = await probe('open_responses_api', prefix);
+        assert.equal(req.url, `https://or-${tag}.example/v1/responses`);
+        assert.equal(req.headers.get('authorization'), 'Bearer or-' + tag);
+        assert.equal(JSON.parse(req.body).model, 'model-' + tag);
+        assert.ok(!req.url.includes(other), req.url);
+    });
+
     test(`requestPermission("${prefix}"): a self-hosted provider asks for the host of ${form}`, async () => {
         useForm();
-        for (const [type, host] of [['ollama_api', `https://ollama-${tag}.example:11434`], ['openai_comp_api', `https://llm-${tag}.example`]]) {
+        for (const [type, host] of [['ollama_api', `https://ollama-${tag}.example:11434`], ['openai_comp_api', `https://llm-${tag}.example`], ['open_responses_api', `https://or-${tag}.example`]]) {
             const from = requests.length;
             assert.equal(await ct.getTestableConnection(type).requestPermission(prefix), true, type);
             const asked = requests.slice(from);
@@ -196,6 +210,15 @@ const HTTP_CASES = [
     ['a 404 with Ollama\'s {"error": "<message>"}', 'ollama_api', errJson(404, 'Not Found', 'model not found'), 'model not found'],
     ['a 502 with no body', 'openai_comp_api', body(502, 'Bad Gateway', ''), 'HTTP 502 Bad Gateway'],
     ['a 500 with a plain-text body', 'openai_comp_api', body(500, 'Internal Server Error', 'upstream crashed', 'text/plain'), 'upstream crashed'],
+    // Open Responses: the test is the /responses request itself, so a server whose /responses
+    // fails is never "Connected" (a 404: no such endpoint; a wrong model: the provider's message).
+    ['a 404 of /responses (Open Responses)', 'open_responses_api', body(404, 'Not Found', ''), 'HTTP 404 Not Found'],
+    ['a 400 about the model (Open Responses)', 'open_responses_api',
+        errJson(400, 'Bad Request', { message: "The model 'nope' does not exist.", type: 'invalid_request_error', param: 'model', code: 'model_not_found' }),
+        "The model 'nope' does not exist."],
+    ['a 200 with a failed response (Open Responses)', 'open_responses_api',
+        body(200, 'OK', JSON.stringify({ id: 'r', object: 'response', status: 'failed', output: [], error: { code: 'model_error', message: 'The model could not be loaded.' } })),
+        'The model could not be loaded.'],
 ];
 
 for (const [name, type, answer, expected] of HTTP_CASES) {
@@ -226,7 +249,7 @@ const HOSTS = [
     ['https://llm.example.com:8443', 'https://llm.example.com:8443/*'],
     ['https://llm.example.com/', 'https://llm.example.com/*'],
 ];
-for (const [type, field] of [['ollama_api', 'ollama_host'], ['openai_comp_api', 'openai_comp_host']]) {
+for (const [type, field] of [['ollama_api', 'ollama_host'], ['openai_comp_api', 'openai_comp_host'], ['open_responses_api', 'open_responses_host']]) {
     for (const [host, origin] of HOSTS) {
         test(`requestPermission(): ${type} with the host ${host} asks for ${origin}`, async () => {
             useForm();
@@ -278,7 +301,7 @@ for (const [type, field] of [['ollama_api', 'ollama_host'], ['openai_comp_api', 
 // Spec 04 "Custom endpoint policy" [#1062]: plain http to another machine is refused before the
 // permission is asked and before anything is sent, with no question; loopback over http is tested.
 // An https server on another machine that cannot be reached adds the TLS hint to the network error.
-for (const [type, field] of [['ollama_api', 'ollama_host'], ['openai_comp_api', 'openai_comp_host']]) {
+for (const [type, field] of [['ollama_api', 'ollama_host'], ['openai_comp_api', 'openai_comp_host'], ['open_responses_api', 'open_responses_host']]) {
     test(`runConnectionTest(): ${type} with plain http to another machine asks for nothing, sends nothing, and says why`, async () => {
         useForm();
         const saved = FIELDS[field].value;
@@ -352,7 +375,23 @@ for (const type of API_TYPES) {
 
 // Spec 05 "Connection Test Status Strip": a custom endpoint answering through a redirect gives the
 // address to enter instead (redirectTo), which the strip shows in amber; no redirect gives ''.
-for (const [type, field, api] of [['ollama_api', 'ollama_host', '/api/version'], ['openai_comp_api', 'openai_comp_host', '/v1/models']]) {
+test('runConnectionTest(): Open Responses with no model asks for nothing, sends nothing, and says a model is needed', async () => {
+    useForm();
+    const saved = FIELDS.open_responses_model.value;
+    FIELDS.open_responses_model.value = ' ';
+    try {
+        const asked = requests.length;
+        const sent = fetches.length;
+        const r = await ct.runConnectionTest('open_responses_api', '');
+        assert.deepEqual(r, { status: 'error', message: msg('open_responses_empty_model') });
+        assert.equal(requests.length, asked);
+        assert.equal(fetches.length, sent);
+    } finally {
+        FIELDS.open_responses_model.value = saved;
+    }
+});
+
+for (const [type, field, api] of [['ollama_api', 'ollama_host', '/api/version'], ['openai_comp_api', 'openai_comp_host', '/v1/models'], ['open_responses_api', 'open_responses_host', '/v1/responses']]) {
     test(`runConnectionTest(): ${type} answered through a redirect reports the new base address`, async () => {
         useForm();
         const host = FIELDS[field].value;

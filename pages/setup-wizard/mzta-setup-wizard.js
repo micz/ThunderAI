@@ -65,6 +65,7 @@ const PROVIDERS = [
   { id: 'anthropic_api',      nameKey: 'prefs_Connection_type_Anthropic_API',      tagKey: 'wizard_provider_tag_anthropic_api' },
   { id: 'ollama_api',         nameKey: 'prefs_Connection_type_Ollama_API',         tagKey: 'wizard_provider_tag_ollama_api' },
   { id: 'openai_comp_api',    nameKey: 'prefs_Connection_type_OpenAI_Comp_API',    tagKey: 'wizard_provider_tag_openai_comp_api' },
+  { id: 'open_responses_api', nameKey: 'prefs_Connection_type_Open_Responses_API', tagKey: 'wizard_provider_tag_openai_comp_api' },
 ];
 
 // Only the four API-driven features are offered in the wizard (the two Sparks

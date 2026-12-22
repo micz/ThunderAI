@@ -1,5 +1,5 @@
 // Spec 04 "Custom endpoint policy" [#1000, #1062], the last line of defence in the classes of the
-// two custom endpoints (js/api/ollama.js, js/api/openai_comp.js):
+// three custom endpoints (js/api/ollama.js, js/api/openai_comp.js, js/api/open_responses.js):
 //  - every request method checks the host with checkEndpoint() BEFORE fetch(): a refused endpoint
 //    (plain http to another machine included) sends nothing and gives the network-failure result
 //    {ok:false, is_exception:true, is_aborted:false, error}, plus endpoint_problem;
@@ -32,6 +32,7 @@ assertNoBrowser();
 const { k, net } = areaFile('12-endpoint-guard');
 const { Ollama } = await import('../../js/api/ollama.js');
 const { OpenAIComp } = await import('../../js/api/openai_comp.js');
+const { OpenResponses } = await import('../../js/api/open_responses.js');
 const { ENDPOINT_PROBLEM } = await import('../../js/mzta-endpoint-policy.js');
 
 const LAN = 'http://192.168.1.10:11434';
@@ -46,6 +47,11 @@ const CLIENTS = {
     openai_comp: {
         make: (host, extra = {}) => new OpenAIComp({ host, model: 'm', ...extra }),
         calls: c => [c.fetchResponse([], 0, { maxRetries: 0 }), c.fetchModels({ maxRetries: 0 })],
+        modelsUrl: host => host + '/v1/models',
+    },
+    open_responses: {
+        make: (host, extra = {}) => new OpenResponses({ host, model: 'm', ...extra }),
+        calls: c => [c.fetchResponse([], null, { maxRetries: 0 }), c.fetchModels({ maxRetries: 0 }), c.testResponse({ maxRetries: 0 })],
         modelsUrl: host => host + '/v1/models',
     },
 };

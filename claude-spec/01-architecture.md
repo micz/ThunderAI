@@ -34,6 +34,7 @@ js/mzta-prompts.js       (builds final prompt string)
  │  google_gemini → Web Worker (gemini)   │
  │  anthropic     → Web Worker (anthropic)│
  │  openai_comp   → Web Worker (comp)     │
+ │  open_responses → Web Worker (responses)│
  └─────────────────────────────────────────┘
        ↓
  Result returned to background
@@ -939,10 +940,10 @@ API name. It shows **no usage figures**: token counts live only in each answer's
 - The **model chip** (`#appHeaderModel`) reads `<prompt name> | <model>`, the prompt name trimmed.
   Either half is dropped when missing: no prompt name gives the model alone, and with no model set the
   provider's display name stands in for it (`ChatGPT`, `Google Gemini`, `Ollama Local`, the
-  `openai_comp_chat_name` or `OpenAI Comp`, `Claude`). The chip's `title` repeats its text, so a name
+  `openai_comp_chat_name` or `OpenAI Comp`, the `open_responses_chat_name` or `Open Responses`, `Claude`). The chip's `title` repeats its text, so a name
   cut off by the chip's width can still be read. Set with `textContent`: the name is text.
 - The **API chip** (`#appHeaderApi`) shows the API's name (`ChatGPT API`, `Google Gemini API`,
-  `Ollama API`, `OpenAI Compatible API`, `Claude API`) and is tinted with the connection type
+  `Ollama API`, `OpenAI Compatible API`, `Open Responses API`, `Claude API`) and is tinted with the connection type
   (`tint_<llm>`), the class the settings pages tint their connection pill with.
 
 **Unknown connection type.** An `llm` the window has no worker for (a stale or mistyped value, or
@@ -2281,8 +2282,11 @@ Each file handles HTTP communication for one provider:
 | `google_gemini.js` | Google Gemini API |
 | `ollama.js` | Ollama (self-hosted) |
 | `openai_comp.js` | OpenAI-compatible APIs |
-| `openai_comp_configs.js` | Pre-configured providers (`custom`, DeepSeek, Grok, Mistral, OpenRouter, Perplexity) |
+| `openai_comp_configs.js` | Pre-configured providers (`custom`, DeepSeek, Grok, Mistral, OpenRouter) |
 | `openai_responses.js` | OpenAI Responses API |
+| `open_responses.js` | Open Responses API (the vendor-neutral Responses spec: Perplexity, OpenRouter, Ollama, LM Studio, …) |
+| `open_responses_configs.js` | Its pre-configured services (`custom`, Perplexity, OpenRouter, Ollama, LM Studio) |
+| `responses-core.js` | The provider-neutral part of the Responses format shared by `openai_responses.js` and `open_responses.js` (input, SSE lines, usage, output text, error texts), worker-safe; see [04-api-integrations.md](04-api-integrations.md#shared-responses-core) |
 | `api-utils.js` | Shared worker-safe helpers (`parseExtraBody()`, `parseExtraHeaders()`, `extraHeaderProblem()`, `mergeHeaders()`, `isCredentialHeader()`) |
 | `api-retry.js` | `fetchWithRetry()`: automatic retry with backoff, see [04-api-integrations.md](04-api-integrations.md#automatic-retry-handling) |
 
@@ -2294,6 +2298,7 @@ Each API provider has a dedicated Web Worker so API calls don't block the UI:
 - `model-worker-google_gemini.js`
 - `model-worker-ollama.js`
 - `model-worker-openai_comp.js`
+- `model-worker-open_responses.js`
 - `model-worker-openai_responses.js`
 
 Workers receive a message with the prompt and settings, make the API call, and post back the result.

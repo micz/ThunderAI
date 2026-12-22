@@ -204,6 +204,7 @@ const CONN_TINT_RGB = {
   anthropic_api:     '168, 20, 80',
   ollama_api:        '31, 122, 46',
   openai_comp_api:   '122, 43, 191',
+  open_responses_api: '13, 128, 128',
 };
 
 function getConnectionTypeColor(value) {
@@ -287,10 +288,13 @@ function disable_ChatShowUsageData(prefs_opt){
   const visible = types.some(t => supportsUsageData(t));
   row.style.display = visible ? '' : 'none';
 
-  // The note about server-dependent availability belongs to the OpenAI Compatible
-  // endpoints alone, so it follows the types actually in use rather than the row.
+  // The note about server-dependent availability belongs to the OpenAI Compatible and
+  // Open Responses endpoints alone, so it follows the types actually in use rather than
+  // the row.
   let note = document.getElementById('chat_show_usage_data_openai_comp_note');
   if(note) note.style.display = types.includes('openai_comp_api') ? '' : 'none';
+  let note_or = document.getElementById('chat_show_usage_data_open_responses_note');
+  if(note_or) note_or.style.display = types.includes('open_responses_api') ? '' : 'none';
 }
 
 // Show the "Manage settings" link for a feature only when its flag is enabled;
@@ -569,10 +573,10 @@ function onQNoteToggle(event){
   }
 }
 
-const CONN_TYPES = ["chatgpt_web", "chatgpt_api", "ollama_api", "openai_comp_api", "google_gemini_api", "anthropic_api"];
+const CONN_TYPES = ["chatgpt_web", "chatgpt_api", "ollama_api", "openai_comp_api", "open_responses_api", "google_gemini_api", "anthropic_api"];
 
 // Setup guide on micz.it behind the "Full guide" link of the provider setup callout.
-// Every provider has one, translated in all the micz.it languages.
+// Translated in all the micz.it languages. Open Responses has none yet: its link is hidden.
 const CONN_GUIDE_PATH = {
   chatgpt_web:       'thunderbird-addon-thunderai/guides/chatgpt-web/',
   chatgpt_api:       'thunderbird-addon-thunderai/guides/openai-api/',

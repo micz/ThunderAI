@@ -33,6 +33,10 @@ import {
     userStopReason
 } from '../api/api-idle-timer.js';
 import { readResponseBody } from '../api/api-retry.js';
+import {
+    parseSSEDataLines,
+    reasoningSummaryText
+} from '../api/responses-core.js';
 import { taLogger } from '../mzta-logger.js';
 import {
     initUsageEmitter,
@@ -275,29 +279,7 @@ self.onmessage = async function(event) {
                 // chunk even with debug off. The per-line log below covers it, guarded.
                 const lines = buffer.split("\n");
                 buffer = lines.pop();
-                let parsedLines = [];
-                try{
-                    parsedLines = lines
-                        .map((line) => line.trim())
-                        .filter((line) => line.startsWith("data:"))
-                        .map((line) => line.replace(/^data: /, "").trim()) // Remove the "data: " prefix
-                        .filter((line) => line !== "" && line !== "[DONE]") // Remove empty lines and "[DONE]"
-                        .map((line) => {
-                             try {
-                                // Guarded at the call site: taLog.log() gates only the console
-                                // call, so an unguarded JSON.stringify() would run per SSE line
-                                // even with debug off.
-                                if (taLog.do_debug) taLog.log("line: " + JSON.stringify(line));
-                                return JSON.parse(line);
-                            } catch (e) {
-                                taLog.warn("JSON parse warning, skipped line: " + line + " - " + e.message);
-                                return null;
-                            }
-                        })
-                        .filter((parsed) => parsed !== null);
-                }catch(e){
-                    taLog.error("Error parsing lines: " + e);
-                }
+                const parsedLines = parseSSEDataLines(lines, taLog);
     
                 for (const parsedLine of parsedLines) {
                     if (parsedLine.type === 'response.created' && parsedLine.response && parsedLine.response.id){
@@ -312,9 +294,7 @@ self.onmessage = async function(event) {
                         // Fallback for models that never stream the reasoning deltas: the whole
                         // summary shows up at once here. Skipped when the accumulator already
                         // holds streamed text, so the reasoning is never emitted twice.
-                        const summary_text = Array.isArray(parsedLine.item.summary)
-                            ? parsedLine.item.summary.map((part) => (part && typeof part.text === 'string') ? part.text : '').join('')
-                            : '';
+                        const summary_text = reasoningSummaryText(parsedLine.item);
                         if (summary_text !== '') {
                             thinkingAccumulator += summary_text;
                             postMessage({ type: 'newThinkingToken', payload: { token: summary_text } });
