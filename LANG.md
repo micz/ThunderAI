@@ -13,6 +13,7 @@ pl
 pt
 pt-br
 ru
+sk
 sv
 tr
 zh_Hans

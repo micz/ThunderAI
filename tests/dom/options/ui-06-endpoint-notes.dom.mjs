@@ -1,10 +1,12 @@
-// The notes under the two custom endpoint host fields of the options page, no policy [#1000].
+// The notes under the two custom endpoint host fields of the options page, no policy [#1000, #1062].
 //
 // Spec 05 "Connection Settings Panel — Custom Endpoint Address":
 //  - the red note (#{integration}_host_endpoint_note) is filled at load for the restored address,
-//    with no question: a remote http:// Ollama not yet allowed shows endpoint_insecure_note at
-//    once; a change of the field checks again without any confirm(); it goes away when the server
-//    is allowed (a storage.onChanged of _approved_insecure_origins);
+//    with no question: a remote http:// Ollama saved by an older version shows
+//    endpoint_insecure_note at once; a change of the field checks again without any confirm();
+//  - a remote http:// address entered in the field is upgraded to https:// before it is saved, and
+//    the same note's place says so in amber (endpoint_upgraded_note) until the field changes again;
+//    a loopback http:// address is kept;
 //  - the amber note (#{integration}_host_redirect_note) shows the stored redirect of the address
 //    in the field (_endpoint_redirects, spec 04 "Redirects"): endpoint_redirect_note naming the
 //    destination, endpoint_redirect_failed_note / _to for a failed one; it follows the storage,
@@ -13,8 +15,8 @@
 //  - spec 05 "Connection Test Status Strip": a test answered through a redirect is amber and names
 //    the destination; a GET only tells where the server redirects, so the note says the chat may
 //    not work through it (endpoint_redirect_note_unverified), and never replaces a failure.
-// Initial state: Ollama on a LAN http:// address not allowed, an OpenAI Comp host known to
-// redirect. The tests run in order on one page; each builds on the previous one's field values.
+// Initial state: Ollama on a LAN http:// address (an older saved config), an OpenAI Comp host
+// known to redirect. The tests run in order on one page; each builds on the previous one's field values.
 
 import {
     test,
@@ -56,7 +58,7 @@ const visible = note => note.hidden === false && note.textContent !== '';
 const redirects = async () => (await ctx.ctl.browser.storage.local.get('_endpoint_redirects'))._endpoint_redirects ?? {};
 const net = scriptFetch(ctx);
 
-k.test('red-at-load', S, 'a remote http:// host not yet allowed shows the red note at load, with no question', () => {
+k.test('red-at-load', S, 'a remote http:// host saved by an older version shows the red note at load, with no question', () => {
     const note = $('#ollama_host_endpoint_note');
     assert.equal(shown(note), true);
     assert.equal(note.textContent, msg('endpoint_insecure_note'));
@@ -85,16 +87,38 @@ k.test('amber-failed', S, 'a failed redirect: endpoint_redirect_failed_note, or 
     await until(ctx, () => visible(note), 'the note back');
 });
 
-k.test('red-on-change-no-confirm', S, 'a change of the field checks the new address without any confirm()', async () => {
+k.test('upgrade-on-change', S, 'a remote http:// address entered in the field is upgraded to https:// before it is saved, with the amber note and no confirm()', async () => {
+    const note = $('#ollama_host_endpoint_note');
     await userSets(ctx, $('#ollama_host'), 'http://192.168.1.20:11434');
-    assert.equal(confirms(), 0);
-    assert.equal($('#ollama_host_endpoint_note').textContent, msg('endpoint_insecure_note'));
-    await userSets(ctx, $('#ollama_host'), 'http://user:pass@localhost:11434');
-    assert.equal($('#ollama_host_endpoint_note').textContent, msg('endpoint_error_credentials'));
-    await userSets(ctx, $('#ollama_host'), 'http://192.168.1.20:11434');
+    assert.equal($('#ollama_host').value, 'https://192.168.1.20:11434');
+    assert.equal((await ctx.ctl.browser.storage.local.get('ollama_host')).ollama_host, 'https://192.168.1.20:11434',
+        'the upgraded address is the one saved');
+    assert.equal(visible(note), true);
+    assert.equal(note.textContent, msg('endpoint_upgraded_note'));
+    assert.ok(note.classList.contains('endpoint_note_warning'), 'amber, not red');
     assert.equal(confirms(), 0);
     assert.equal((await ctx.ctl.browser.storage.local.get('_approved_insecure_origins'))._approved_insecure_origins,
         undefined, 'nothing approved by the field');
+});
+
+k.test('red-on-change-no-confirm', S, 'a change of the field checks the new address without any confirm()', async () => {
+    const note = $('#ollama_host_endpoint_note');
+    await userSets(ctx, $('#ollama_host'), 'http://user:pass@localhost:11434');
+    assert.equal(note.textContent, msg('endpoint_error_credentials'));
+    assert.equal(note.classList.contains('endpoint_note_warning'), false, 'red');
+    await userSets(ctx, $('#ollama_host'), 'ws://192.168.1.20:11434');
+    assert.equal($('#ollama_host').value, 'ws://192.168.1.20:11434', 'another scheme is never rewritten');
+    assert.equal(note.textContent, msg('endpoint_error_scheme'));
+    assert.equal(confirms(), 0);
+});
+
+k.test('loopback-kept', S, 'a loopback http:// address is kept as typed, with no note', async () => {
+    const note = $('#ollama_host_endpoint_note');
+    for (const host of ['http://127.0.0.1:1234', 'http://[::1]:8080']) {
+        await userSets(ctx, $('#ollama_host'), host);
+        assert.equal($('#ollama_host').value, host);
+        assert.equal(shown(note), false, host);
+    }
 });
 
 k.test('no-credentials-logged', 'spec 04 "Custom endpoint policy"', 'saving a host with a user name and password never logs them', async () => {
@@ -103,14 +127,14 @@ k.test('no-credentials-logged', 'spec 04 "Custom endpoint policy"', 'saving a ho
     const lines = ctx.con.entries.slice(from).map(e => e.msg);
     assert.ok(lines.some(l => l.includes('Saving option: ollama_host')), 'the save is logged: ' + lines.join(' | '));
     assert.equal(lines.some(l => l.includes('s3cr3t') || l.includes('admin')), false, lines.join(' | '));
-    await userSets(ctx, $('#ollama_host'), 'http://192.168.1.20:11434');
 });
 
-k.test('red-gone-on-approval', S, 'the red note goes away when the server is allowed (storage.onChanged)', async () => {
+k.test('upgrade-note-gone', S, 'the amber upgrade note stays only while the field holds the upgraded address', async () => {
     const note = $('#ollama_host_endpoint_note');
-    await ctx.ctl.browser.storage.local.set({ _approved_insecure_origins: ['http://192.168.1.20:11434'] });
-    await until(ctx, () => !shown(note), 'the red note hidden');
-    assert.equal(note.textContent, '');
+    await userSets(ctx, $('#ollama_host'), 'http://myserver.local:11434');
+    assert.equal(note.textContent, msg('endpoint_upgraded_note'));
+    await userSets(ctx, $('#ollama_host'), 'https://myserver.local:11434');
+    assert.equal(shown(note), false, 'an https:// address typed as such: no note');
 });
 
 k.test('amber-gone-on-change', S, 'a change of the field hides the amber note and removes the entry of the previous address', async () => {

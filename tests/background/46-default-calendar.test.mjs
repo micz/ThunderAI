@@ -7,7 +7,7 @@ import { API, assertClean } from './flows.mjs';
 import { answering } from './fake-worker.mjs';
 import { caseTests } from '../helpers/known-issues/background.mjs';
 
-const k=caseTests('42-default-calendar');
+const k=caseTests('46-default-calendar');
 const outgoing=[];
 const listed=[{id:'calendar-id',name:'One',type:'caldav'}];
 let calendars=listed, listRequests=0;

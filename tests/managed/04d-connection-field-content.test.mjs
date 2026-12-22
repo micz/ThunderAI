@@ -9,8 +9,13 @@
 //  - openai_comp extra_headers: '' or a JSON object whose every entry would be sent (spec 04
 //    "Extra headers"): an HTTP token name the browser lets an add-on set, a string value with no
 //    line break; the warning names the header, never its value;
+//  - openai_comp reasoning_effort: one of the options of its select ('', none, low, medium, high);
 //  - ollama keep_alive: '', a whole number of seconds or a Go duration;
 //  - chatgpt max_output_tokens: 0 (not set) or at least 16.
+//  - open_responses (#1059): reasoning_effort and reasoning_summary one of the spec's values
+//    ('', none/low/medium/high/xhigh; '', auto/concise/detailed); max_output_tokens 0 or at least
+//    16; top_p 0 to 1; host a usable URL; extra_body a JSON object; extra_headers the rules
+//    above; instructions any text; store a boolean.
 // And the one documented exception to "never coerced": a boolean ollama_think (its format
 // before 5.1.0) is read as 'true' / 'false', with a warning.
 
@@ -32,6 +37,16 @@ const ACCEPTED = {
     ollama_extra_options: '{"top_k": 20}',
     ollama_keep_alive: '1h30m',
     openai_comp_extra_headers: '{"x-opencode-session": "s1", "api-key": "k"}',
+    openai_comp_reasoning_effort: 'none',
+    open_responses_host: 'https://api.perplexity.ai',
+    open_responses_reasoning_effort: 'xhigh',
+    open_responses_reasoning_summary: 'concise',
+    open_responses_max_output_tokens: 16,
+    open_responses_top_p: '0.5',
+    open_responses_extra_body: '{"tools": [{"type": "web_search"}]}',
+    open_responses_extra_headers: '{"X-OpenRouter-Title": "ThunderAI"}',
+    open_responses_instructions: 'Reply in Italian.',
+    open_responses_store: true,
 };
 const REJECTED = {
     anthropic_top_p: '1.5',
@@ -44,6 +59,17 @@ const REJECTED = {
     ollama_extra_options: '[1, 2]',
     ollama_keep_alive: 'forever',
     ollama_think: 'High',
+    // Outside the select of the panel: a policy sends it through the extra body data.
+    openai_comp_reasoning_effort: 'max',
+    // Outside the spec's enumerations: a provider value goes through the extra body data.
+    open_responses_reasoning_effort: 'max',
+    open_responses_reasoning_summary: 'brief',
+    open_responses_max_output_tokens: 8,
+    open_responses_top_p: '1.5',
+    open_responses_host: 'ftp://llm.example.org',
+    open_responses_extra_body: '{not json',
+    open_responses_extra_headers: '{"Cookie": "a=b"}',
+    open_responses_store: 'true',
 };
 // Each one fails a different rule of the extra headers.
 const REJECTED_HEADERS = [
@@ -101,7 +127,7 @@ test('openai_comp_extra_headers: every rule of the extra headers, warned about w
 test('the same rules apply to a _special_prompts_connection field', async () => {
     const r = await restart({ policy: {
         _special_prompts_connection: {
-            summarize: { api_type: 'ollama_api', ollama_host: 'http://ollama.example.org:11434',
+            summarize: { api_type: 'ollama_api', ollama_host: 'https://ollama.example.org:11434',
                 ollama_think: false, ollama_keep_alive: 'forever' },
             translate: { api_type: 'chatgpt_api', chatgpt_verbosity: 'high', chatgpt_top_p: '2' },
         },
@@ -117,4 +143,23 @@ test('the same rules apply to a _special_prompts_connection field', async () => 
     assert.equal(tr.chatgpt_verbosity, 'high');
     assert.notEqual(tr.chatgpt_top_p, '2', 'invalid top_p applied');
     assert.ok(r.warnings.some(w => /\["chatgpt_top_p"\] must be empty or a number from 0 to 1/.test(w)));
+});
+
+test('an open_responses _special_prompts_connection: valid fields applied, invalid ones warned about', async () => {
+    const r = await restart({ policy: {
+        _special_prompts_connection: {
+            summarize: { api_type: 'open_responses_api', open_responses_host: 'https://api.perplexity.ai',
+                open_responses_model: 'openai/gpt-5.5', open_responses_reasoning_effort: 'low',
+                open_responses_reasoning_summary: 'everything', open_responses_extra_body: '[1]' },
+        },
+    } }, 'specialPrompts');
+    const sum = r.result.find(p => p.id === 'prompt_summarize');
+    assert.equal(sum.api_type, 'open_responses_api');
+    assert.equal(sum.open_responses_host, 'https://api.perplexity.ai');
+    assert.equal(sum.open_responses_model, 'openai/gpt-5.5');
+    assert.equal(sum.open_responses_reasoning_effort, 'low');
+    assert.notEqual(sum.open_responses_reasoning_summary, 'everything', 'invalid reasoning_summary applied');
+    assert.notEqual(sum.open_responses_extra_body, '[1]', 'invalid extra_body applied');
+    assert.ok(r.warnings.some(w => /\["open_responses_reasoning_summary"\] must be one of "", "auto", "concise", "detailed"/.test(w)));
+    assert.ok(r.warnings.some(w => w.includes('["open_responses_extra_body"]')));
 });

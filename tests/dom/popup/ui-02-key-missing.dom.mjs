@@ -15,7 +15,7 @@ import { uiTests } from '../../helpers/known-issues/ui.mjs';
 
 const ctx = await openPage('popup', {
     // a host left over from another provider configures nothing for this one
-    local: { connection_type: 'chatgpt_api', chatgpt_api_key: '   ', ollama_host: 'http://ollama.example:11434' },
+    local: { connection_type: 'chatgpt_api', chatgpt_api_key: '   ', ollama_host: 'https://ollama.example:11434' },
 });
 after(() => ctx.close());
 const k = uiTests('popup', '02');

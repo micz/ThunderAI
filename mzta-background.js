@@ -67,6 +67,7 @@ import {
     getSavedWindowPosition,
      } from './js/mzta-utils.js';
 import { taPromptUtils } from './js/mzta-utils-prompt.js';
+import { createExtBatch } from './js/mzta-ext-integrations.js';
 import { mzta_specialCommand } from './js/mzta-special-commands.js';
 import {
     getSpamFilterPrompt,
@@ -113,7 +114,8 @@ import { sanitizeBlockHtml } from './js/mzta-richtext.js';
 import {
     migratePrefsToLocal,
     isSyncDrained,
-    migrateOllamaThinkLevel
+    migrateOllamaThinkLevel,
+    migrateInsecureEndpoints
 } from './js/mzta-prefs-migration.js';
 import { mztaManaged, MANAGED_SECRET_MARKER } from './js/mzta-managed.js';
 import {
@@ -241,6 +243,12 @@ if (_prefs_migration_ok) await migrateOllamaThinkLevel();
 // Not guarded and with no flag: it runs at every start, since a new version can ship an id a user
 // already has, and it reads only _custom_prompt, which the #129 pair above has already moved.
 await migrateCustomPromptIdCollisions().catch(e => console.error("[ThunderAI] migrateCustomPromptIdCollisions error: " + e));
+// Upgrades every saved plain http:// address of another machine to https:// and removes the
+// approvals of unencrypted servers of older versions [#1062] (claude-spec/04-api-integrations.md
+// "Custom endpoint policy"). Not guarded and with no flag: it runs at every start, writes only
+// what changed, and catches its own failures. After the #129 pair, so the prompt payloads it
+// reads are already in storage.local.
+await migrateInsecureEndpoints();
 // Moves the per-message data (spam reports, summaries, translations) from the msg: records of
 // storage.local to their mirror keys and to IndexedDB (claude-spec/01-architecture.md "Per-Message
 // Data Storage"). Not guarded by _prefs_migration_ok: it owns its state, the add-on version it last
@@ -1698,6 +1706,8 @@ async function _summarizeConnectionMissing() {
 //   getDisplayedMessage) — the cheapest route, used by the auto-display paths. See _resolveMessage()
 // options.manual: an explicit user action; it may revive a job invalidated by a delete.
 // options.refresh: regenerate; the job drops the stored summary first and skips the cache.
+// options.extIntegrationData: the ext_integration_data of the processEmails() run the message
+//   belongs to (its batch), so the external integrations (QNote) read the whole run in one go.
 //
 // At most one summary job per message is in flight (taJobRegistry). A caller that finds
 // one running JOINS it (_joinSummaryJob) instead of calling the API again or giving up:
@@ -1857,7 +1867,7 @@ async function _runSummaryJob(entry, headerMessageId, tabId, options) {
         }
 
         taLog.log("[ThunderAI] Summary: building the prompt for " + message.headerMessageId + " (folder: " + message.folder?.path + ")");
-        const { promptText } = await taPromptUtils.buildSummaryPrompt([{ message, fullMessage }]);
+        const { promptText } = await taPromptUtils.buildSummaryPrompt([{ message, fullMessage }], options.extIntegrationData ?? null);
 
         const cmd = new mzta_specialCommand({
             processingClient,
@@ -1904,7 +1914,7 @@ async function _runSummaryJob(entry, headerMessageId, tabId, options) {
 // options.messageData: { message, fullMessage } — pass pre-fetched data to avoid re-querying.
 //   `message` is required: its .id feeds the body read (getMailInlineTextParts).
 // options.messageId / options.resolvedMessage: see _resolveMessage()
-// options.manual / options.refresh: see _generateSummaryForMessage().
+// options.manual / options.refresh / options.extIntegrationData: see _generateSummaryForMessage().
 async function _generateTranslationForMessage(headerMessageId, tabId = null, options = {}) {
     // Before any job or store write: an empty id would key the store on undefined.
     if (!headerMessageId) {
@@ -2045,7 +2055,7 @@ async function _runTranslationJob(entry, headerMessageId, tabId, options, lang) 
             return await _endTranslationJob(entry, headerMessageId, { error: true, message: errorMsg }, () => translationStore.saveError(headerMessageId, errorMsg, metadata));
         }
         taLog.log("[ThunderAI] Translation: building the prompt for " + usedMessage?.headerMessageId + " (folder: " + usedMessage?.folder?.path + ")");
-        const { promptText } = await taPromptUtils.buildTranslationPrompt(fullMessage, curr_messageId);
+        const { promptText } = await taPromptUtils.buildTranslationPrompt(fullMessage, curr_messageId, { ...(options.extIntegrationData || {}), header_message_id: usedMessage?.headerMessageId ?? headerMessageId });
 
         const cmd = new mzta_specialCommand({
             processingClient,
@@ -2113,6 +2123,7 @@ function _enqueueJunkMove(fn) {
 // options.autoMove: if true, move spam messages to junk folder (default: false)
 // options.permissionNotices: the Set of missing-permission notices already given in this run
 //   (processEmails()), so the address book one is not repeated per message
+// options.extIntegrationData: see _generateSummaryForMessage()
 //
 // One spam analysis per message is in flight (taJobRegistry, kind 'spam'): the batch, the
 // context menu and the panel's Refresh can reach the same message together, and a second
@@ -2369,7 +2380,8 @@ async function _runSpamJob(entry, headerMessageId, options) {
             chatgpt_lang: chatgpt_lang,
             body_text: body_text,
             subject_text: curr_fullMessage.headers.subject,
-            msg_text: msg_text
+            msg_text: msg_text,
+            ext_integration_data: options.extIntegrationData ?? {}
         });
         taLog.log("Special prompt: " + specialFullPrompt_spamfilter);
 
@@ -2816,6 +2828,44 @@ async function openChatGPT(promptText, action, curr_tabId, prompt_name = '', do_
             await ready4.openWindow(win_options4);
         }
         break;  // openai_comp_api - END
+        case 'open_responses_api':
+        {
+            // We are using the Open Responses API
+    
+            let rand_call_id_or = '_open_responses_api_' + generateCallID();
+
+    
+            const ready_or = addReadyListener("open_responses_api_ready_"+rand_call_id_or, (message, createdTab) => {
+                let mailMessageId_or = -1;
+                if(mailMessage) mailMessageId_or = mailMessage.id;
+
+                // check if the config is present, or give a message error
+                if (prefs.open_responses_host == '') {
+                    browser.tabs.sendMessage(createdTab.id, { command: "api_error", error: browser.i18n.getMessage('open_responses_empty_host')});
+                    ready_or.cleanup();
+                    return;
+                }
+                if (prefs.open_responses_model == '') {
+                    browser.tabs.sendMessage(createdTab.id, { command: "api_error", error: browser.i18n.getMessage('open_responses_empty_model')});
+                    ready_or.cleanup();
+                    return;
+                }
+
+                browser.tabs.sendMessage(createdTab.id, { command: "api_send", prompt: promptText, action: action, tabId: curr_tabId, mailMessageId: mailMessageId_or, do_custom_text: do_custom_text, prompt_info: prompt_info});
+                taLog.log('[Open Responses API] Connection succeded!');
+                ready_or.cleanup();
+            });
+
+            let win_options_or = {
+                url: browser.runtime.getURL('api_webchat/index.html?llm='+prefs.connection_type+'&call_id='+rand_call_id_or+'&ph_def_val='+(prefs.placeholders_use_default_value?'1':'0')+'&prompt_id='+encodeURIComponent(prompt_info.id) + '&prompt_name=' + encodeURIComponent(i18nConditionalGet(prompt_info.name))),
+                type: "popup",
+            }
+
+            applyWindowPositionAndSize(win_options_or, prefs);
+
+            await ready_or.openWindow(win_options_or);
+        }
+        break;  // open_responses_api - END
 
         case 'anthropic_api':
         {
@@ -3657,6 +3707,12 @@ async function processEmails(args) {
         // taken (runWithConcurrency) and between the features of a message.
         const batchStopped = () => taBatchController.isCancelled(batch);
 
+        // The external integrations (QNote) of the run: the first feature whose prompt uses
+        // their placeholders reads the data of EVERY target in one go (createExtBatch()), and the
+        // other pipelines, concurrent or later, reuse it. So a hanging add-on costs one time-out
+        // per run, not one per message, and a run whose prompts use none never asks it.
+        const ext_integration_data = { batch: createExtBatch(targets.map(t => t.message?.headerMessageId)) };
+
         // The manual Translate action delivers the result to the tab it was started from
         // (only for the message that tab displays, through _sendIfCurrent()); every tab
         // displaying a message also follows its job through the job's own broadcast
@@ -3726,7 +3782,8 @@ async function processEmails(args) {
                 body_text: body.body_text,
                 subject_text: fullMessage.headers.subject,
                 msg_text: body.msg_text,
-                tags_full_list: tags_full_list
+                tags_full_list: tags_full_list,
+                ext_integration_data: ext_integration_data
             });
             specialFullPrompt_add_tags = taPromptUtils.finalizePrompt_add_tags(specialFullPrompt_add_tags, prefs_msg.add_tags_maxnum, prefs_msg.add_tags_force_lang, prefs_msg.default_chatgpt_lang, prefs_msg.add_tags_auto_uselist, prefs_msg.add_tags_auto_uselist_list, prefs_msg.add_tags_auto_force_existing, tags_full_list[0], curr_prompt_add_tags.text);
             taLog.log("Special prompt: " + specialFullPrompt_add_tags);
@@ -3838,7 +3895,8 @@ async function processEmails(args) {
                                 skip_addresses: spamfilter_skip_addresses,
                                 block_addresses: spamfilter_block_addresses,
                                 skip_addressbook: spamfilter_skip_addressbook,
-                                permissionNotices: permission_notices
+                                permissionNotices: permission_notices,
+                                extIntegrationData: ext_integration_data
                             });
                         if (spamResult?.rateLimited) {
                             stopForRateLimit('Spam filter', spamResult.retryAfterMs);
@@ -3902,7 +3960,8 @@ async function processEmails(args) {
                         if (summaryReady) {
                             taLog.log("[ThunderAI] Pre-caching summary on receive for: " + curr.headerMessageId + (target.bySender ? " (sender in the auto-summarize list)" : ""));
                             const summaryResult = await _generateSummaryForMessage(curr.headerMessageId, null, {
-                                messageData: { message: curr, fullMessage }
+                                messageData: { message: curr, fullMessage },
+                                extIntegrationData: ext_integration_data
                             });
                             if (summaryResult?.rateLimited) {
                                 stopForRateLimit('Summarize', summaryResult.retryAfterMs);
@@ -3935,7 +3994,8 @@ async function processEmails(args) {
                     // user invalidated by deleting the translation.
                     const translateResult = await _generateTranslationForMessage(curr.headerMessageId, translateTabId, {
                         messageData: { message: curr, fullMessage },
-                        manual: !isAutoMode
+                        manual: !isAutoMode,
+                        extIntegrationData: ext_integration_data
                     });
                     if (translateResult?.rateLimited) {
                         stopForRateLimit('Translate', translateResult.retryAfterMs);

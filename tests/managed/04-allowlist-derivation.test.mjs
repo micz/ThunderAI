@@ -1,5 +1,5 @@
 // Spec 08 "The allowlist": derived from Object.keys(prefs_default) minus six exclusion
-// rules, nothing else hardcoded; "153 of 164 keys are policy-settable", the eleven excluded
+// rules, nothing else hardcoded; "170 of 181 keys are policy-settable", the eleven excluded
 // ones being window geometry, account ids, the webchat font zoom and the custom prompts view.
 //
 // If this fails only on the counts after a preference was added, the derivation is fine and
@@ -43,14 +43,15 @@ test('every key matched by an exclusion rule is refused, with a warning', () => 
 
 test('the generated keys are covered by the derivation', () => {
     for (const k of ['spamfilter_use_specific_integration', 'translate_connection_type',
-                     'anthropic_max_tokens', 'ollama_host', 'openai_comp_use_v1']) {
+                     'anthropic_max_tokens', 'ollama_host', 'openai_comp_use_v1',
+                     'open_responses_host', 'open_responses_store']) {
         assert.equal(m.mztaManaged.hasManagedValue(k), true, k);
     }
 });
 
-test('the counts in the spec hold: 153 of 164, eleven excluded', () => {
-    assert.equal(keys.length, 164, 'prefs_default size changed: update spec 08 "The allowlist"');
-    assert.equal(keys.filter(k => m.mztaManaged.hasManagedValue(k)).length, 153);
+test('the counts in the spec hold: 170 of 181, eleven excluded', () => {
+    assert.equal(keys.length, 181, 'prefs_default size changed: update spec 08 "The allowlist"');
+    assert.equal(keys.filter(k => m.mztaManaged.hasManagedValue(k)).length, 170);
     assert.deepEqual(keys.filter(EXCLUDED).sort(), [
         'add_tags_account_settings', 'add_tags_enabled_accounts', 'api_webchat_font_scale', 'calendar_preferred_id', 'chatgpt_win_height',
         'chatgpt_win_left', 'chatgpt_win_save_position', 'chatgpt_win_top', 'chatgpt_win_width',

@@ -568,6 +568,12 @@
     "placeholder_mail_plain_text_part": {
         "message": "Partie en texte simple d'origine du courriel, sans aucune conversion depuis la partie HTML (idéale pour les courriels professionnels et automatisés ; peut être vide ou un résumé dans les newsletters)"
     },
+    "placeholder_qnote_text": {
+        "message": "Texte de la note QNote jointe au message (vide s'il n'y en a pas ou si l'accès à QNote n'est pas activé dans les options de ThunderAI)"
+    },
+    "placeholder_qnote_datetime": {
+        "message": "Date et heure de la note QNote jointe au message (vide s'il n'y en a pas)"
+    },
     "prefs_OptionText_placeholders_use_default_value": {
         "message": "Espaces réservés : utiliser la valeur par défaut"
     },
@@ -620,7 +626,70 @@
         "message": "Paramètres supplémentaires à envoyer à chaque appel d'API, sous forme d'objet JSON. Utile pour les options prises en charge par ce service mais non proposées par ThunderAI, comme la désactivation du mode réflexion : {\"chat_template_kwargs\" : {\"thinking\" : false}} ou {\"top_p\" : 0.9}. Les paramètres gérés par ThunderAI (model, messages, streaming, temperature) ne peuvent pas être remplacés ici. Une valeur non valide est ignorée."
     },
     "prefs_OptionText_openai_comp_extra_headers_info": {
-        "message": "En-têtes HTTP supplémentaires à envoyer avec chaque requête à ce service, sous forme d'objet JSON de valeurs texte, par exemple {\"x-opencode-session\": \"thunderai\"} ou {\"api-key\": \"your-key\"}. Utile pour les services et passerelles qui exigent leurs propres en-têtes. Les en-têtes définis par ThunderAI (Content-Type, et Authorization lorsqu'une clé API est définie) ne peuvent pas être remplacés ici. Un en-tête non valide est ignoré."
+        "message": "En-têtes HTTP supplémentaires à envoyer avec chaque requête à ce service, sous forme d'objet JSON de valeurs texte, par exemple {\"x-opencode-session\" : \"thunderai\"} ou {\"api-key\" : \"your-key\"}. Utile pour les services et passerelles qui exigent leurs propres en-têtes. Les en-têtes définis par ThunderAI (Content-Type, et Authorization lorsqu'une clé API est définie) ne peuvent pas être remplacés ici. Un en-tête non valide est ignoré."
+    },
+    "prefs_Connection_type_Open_Responses_API": {
+        "message": "Open Responses API"
+    },
+    "prefsInfoDesc_open_responses": {
+        "message": "Pour utiliser cette intégration, vous avez besoin d'un service ou d'un serveur qui implémente l'Open Responses API, comme Perplexity, OpenRouter, Ollama ou LM Studio. Choisissez l'un des services disponibles ou saisissez l'adresse du serveur, puis choisissez un modèle. Un serveur local peut nécessiter la configuration de ses paramètres CORS, ou ThunderAI l'autorisation d'y accéder."
+    },
+    "open_responses_api_request_failed": {
+        "message": "La requête à l'Open Responses API a échoué"
+    },
+    "open_responses_empty_host": {
+        "message": "Vous n'avez pas ajouté d'adresse hôte pour l'Open Responses API. Veuillez en insérer une dans la page des options."
+    },
+    "open_responses_empty_model": {
+        "message": "Vous n'avez pas choisi de modèle pour l'Open Responses API. Veuillez en choisir un dans la page des options."
+    },
+    "open_responses_Models": {
+        "message": "Modèles de l'Open Responses API"
+    },
+    "open_responses_Models_Error_fetching": {
+        "message": "Erreur lors de la tentative de récupération des modèles de l'Open Responses API. Vous pouvez aussi ajouter le modèle manuellement."
+    },
+    "prefs_open_responses_AvailableServices_Info": {
+        "message": "Choisissez l'un des services qui prennent en charge l'Open Responses API ou saisissez-en un manuellement."
+    },
+    "prefs_open_responses_API_Key": {
+        "message": "Clé API Open Responses"
+    },
+    "maybe_CORS_open_responses": {
+        "message": "L'utilisation de l'Open Responses API avec un serveur local peut nécessiter la configuration des paramètres CORS sur le serveur."
+    },
+    "prefs_OptionText_open_responses_use_v1_info": {
+        "message": "Si coché, le segment \"v1\" dans le chemin des appels API sera conservé, comme \"http://localhost:11434/v1/responses\"."
+    },
+    "prefs_OptionText_open_responses_instructions": {
+        "message": "Instructions"
+    },
+    "prefs_OptionText_open_responses_instructions_Info": {
+        "message": "Un message système envoyé avec chaque requête comme paramètre \"instructions\", pour donner au modèle un contexte ou des directives qui s'appliquent à chaque prompt. Laissez vide pour ne rien envoyer."
+    },
+    "prefs_OptionText_open_responses_top_p_Info": {
+        "message": "Échantillonnage par noyau (nucleus sampling) : le modèle ne prend en compte que les tokens dont la probabilité cumulée atteint cette valeur. Entre 0,0 et 1,0. Laissez vide pour utiliser la valeur par défaut du modèle."
+    },
+    "prefs_OptionText_open_responses_reasoning_effort_Info": {
+        "message": "L'effort qu'un modèle de raisonnement consacre à réfléchir avant de répondre, envoyé comme \"reasoning.effort\". Laissez-le sur Valeur par défaut de l'API pour les services et modèles qui ne le prennent pas en charge. Une valeur absente de cette liste, comme \"max\" de Perplexity, peut être envoyée via les données supplémentaires du corps : {\"reasoning\": {\"effort\": \"max\"}}."
+    },
+    "prefs_OptionText_open_responses_reasoning_summary_concise": {
+        "message": "Concis"
+    },
+    "prefs_OptionText_open_responses_reasoning_summary_Info": {
+        "message": "Demande un résumé du raisonnement du modèle, envoyé comme \"reasoning.summary\" et affiché dans le chat sous forme de bloc repliable. Seuls certains services et modèles le prennent en charge : laissez-le désactivé pour les autres."
+    },
+    "prefs_OptionText_open_responses_store": {
+        "message": "Enregistrer les réponses"
+    },
+    "prefs_OptionText_open_responses_store_info": {
+        "message": "Si coché, le service enregistre chaque réponse et le message suivant du chat la poursuit (\"previous_response_id\") au lieu de renvoyer toute la conversation. Uniquement pour les services qui le prennent en charge : ce n'est pas le cas d'Ollama, par exemple. Si décoché, ThunderAI demande au service de ne pas enregistrer les réponses."
+    },
+    "prefs_OptionText_open_responses_extra_body_info": {
+        "message": "Paramètres supplémentaires à envoyer à chaque appel d'API, sous forme d'objet JSON. Utile pour les options prises en charge par ce service mais non proposées par ThunderAI, comme la recherche web de Perplexity : {\"tools\": [{\"type\": \"web_search\"}]}. Les paramètres définis par ThunderAI (model, input, stream, instructions...) ne peuvent pas être remplacés ici."
+    },
+    "prefs_OptionText_chat_show_usage_data_open_responses_note": {
+        "message": "Avec l'Open Responses API, la disponibilité dépend du service : certains serveurs n'indiquent jamais l'utilisation des tokens."
     },
     "prefs_extra_headers_error_name": {
         "message": "« $header_name$ » n'est pas un nom d'en-tête valide : utilisez uniquement des lettres, des chiffres et des caractères comme - ou _.",
@@ -657,6 +726,15 @@
                 "example": "x-session"
             }
         }
+    },
+    "prefs_OptionText_openai_comp_reasoning_effort_Info": {
+        "message": "L'effort qu'un modèle de raisonnement consacre à réfléchir avant de répondre, envoyé comme paramètre \"reasoning_effort\". Laissez-le sur Valeur par défaut de l'API pour les services et modèles qui ne le prennent pas en charge, sinon ils risquent de refuser la requête. D'autres valeurs, comme \"max\", peuvent être envoyées via les données supplémentaires du corps, qui ont priorité sur cette option : {\"reasoning_effort\" : \"max\"}."
+    },
+    "prefs_OptionText_openai_comp_chat_models_only": {
+        "message": "Afficher uniquement les modèles de chat"
+    },
+    "prefs_OptionText_openai_comp_chat_models_only_Info": {
+        "message": "Lors de la mise à jour de la liste des modèles, exclut ceux que le service indique comme inutilisables pour le chat (comme les modèles d'embedding) ou comme obsolètes, et affiche en premier les alias \"-latest\". Les modèles sans ces informations sont toujours affichés."
     },
     "prefs_OptionText_openai_comp_use_v1": {
         "message": "Conserver la compatibilité \"v1\""
@@ -894,7 +972,7 @@
         "message": "Ajouter un nouvel événement au calendrier"
     },
     "prompt_get_calendar_event_full_text": {
-        "message": "Extrayez tous les détails pertinents nécessaires pour générer un événement de calendrier à partir du texte suivant. Les informations extraites doivent inclure :\n- Titre de l'événement\n- Description de l'événement (un résumé concis du contexte de l'email, des sujets clés/ordre du jour, des éléments d'action et de tout lien de visioconférence ou détails d'accès)\n- Date et heure de début (y compris le fuseau horaire, si spécifié)\n- Date et heure de fin (y compris le fuseau horaire, si spécifié)\n- Journée entière (si mentionnée)\n- Lieu (si mentionné, bâtiment spécifique, salle ou en ligne avec lien)\n- Participants\nAssurez-vous que les données sont formatées clairement et de manière cohérente afin qu'elles puissent être utilisées directement pour créer un événement de calendrier.\nS'il y a des références temporelles relatives, considérez que la date et l'heure de l'email sont \"{%mail_datetime%}\". Calculez la date et l'heure de début sur cette base. Si la date et l'heure de début calculées sont antérieures à \"{%current_datetime%}\", recalculez-les en utilisant \"{%current_datetime%}\" comme base.\nSi la durée n'est pas spécifiée, définissez-la sur une heure.\nVoici les participants : {%author%}, {%recipients%}, {%cc_list%}. Si elle est présente, exclure mon adresse : {%account_email_address%}.\nSi l'événement dure toute la journée, endDate doit être le lendemain de startDate avec l'heure définie sur \"T000000\".\nSi vous n'êtes pas en mesure d'obtenir une ou plusieurs des informations requises, répondez avec une chaîne vide.\nGénérez une réponse uniquement au format JSON. N'incluez aucun texte ou explication supplémentaire ; fournissez uniquement le JSON. Voici le format à utiliser :\n{\n\"startDate\" : \"YYYYMMDDTHHMMSS\",\n\"endDate\" : \"YYYYMMDDTHHMMSS\",\n\"summary\" : \"Résumé de l'événement du calendrier ici\",\n\"description\" : \"Description détaillée de l'événement, y compris l'ordre du jour, les éléments d'action et les notes pertinentes de l'email.\",\n\"forceAllDay\" : false,\n\"location\" : \"Lieu ou URL ici\",\n\"attendees\" : [\"attendee1@example.com\", \"attendee2@example.com\", \"attendee3@example.com\"]\n}\nVoici le texte : \"{%mail_text_body_or_selected%}\""
+        "message": "Extrayez tous les détails pertinents nécessaires pour générer un événement de calendrier à partir du texte suivant. Les informations extraites doivent inclure :\n- Titre de l'événement\n- Description de l'événement (un résumé concis du contexte de l'email, des sujets clés/ordre du jour, des éléments d'action et de tout lien de visioconférence ou détails d'accès)\n- Date et heure de début (y compris le fuseau horaire, si spécifié)\n- Date et heure de fin (y compris le fuseau horaire, si spécifié)\n- Journée entière (si mentionnée)\n- Lieu (si mentionné, bâtiment spécifique, salle ou en ligne avec lien)\n- Participants\n- Catégories (si mentionnées)\nAssurez-vous que les données sont formatées clairement et de manière cohérente afin qu'elles puissent être utilisées directement pour créer un événement de calendrier.\nS'il y a des références temporelles relatives, considérez que la date et l'heure de l'email sont \"{%mail_datetime%}\". Calculez la date et l'heure de début sur cette base. Si la date et l'heure de début calculées sont antérieures à \"{%current_datetime%}\", recalculez-les en utilisant \"{%current_datetime%}\" comme base.\nSi la durée n'est pas spécifiée, définissez-la sur une heure.\nVoici les participants : {%author%}, {%recipients%}, {%cc_list%}. Si elle est présente, exclure mon adresse : {%account_email_address%}.\nVoici les catégories disponibles : {%calendar_categories%}. Choisissez uniquement celles qui correspondent à l'événement, en utilisant leurs noms exacts ; si aucune ne correspond, utilisez une liste vide.\nSi l'événement dure toute la journée, endDate doit être le lendemain de startDate avec l'heure définie sur \"T000000\".\nSi vous n'êtes pas en mesure d'obtenir une ou plusieurs des informations requises, répondez avec une chaîne vide.\nGénérez une réponse uniquement au format JSON. N'incluez aucun texte ou explication supplémentaire ; fournissez uniquement le JSON. Voici le format à utiliser :\n{\n\"startDate\" : \"YYYYMMDDTHHMMSS\",\n\"endDate\" : \"YYYYMMDDTHHMMSS\",\n\"summary\" : \"Résumé de l'événement du calendrier ici\",\n\"description\" : \"Description détaillée de l'événement, y compris l'ordre du jour, les éléments d'action et les notes pertinentes de l'email.\",\n\"forceAllDay\" : false,\n\"location\" : \"Lieu ou URL ici\",\n\"attendees\" : [\"attendee1@example.com\", \"attendee2@example.com\", \"attendee3@example.com\"],\n\"categories\" : [\"category1\", \"category2\"]\n}\nVoici le texte : \"{%mail_text_body_or_selected%}\""
     },
     "prefs_OptionText_get_calendar_event": {
         "message": "Ajouter un nouvel événement au calendrier à partir du texte sélectionné"
@@ -1256,6 +1334,36 @@
     },
     "prefs_OptionText_get_calendar_event_Sparks_wrong_version": {
         "message": "Pour utiliser les fonctionnalités d’événements de calendrier et de tâches, veuillez installer une version mise à jour de l’extension ThunderAI Sparks."
+    },
+    "prefs_OptionText_qnote_integration": {
+        "message": "Notes QNote"
+    },
+    "prefs_OptionText_qnote_integration_Info": {
+        "message": "Lit la note QNote d'un message via les espaces réservés {%qnote_text%} et {%qnote_datetime%}. Lorsqu'un prompt les utilise, le texte de la note est envoyé au fournisseur d'IA configuré. QNote vous demandera d'autoriser ThunderAI la première fois."
+    },
+    "prefs_OptionText_qnote_check_access": {
+        "message": "Vérifier l'accès"
+    },
+    "prefs_qnote_status_not_reachable": {
+        "message": "QNote n'est pas installé ou n'est pas joignable."
+    },
+    "prefs_qnote_status_unsupported": {
+        "message": "Cette version de QNote ne peut pas partager ses notes avec d'autres modules. Veuillez mettre à jour QNote."
+    },
+    "prefs_qnote_status_error": {
+        "message": "QNote a renvoyé une réponse inattendue."
+    },
+    "prefs_qnote_status_not_granted": {
+        "message": "ThunderAI ne peut pas encore lire les notes : cliquez sur \"Vérifier l'accès\" et répondez dans la boîte de dialogue de QNote."
+    },
+    "prefs_qnote_status_denied": {
+        "message": "Accès refusé. Autorisez ThunderAI dans les options de QNote, sous \"Access from other add-ons\", puis cliquez sur \"Vérifier l'accès\"."
+    },
+    "prefs_qnote_status_granted": {
+        "message": "Accès accordé : les prompts peuvent utiliser les espaces réservés de QNote."
+    },
+    "prefs_qnote_status_waiting": {
+        "message": "En attente de votre réponse dans la boîte de dialogue de QNote…"
     },
     "prefs_OptionText_chatgpt_web_custom_gpt": {
         "message": "GPT personnalisé pour ChatGPT Web"
@@ -4010,16 +4118,8 @@
     "endpoint_error_credentials": {
         "message": "L'adresse du serveur contient un nom d'utilisateur ou un mot de passe. Pour votre sécurité, ThunderAI ne les accepte pas dans l'adresse : supprimez-les, et utilisez le champ de la clé API si le serveur en a besoin."
     },
-    "endpoint_insecure_confirm": {
-        "message": "Le serveur $origin$ utilise une connexion non chiffrée (http://).\n\nLe contenu de vos e-mails et votre clé API circuleraient sur le réseau en clair : n'importe qui sur le réseau entre vous et le serveur pourrait les lire ou les modifier. Utilisez https:// chaque fois que le serveur le prend en charge.\n\nVoulez-vous quand même autoriser la connexion non chiffrée à ce serveur ?",
-        "placeholders": {
-            "origin": {
-                "content": "$1"
-            }
-        }
-    },
     "endpoint_insecure_not_confirmed": {
-        "message": "Rien n'a été envoyé à $origin$ : ce serveur utilise une connexion non chiffrée (http://) qui n'a pas été autorisée. Pour l'autoriser, ouvrez les paramètres ThunderAI de cette connexion et cliquez sur « Tester maintenant » ou « Mettre à jour la liste ». Sinon, utilisez une adresse https://.",
+        "message": "Rien n'a été envoyé à $origin$ : ThunderAI n'autorise une connexion non chiffrée (http://) que pour un serveur sur cet ordinateur (localhost). Remplacez l'adresse par https:// dans les paramètres ThunderAI. Si le serveur ne prend pas en charge HTTPS, placez-le derrière un proxy inverse avec TLS, ou accédez-y via localhost.",
         "placeholders": {
             "origin": {
                 "content": "$1"
@@ -4027,7 +4127,13 @@
         }
     },
     "endpoint_insecure_note": {
-        "message": "Connexion non chiffrée (http://) pas encore autorisée : ThunderAI n'envoie rien à ce serveur tant que vous ne l'avez pas autorisée. Cliquez sur « Tester maintenant » ou « Mettre à jour la liste » pour l'autoriser, ou utilisez une adresse https://."
+        "message": "Connexion non chiffrée (http://) vers un autre ordinateur : ThunderAI n'autorise l'envoi d'aucune donnée à ce serveur. Utilisez une adresse https://. Si le serveur ne prend pas en charge HTTPS, placez-le derrière un proxy inverse avec TLS, ou accédez-y via localhost."
+    },
+    "endpoint_upgraded_note": {
+        "message": "L'adresse a été changée en https:// : ThunderAI n'autorise l'envoi de données vers un autre ordinateur que via une connexion chiffrée. Si le serveur ne prend pas en charge HTTPS, placez-le derrière un proxy inverse avec TLS, ou accédez-y via localhost."
+    },
+    "endpoint_tls_hint": {
+        "message": "Si le serveur ne prend pas en charge HTTPS, placez-le derrière un proxy inverse avec TLS, ou accédez-y via localhost."
     },
     "api_error_redirect": {
         "message": "Le serveur a répondu par une redirection qui n'a pas pu être suivie : saisissez directement l'adresse finale du serveur dans les paramètres."
@@ -4059,17 +4165,8 @@
             }
         }
     },
-    "prefs_insecure_origins_title": {
-        "message": "Serveurs non chiffrés autorisés"
-    },
-    "prefs_insecure_origins_info": {
-        "message": "Serveurs que vous avez autorisés à être joints par une connexion non chiffrée (http://). Retirez-en un pour que la question vous soit de nouveau posée lors de sa prochaine utilisation."
-    },
-    "prefs_insecure_origins_empty": {
-        "message": "Aucun"
-    },
-    "prefs_insecure_origins_remove": {
-        "message": "Retirer"
+    "placeholder_calendar_categories": {
+        "message": "Catégories d'agenda existantes de Thunderbird (tableau JSON ; [] lorsque Sparks n'est pas disponible)"
     },
     "Summarize_auto_senders_title": {
         "message": "Liste des expéditeurs pour le résumé automatique"

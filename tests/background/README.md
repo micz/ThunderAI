@@ -78,6 +78,8 @@ time: the debounce, the worker timeout and the batch yield points run on node:te
 | `40-chat-window-ready` | the chat window's ready listener (`addReadyListener()` in `openChatGPT()`, an extra root): for each of the five API providers and ChatGPT Web, one `runtime.onMessage` and one `windows.onRemoved` listener while the window has not answered, both removed on a usable configuration (`api_send` / `chatgpt_send`), on each empty required field (`api_error`), and on the window closed first (a late ready message is then not answered); another window closing changes nothing; two windows waiting at once | 01 "Ready handshake" |
 | `41-storage-flows` | what the background saves and when saving fails: the metadata of summaries and translations (the jobs, incoming mail, the webchat save, a message not found), a result whose save failed still shown with `storage_error` (summary, translation, manual spam check, webchat save), an automatic run only logging it; a generated summary in its mirror key; the `reconcileMessageStorage` command (its counts, its error message) | 01 "Per-Message Data Storage" |
 | `43-auto-setting-changed` | `summarize_auto` / `translate_auto` moved from 3 to 1 while an incoming batch runs one message at a time: the call in flight finishes, nothing else is requested (not the in-flight message's translation, not the queued messages), nothing stored for the queued ones, the manual buttons on open | 01 "Data Flow: Background Summary on Email Receive", "Per-message pipelines" |
+| `44-qnote` | the QNote placeholders on receive (#980): spam filter, add tags and translation get the note of their own message (the spam filter its date too), `''` with no note or with QNote missing, the prompts sent all the same; QNote is only ever asked `getNotes`, never `getStatus` nor `requestAccess`, and once per run: one `getNotes` with every message of the batch (`ext_integration_data.batch`), one try when QNote is missing | 03 "The QNote placeholders", 01 "Per-message pipelines" |
+| `45-calendar-categories` | the calendar event action, email and clipboard, through prompt preparation, the scripted worker and the Sparks message: one capability request per extraction, the list in the prompt through the placeholder, a prompt's own words, an empty answer, an older or absent Sparks, a prompt without the placeholder (the shipped text with its categories line removed too) | 02 "Calendar event: native categories" |
 | `99-harness-known-issues` | the shape of `helpers/known-issues/background.mjs` | harness |
 | `99-harness-scope` | the statement splitter and the cut (small cases and the real file), the fake Worker, the strict API models | harness |
 
@@ -156,7 +158,7 @@ are the shipped texts), `mzta_specialCommand`, `mzta_Menus`, the preferences.
 ## The fake Worker
 
 `fake-worker.mjs` installs a fake `Worker` on `globalThis`, where `js/mzta-special-commands.js` finds
-it. It accepts only the five model workers of `js/workers/`, as modules, and **throws** on any other
+it. It accepts only the six model workers of `js/workers/`, as modules, and **throws** on any other
 construction (recorded in `unexpected`); records every message posted (cloned); refuses a post or a
 delivery after `terminate()`; delivers worker messages with `w.deliver(...)`, in order, through the
 caller's own `onmessage`. A context's `workers.respond` answers each `chatMessage`: `answering(fn)`
@@ -307,7 +309,7 @@ response buffering and provider/UI isolation. `bgContext`
 models Privacy absent independently of Sparks' `external` stub; use `processor`
 to opt in to a fake Privacy responder. No runtime/model dependency is needed.
 
-`42-default-calendar` runs the actual email menu action to the companion message: the stored
+`46-default-calendar` runs the actual email menu action to the companion message: the stored
 default calendar id travels next to the AI's JSON, never inside it. It also checks the calendar
 list the settings page asks Sparks for, malformed answers included, the alert shown when Sparks gives no
 list, so the choice could not be checked, and that no policy can set that id.

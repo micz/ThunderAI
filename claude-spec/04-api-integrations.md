@@ -11,6 +11,7 @@ The active AI provider is controlled by the `connection_type` preference. Possib
 | `chatgpt_api` | OpenAI API (ChatGPT via API key) |
 | `ollama_api` | Ollama (self-hosted LLM) |
 | `openai_comp_api` | OpenAI-compatible API |
+| `open_responses_api` | Open Responses API (Perplexity, OpenRouter, Ollama, LM Studio, …) |
 | `google_gemini_api` | Google Gemini API |
 | `anthropic_api` | Claude (Anthropic) API |
 
@@ -232,7 +233,7 @@ in another ChatGPT session, the manual resume, and that the model menu stays usa
 with the option off, that the prompt is sent at once on the newer UI.
 
 ### OpenAI API (`chatgpt_api`)
-- Module: `js/api/openai_responses.js`
+- Module: `js/api/openai_responses.js` (the provider-neutral parts in `js/api/responses-core.js`, see [Shared Responses core](#shared-responses-core))
 - Worker: `js/workers/model-worker-openai_responses.js`
 - Settings keys: `chatgpt_api_key`, `chatgpt_model`, `chatgpt_developer_messages`, `chatgpt_temperature`, `chatgpt_store`, `chatgpt_reasoning_summary`, `chatgpt_reasoning_effort`, `chatgpt_extra_body`, `chatgpt_max_output_tokens`, `chatgpt_verbosity`, `chatgpt_text_format`, `chatgpt_text_format_schema_name`, `chatgpt_text_format_schema`, `chatgpt_top_p`, `chatgpt_truncation`, `chatgpt_prompt_cache_key`, `chatgpt_service_tier`, `chatgpt_safety_identifier`, `chatgpt_include_encrypted_reasoning`
 - **Extra body data**: see [Extra body data](#extra-body-data).
@@ -312,6 +313,32 @@ with the option off, that the prompt is sent at once on the newer UI.
   Host pages must call it **after their restore**, like the Claude one: `options/mzta-options.js`,
   `pages/setup-wizard/mzta-setup-wizard.js`, `initializeSpecificIntegrationUI()` (the six
   per-feature panels) and `pages/customprompts/mzta-custom-prompts.js` (add form + each edited row).
+
+### Shared Responses core
+
+`js/api/responses-core.js` holds the provider-neutral part of the Responses format, used by the
+OpenAI API integration and by [Open Responses](#open-responses-open_responses_api), so the two
+never drift apart [#1059]. Worker-safe (no `browser`, no DOM); nothing in it sends a request,
+knows a provider or reads a preference:
+
+- `buildResponsesInput(messages)`: the `input` of a request, one content part per message, typed
+  `output_text` for an `assistant` message and `input_text` for every other role (see "Content
+  part types" above);
+- `parseSSEDataLines(lines, logger)`: the parsed events of the complete SSE lines of a chunk; only
+  `data:` lines count (the space after the colon is optional), a literal `[DONE]` and a line that is not JSON (with a warning) are skipped;
+- `extractResponsesUsage(raw, provider, label)`: the usage of a streamed terminal event
+  (`event.response.usage`) or of a plain body, normalized; never throws. Each module's
+  `extractUsage()` wraps it with its own provider name;
+- `extractOutputText(body)`: the answer of a non-streamed body, the `output_text` parts of the
+  `message` items of `output`, any other item ignored;
+- `reasoningSummaryText(item)` / `reasoningContentText(item)`: the joined `summary[].text` /
+  `content[].text` of a reasoning output item;
+- `responseFailedText(event)`, `errorEventText(event)`, `incompleteReason(event)`: the message of a
+  `response.failed` (`response.error`, else a top-level `error`), of an `error` event (its payload
+  nested under `error`) and the reason of a `response.incomplete`.
+
+What stays in each worker is its turn lifecycle and its event loop (which events it handles and
+what each one does), coupled to the worker's own state.
 
 ### Ollama (`ollama_api`)
 - Module: `js/api/ollama.js`
@@ -438,10 +465,93 @@ with the option off, that the prompt is sent at once on the newer UI.
 ### OpenAI-Compatible (`openai_comp_api`)
 - Module: `js/api/openai_comp.js`
 - Worker: `js/workers/model-worker-openai_comp.js`
-- Settings keys: `openai_comp_host`, `openai_comp_model`, `openai_comp_api_key`, `openai_comp_use_v1`, `openai_comp_chat_name`, `openai_comp_temperature`, `openai_comp_extra_body`, `openai_comp_extra_headers`
-- Pre-configured providers: `js/api/openai_comp_configs.js` (`custom`, DeepSeek, Grok, Mistral, OpenRouter, Perplexity — `custom` is the default/manual entry). The presets carry only `id`, `name`, `chat_name`, `host`, `use_v1` — there is deliberately no per-preset extra body data.
+- Settings keys: `openai_comp_host`, `openai_comp_model`, `openai_comp_api_key`, `openai_comp_use_v1`, `openai_comp_chat_name`, `openai_comp_temperature`, `openai_comp_reasoning_effort`, `openai_comp_chat_models_only`, `openai_comp_extra_body`, `openai_comp_extra_headers`
+- Pre-configured providers: `js/api/openai_comp_configs.js` (`custom`, DeepSeek, Grok, Mistral, OpenRouter — `custom` is the default/manual entry). Perplexity is no longer one: it dropped Chat Completions, and is an [Open Responses](#open-responses-open_responses_api) preset since #1059. Nothing is migrated: a preset is not stored by id, only its values, so a saved Perplexity connection is left as it was and its user switches the connection type by hand. The presets carry `id`, `name`, `chat_name`, `host`, `use_v1` and, optionally, `defaults`: suggested values of `openai_comp` option keys (today only Mistral: `{chat_models_only: true}`). There is deliberately no per-preset extra body data.
+  - **Applying a preset** (the "Available Services" select, after a confirmation) sets the host, `use_v1` and the chat name, empties the model list, then `applyOpenAICompPresetDefaults()` (`pages/_lib/connection-ui.js`) fills each `defaults` field **only while it is still at its `integration_options_config` default** and not disabled by a policy lock: a value the user set is never overwritten, and a preset without `defaults` leaves the options alone. The field gets a `change` event, so the page stores it like a user change. A preference missing from an older storage falls back to `prefs_default` as any other.
+- **Reasoning effort** (`openai_comp_reasoning_effort`, a select: `''` = *API default* (default, the shared `prefs_reasoning_api_default` option; the label is the OpenAI API's `prefs_OptionText_chatgpt_reasoning_effort`), `none`, `low`, `medium`, `high`) [#1044]: when set, `fetchResponse()` sends it as the top-level `reasoning_effort`. It is spread **before** the extra body data, the one managed parameter an extra body entry overrides, so a value the select does not offer (`max` for GLM) can be sent that way. Not set, nothing is sent (some services reject the parameter; Mistral's `mistral-large-4` rejects `none`). Shown in the API chat window's startup notice when set. A policy value must be one of the select's options (`CONNECTION_FIELD_ENUMS`).
+- **Show only chat models** (`openai_comp_chat_models_only`, a checkbox, default off; on in the Mistral preset) [#1044]: read only by the "Update list" button, which then passes the list through `filterChatModels()` (`js/api/openai_comp.js`): a model with `capabilities.completion_chat === false` is dropped, and so is one whose `deprecation` (Mistral's `/v1/models` field: an ISO date, or a number of seconds or ms) is in the past; a model without these fields stays; the ids ending in `-latest` move to the top, the order is kept otherwise. Off, the list is the server's, unchanged.
+- **Chunked content** [#1044]: `normalizeChatContent()` (`js/api/openai_comp.js`, worker-safe) turns a `content` value into `{text, thinking}`. A string is the answer. An array of typed chunks — Mistral's reasoning models (with `reasoning_effort` set, and always for some models such as `zai-glm-5-3`) — gives its `{type: "text", text}` chunks to the answer and the `type: "text"` items of its `{type: "thinking", thinking: [...]}` chunks (a plain string tolerated) to the reasoning; a chunk of another type is ignored with a debug line; `null` / anything else gives empty strings. While streaming Mistral changes the shape of `delta.content` within one response (an array with a thinking chunk, an array with both at the transition, then plain strings), so the worker normalizes every delta: the thinking goes through `newThinkingToken` and the reasoning block, after the reasoning delta fields (see [Thinking output in the webchat UI](#thinking-output-in-the-webchat-ui)), the text through `newToken` into the answer and the history (a plain string, never the thinking). A choice carrying a whole `message` instead of a `delta` (a server that answers a streamed request with the full completion) is read the same way. Every OpenAI-compatible call — the chat window and the background features (spam filter, tags, summaries, calendar, task, translate) — goes through this streaming worker: there is no non-streaming path, so the features that parse JSON from the answer get the answer text only.
+- **Error messages** [#1044]: `findErrorMessage()` / `extractErrorMessage()` (`js/api/openai_comp.js`) look for the message of an error body in order: `error.message` (or `error` as a string), `message` (Mistral's `{"object": "error", "message": ...}`, which may itself hold the detail list), `detail[].msg` joined with `; ` (the FastAPI validation errors of a 422) or `detail` as a string; `extractErrorMessage()` falls back to the raw body. The worker's HTTP error text is `<OpenAIComp_api_request_failed>: <status> <statusText>, Detail: <message> <the JSON body>` when a message is found, the raw body alone when it is not JSON or has none, the `statusText` when the body is empty (or never arrived). An **error frame in a 200 stream** (`isStreamErrorFrame()`: a non-null `error`, or `object: "error"`) ends the turn as a broken stream does: the read is cancelled, the partial answer and the question leave the history, one `error` message `<OpenAIComp_api_request_failed>: <message>` is posted (shown by the chat window's error UI, and failing a background command), no `tokensDone`.
 - **Extra body data**: see [Extra body data](#extra-body-data).
 - **Extra headers**: see [Extra headers](#extra-headers).
+
+### Open Responses (`open_responses_api`)
+
+[Open Responses](https://www.openresponses.org) is an open, vendor-neutral specification derived
+from the OpenAI Responses API: `POST {host}/v1/responses`. It is implemented by Perplexity (its Agent
+API: `/v1/responses` is an alias of `/v1/agent`), OpenRouter, Ollama (0.13.3 and later, stateless
+only), LM Studio, vLLM, Hugging Face and others [#1059].
+
+- Module: `js/api/open_responses.js` (class `OpenResponses`); the request and stream format comes
+  from the [Shared Responses core](#shared-responses-core), the transport (a host the user types, the
+  [Custom endpoint policy](#custom-endpoint-policy), [Redirects](#redirects), the
+  [Extra headers](#extra-headers), a 300 s per-attempt timeout for a chat request) works like
+  OpenAI-Compatible.
+- Worker: `js/workers/model-worker-open_responses.js`
+- Settings keys: `open_responses_host`, `open_responses_model`, `open_responses_api_key`, `open_responses_use_v1`, `open_responses_chat_name`, `open_responses_instructions`, `open_responses_temperature`, `open_responses_top_p`, `open_responses_max_output_tokens`, `open_responses_reasoning_effort`, `open_responses_reasoning_summary`, `open_responses_store`, `open_responses_extra_body`, `open_responses_extra_headers`
+- Pre-configured services: `js/api/open_responses_configs.js`, same shape and semantics as the
+  OpenAI-compatible presets (`id`, `name`, `chat_name`, `host`, `use_v1`, optional `defaults`
+  applied by `applyOpenResponsesPresetDefaults()` only to a field still at its default): `custom`
+  (no host), Perplexity (`https://api.perplexity.ai`), OpenRouter (`https://openrouter.ai/api`),
+  Ollama (`http://localhost:11434`), LM Studio (`http://localhost:1234`), all with `use_v1`. None
+  has `defaults` today.
+- **Only spec fields are sent**: `model`, `input` (the conversation, through
+  `buildResponsesInput()`), `stream`, and, each only when configured, `instructions`
+  (`open_responses_instructions`, the system prompt, not blank), `temperature`, `top_p` (both
+  strings, `''` = not sent, `0` sent), `max_output_tokens` (only from 16 up,
+  `OPEN_RESPONSES_MIN_MAX_OUTPUT_TOKENS`), `reasoning: {effort, summary}` with only the set
+  sub-properties. None of the OpenAI-only behaviour of the OpenAI API integration: no capability
+  table, no `include`, no `text`, no `truncation` / `service_tier` / `prompt_cache_key` /
+  `safety_identifier`.
+- **Reasoning**: `open_responses_reasoning_effort` (`''` | `none` | `low` | `medium` | `high` |
+  `xhigh`, the spec's `ReasoningEffortEnum`) and `open_responses_reasoning_summary` (`''` | `auto` |
+  `concise` | `detailed`, `ReasoningSummaryEnum`), two selects; `''` sends nothing. The `reasoning`
+  object is spread **before** the extra body data, so an extra body `reasoning` entry replaces it:
+  a provider's own value (Perplexity's `max`) can be sent that way. A policy value must be one of
+  the selects' options (`CONNECTION_FIELD_ENUMS`).
+- **Stateless by default** (`open_responses_store` off): the worker sends the whole
+  `conversationHistory` every turn, and the request carries `store: false` and no
+  `previous_response_id`, **whatever the extra body says**, since some servers
+  (Ollama, Perplexity's Orchestrator) support only this. `store: false` is explicit because the
+  spec gives no default for a missing `store`, and a server may store the response then, as the
+  OpenAI API does. With the option on, every request sends
+  `store: true`, and once a response **completed** the next turn sends only the new message with
+  that response's id as `previous_response_id` (the id of `response.created`, adopted only at the
+  end of a completed stream). A failed turn goes back to the last completed response; a turn the
+  user stopped never completed, so the chain is dropped and the next turn sends the whole history
+  again.
+- **Extra body data** and **extra headers**: see [Extra body data](#extra-body-data) and
+  [Extra headers](#extra-headers); every managed field wins over the extra body, except `reasoning`.
+- **API key** optional (local servers): `Authorization: Bearer <key>` only when one is set.
+- **Models**: `fetchModels()` asks `GET {host}[/v1]/models`, which is **not part of the spec**:
+  `{data: [...]}` or a bare array is the list, anything else an empty list; when it fails the model
+  is entered by hand ("Add manually"). There is no chat-models filter.
+- **Connection test**: `testResponse()`, a real non-streamed `POST /responses` with the model and a
+  one-word `input` (`max_output_tokens: 16`, nothing else from the settings), so a server whose
+  `/models` answers while `/responses` does not (Perplexity's 403 `chat_completions_not_available`
+  for the wrong endpoint) is never reported as connected. Without a model the test sends nothing and
+  answers `open_responses_empty_model`. A 200 whose body is not a response object is an exception;
+  a response with `status: "failed"` is an error carrying its error; an `incomplete` one (cut by the
+  16 tokens) still counts as connected. Its limit is 60 s instead of the 10 s of the other tests
+  (`timeoutMs` of its entry in `js/mzta-connection-test.js`): being a generation, it may have to wait
+  for a local server to load the model.
+- **The stream** (the worker): `response.output_text.delta` → `newToken`;
+  `response.reasoning_summary_text.delta`, `response.reasoning.delta` (the spec's raw reasoning) and
+  `response.reasoning_text.delta` → `newThinkingToken`; a reasoning `response.output_item.done`
+  while nothing was streamed gives its summary, else its raw content, once (`encrypted_content`
+  never); `response.completed` → the usage. **Any other event or item type is ignored**, as the
+  spec requires: the spec's own (`response.in_progress`, `response.content_part.*`, annotations,
+  function calls) and a provider's (Perplexity's `response.reasoning.search_*` events and its
+  `search_results` items). The stream may end after its terminal event with or without
+  `data: [DONE]`, and its last event may have no newline after it; a stream that ends **before**
+  `response.completed` was cut and is an error, never a complete answer. A refusal
+  (`response.refusal.delta` / `response.refusal.done`) is an error too, carrying the model's text:
+  as an answer, a special command would parse it.
+- **Errors**: an HTTP error as OpenAI-Compatible (`findErrorMessage()` / `extractErrorMessage()`,
+  the text `<open_responses_api_request_failed>: <status> <statusText>, Detail: …`); mid-stream,
+  `response.failed`, `response.incomplete` (`response.incomplete (<reason>)`), the `error` event,
+  a refusal and a stream ended before `response.completed` each end the turn with one `error` (see [Failures in the middle of the
+  stream](#error-contract-between-jsapi-and-workers)).
 
 ### Extra body data
 
@@ -513,8 +623,10 @@ user in the Advanced options of the connection panel; `parseExtraBody()` in
 The header counterpart of the extra body data [#977], for services and gateways that require
 headers of their own: OpenCode Go rejects a chat request without `x-opencode-session` (while its
 `/models` answers without it), Azure OpenAI takes the key in `api-key`, proxies want routing or
-auth headers. **OpenAI-compatible only** today (`openai_comp_extra_headers`); the helpers in
-`js/api/api-utils.js` take no provider argument, so another integration can reuse them.
+auth headers. **OpenAI-compatible and Open Responses** (`openai_comp_extra_headers`,
+`open_responses_extra_headers`); the helpers in `js/api/api-utils.js` take no provider argument.
+Everything below says `OpenAIComp`; `OpenResponses` behaves the same, its connection test being a
+`POST /responses`.
 
 - **Format.** A raw JSON string holding an object of header name → **string** value, in the
   Advanced options of the connection panel, right below the extra body data. Values are never
@@ -774,7 +886,7 @@ tokens, so thinking that arrives before the first content token is not lost.
 |----------|----------------------|
 | Anthropic | `content_block_delta` with `delta.type === 'thinking_delta'` → `delta.thinking` |
 | Ollama | `message.thinking` |
-| OpenAI Compatible | first present of `delta.reasoning_content` (DeepSeek, vLLM, SGLang), `delta.reasoning` (OpenRouter — string *or* object with `.text`), `delta.thinking` (some llama.cpp / LM Studio builds) |
+| OpenAI Compatible | first present of `delta.reasoning_content` (DeepSeek, vLLM, SGLang), `delta.reasoning` (OpenRouter — string *or* object with `.text`), `delta.thinking` (some llama.cpp / LM Studio builds); then the `thinking` chunks of a chunked `delta.content` (Mistral's reasoning models, see [Chunked content](#openai-compatible-openai_comp_api)) |
 | Google Gemini | any `parts[]` entry with `thought === true`. **All** parts are iterated, not just `parts[0]`, because a thought part may come first and would otherwise be mixed into the answer. These parts only exist if the request sent `includeThoughts` — see above |
 | OpenAI Responses | `response.reasoning_summary_text.delta` and `response.reasoning_text.delta`; as a fallback, the concatenated `item.summary[].text` of a `response.output_item.done` whose `item.type === 'reasoning'`, for models that deliver the summary in one piece instead of streaming deltas. The fallback only fires while `thinkingAccumulator` is still empty, so a summary already received as deltas is never emitted twice. `item.encrypted_content` is always ignored — it is not readable |
 
@@ -921,7 +1033,7 @@ For special prompts (`mzta_specialCommand`), required fields are validated in `i
 
 Validation is skipped when `use_specific_api = true` (i.e., the prompt's own `api_type` overrides the global setting — credentials come from the prompt config, not global prefs).
 
-The host of a custom endpoint (`ollama`, `openai_comp`) is then checked in every case, global or the prompt's own, after the `{integration}_{key}` values are resolved and before the worker is created: `resolveEndpointAccess(host)` without `ask` (see [Custom endpoint policy](#custom-endpoint-policy)). Refused, it throws the same `isConfigError` error, with its localized message (`endpoint_error_*`, or `endpoint_insecure_not_confirmed` for an unencrypted server not yet allowed). Allowed, the init message carries `approved_insecure_origins`.
+The host of a custom endpoint (`ollama`, `openai_comp`) is then checked in every case, global or the prompt's own, after the `{integration}_{key}` values are resolved and before the worker is created: `resolveEndpointAccess(host)` (see [Custom endpoint policy](#custom-endpoint-policy)). Refused, it throws the same `isConfigError` error, with its localized message (`endpoint_error_*`, or `endpoint_insecure_not_confirmed` for plain `http:` to another machine).
 
 The `isConfigError` flag on the thrown error tells callers in `mzta-background.js` to display the error in the panel **without saving it to storage** — so the user can fix settings and retry cleanly.
 
@@ -1012,11 +1124,11 @@ The provider classes in `js/api/` return **two different shapes** on failure, an
 
 - **Network-level exception** (server unreachable, DNS failure, CORS rejection, per-attempt timeout -- once the automatic retries are used up): the `catch` block in `fetchResponse()` does **not** return a `Response`. It returns a plain object `{ok: false, is_exception: true, is_aborted, error}` with **no `status` and no `statusText`**, and `error` already includes the provider name (e.g. `"Ollama API request failed: TypeError: NetworkError…"`).
 - **User abort** (Stop pressed before any response arrived): same shape with `is_aborted: true`. Workers check it **before** the error branch and post `requestAborted` instead of `error` (see [Automatic Retry Handling](#automatic-retry-handling)).
-- **Failed redirect** (Ollama and OpenAI Comp only): same shape with `is_redirect: true` (the two classes set the flag in every such `catch`, `false` for any other exception). The two workers then post `i18nStrings.api_error_redirect` instead of `error`, and the pages show `api_error_redirect` (see [Redirects](#redirects)). The other three classes never set it.
-- **Refused endpoint** (Ollama and OpenAI Comp only): same shape with `endpoint_problem` set, returned before any `fetch()` (see [Custom endpoint policy](#custom-endpoint-policy)).
+- **Failed redirect** (Ollama, OpenAI Comp and Open Responses only): same shape with `is_redirect: true` (the three classes set the flag in every such `catch`, `false` for any other exception). The three workers then post `i18nStrings.api_error_redirect` instead of `error`, and the pages show `api_error_redirect` (see [Redirects](#redirects)). The other three classes never set it.
+- **Refused endpoint** (Ollama, OpenAI Comp and Open Responses only): same shape with `endpoint_problem` set, returned before any `fetch()` (see [Custom endpoint policy](#custom-endpoint-policy)).
 - **HTTP error** (404, 401, 500…): a real `Response` is returned, so `status`, `statusText` and the JSON body are all available.
 
-Reading `response.status` / `response.statusText` in the exception branch yields a literal `"undefined undefined"` in the user-visible error, and re-prefixing the i18n provider string there duplicates the provider name. All five workers therefore build a single `error_text` variable:
+Reading `response.status` / `response.statusText` in the exception branch yields a literal `"undefined undefined"` in the user-visible error, and re-prefixing the i18n provider string there duplicates the provider name. All six workers therefore build a single `error_text` variable:
 
 ```js
 if(response.is_exception === true){
@@ -1074,6 +1186,11 @@ is never silent either: the worker cancels the reader and posts exactly one `err
 | Anthropic | an `event: error` SSE event (e.g. `overloaded_error`) | `error.message` |
 | Ollama | an NDJSON line `{"error": "<message>"}` | the server's string |
 | OpenAI Responses | `response.failed` | `response.error.message` |
+| Open Responses | `response.failed` | `response.error.message`, else the event's own `error.message` (Perplexity's Agent API) |
+| Open Responses | `response.incomplete` | `response.incomplete (<response.incomplete_details.reason>)` |
+| Open Responses | an `error` event (a `response.failed` may follow: not reported again) | `error.message` |
+| Open Responses | `response.refusal.delta` / `response.refusal.done`, reported when the stream ends | the refusal text |
+| Open Responses | the stream ends with no `response.completed` | none: the payload is `error_connection_interrupted` alone |
 | any | the connection breaks while reading (`reader.read()` rejects) | the error's message; Firefox's `TypeError` "Error in input stream" uses `error_connection_interrupted` instead of the provider string |
 | any | no data for `api_stream_idle_timeout` ms (see [Stream idle timeout](#stream-idle-timeout)) | `error_stream_idle_timeout`, its `$SECONDS$` filled in with the timeout |
 
@@ -1304,7 +1421,7 @@ query string.
 - A 429 still failing after the retries marks the `error` message `rateLimited`, which stops a
   running batch (#901): retrying the next message against a used-up daily quota cannot help.
 - The connection test (`js/mzta-connection-test.js`) passes `{maxRetries: 0}`: it must report the
-  current state right away, within its 10 s race.
+  current state right away, within its 10 s race (60 s for Open Responses, whose test is a generation).
 
 **Known trade-off:** `fetchResponse()` sends non-idempotent POSTs. Retrying a 500/504 (or a
 timeout) may re-run a generation that actually succeeded server-side, so the tokens can be billed
@@ -1321,13 +1438,13 @@ with the model that actually answered reported in the UI.
 
 ## Redirects
 
-Every API request follows redirects (`redirect: 'follow'`, the `fetch()` default). For the two
-custom endpoints, Ollama and OpenAI Compatible, whose address the user types, ThunderAI also tells
+Every API request follows redirects (`redirect: 'follow'`, the `fetch()` default). For the three
+custom endpoints, Ollama, OpenAI Compatible and Open Responses, whose address the user types, ThunderAI also tells
 the user when the server redirects, so the final address can be entered directly [#1000]. OpenAI,
 Claude and Gemini get none of this: their redirects are followed silently, with no check and no flag.
 
-- **Tracking is opt-in, through `retryConfig.onRedirect(info)`.** Only `Ollama` and `OpenAIComp`
-  pass it, to `fetchWithRetry()` (chat, model list) and to `fetchDirect(url, options, {onRedirect,
+- **Tracking is opt-in, through `retryConfig.onRedirect(info)`.** Only `Ollama`, `OpenAIComp` and
+  `OpenResponses` pass it, to `fetchWithRetry()` (chat, model list) and to `fetchDirect(url, options, {onRedirect,
   label})` (Ollama's `/api/version`, `/api/show`, `/api/ps`: a single `fetch()` with no retry and no
   timeout). Both live in `js/api/api-retry.js`. Without `onRedirect` neither looks at redirects.
 - **A redirect that was followed** (`response.redirected === true`) reports
@@ -1357,7 +1474,7 @@ Claude and Gemini get none of this: their redirects are followed silently, with 
 - **The outcome of the last call** is kept by the class in `redirect_info` (`null` before any
   report; reset by every request method). Whoever made the call saves it with
   `saveEndpointRedirect(host, info)` of `js/mzta-endpoint-redirects.js`:
-  - a worker has no `browser.storage`: after `fetchResponse()` the Ollama and OpenAI Comp workers
+  - a worker has no `browser.storage`: after `fetchResponse()` the Ollama, OpenAI Comp and Open Responses workers
     post `{type: 'endpoint_redirect', payload: {host, info}}` (never the API key) when
     `redirect_info` is not `null`, and the owner saves it: the chat window
     (`api_webchat/controller.js`) and the special commands (`sendPrompt()` of
@@ -1403,59 +1520,75 @@ Claude and Gemini get none of this: their redirects are followed silently, with 
 
 ## Custom endpoint policy
 
-The two connections whose address the user types, Ollama and OpenAI Compatible, follow these rules
-before any request is sent to them [#1000]:
+The three connections whose address the user types, Ollama, OpenAI Compatible and Open Responses,
+follow these rules before any request is sent to them [#1000, #1062]. **Everything that leaves this
+machine goes over an encrypted channel**: plain `http:` is for loopback only, and nothing can approve an unencrypted
+remote server, neither the user nor the enterprise policy.
 
 | Address | Result |
 |---|---|
 | not a URL, or empty | refused (`endpoint_error_invalid`) |
-| a scheme other than `http:` / `https:` (`ftp://`, `file://`, `localhost:11434`) | refused (`endpoint_error_scheme`) |
+| a scheme other than `http:` / `https:` (`ws://`, `wss://`, `ftp://`, `file://`, `localhost:11434`) | refused (`endpoint_error_scheme`), never rewritten |
 | a user name or a password in it (`https://user:pass@host/`, `https://user@host/`, `http://:pass@localhost/`) | refused (`endpoint_error_credentials`), on any host |
 | `https:` | allowed |
 | `http:` to a loopback host: `localhost` (any case, with or without the trailing dot), any `127.0.0.0/8` address, `[::1]` | allowed |
-| `http:` to any other host, `0.0.0.0`, the private LAN ranges and `*.local` included | allowed only once the user approved its **origin** (`URL.origin`), or the policy sets it |
+| `http:` to any other host, `0.0.0.0`, the private LAN ranges and `*.local` included | **upgraded** to `https:` where it is entered or read (below); refused (`endpoint_insecure_not_confirmed`) if it reaches a request anyway |
 
 - **The rules**, in `js/mzta-endpoint-policy.js`: pure functions with no WebExtension or DOM
   dependency, since the API classes run in the workers. These are `parseEndpoint()`,
-  `isLoopbackHost()`, `needsInsecureConfirmation()`, `endpointOrigin()`, `checkEndpoint(value,
-  approvedOrigins)` and `maskUrlCredentials()`. Credentials are never logged:
-  `mztaPrefs._logValue()` and `mztaManaged._logValue()` mask the user info of every `*_host` value
-  that is a string (any other value is logged as it is), and so does the options page's own
-  "Saving option" log line for a `*_host` field.
-- **The approvals**, in `js/mzta-endpoint-approvals.js`, for the pages and the background only:
-  - The user's approvals live in `storage.local` under `_approved_insecure_origins`, an array of
-    origins in the order they were approved. `getUserApprovedInsecureOrigins()`,
-    `approveInsecureOrigin()` and `revokeInsecureOrigin()` manage it.
-  - `getApprovedInsecureOrigins()` adds the `http:` origins of every host the enterprise policy
-    sets: the global `*_host`, the `_special_prompts_connection` fields and the organization
-    prompts. The administrator chose them, so the user is never asked about them.
-  - Approvals are per origin, not per provider or per field. A different host, port or scheme is
-    asked about again. Nothing is approved automatically: an existing remote `http:` setup gets the
-    question, or the message, on its first request after the update.
-- **`resolveEndpointAccess(host, {ask})`** is the one entry point. It returns
-  `{ok: true, approvedOrigins}` or `{ok: false, problem, message}`, with `message` localized. With
-  `ask` an unapproved `http:` origin gets a native `confirm()` (`endpoint_insecure_confirm`), which
-  stores the origin when accepted. Only an explicit user action asks: "Test now", "Update list" and
-  opening the API chat window. Without `ask`, the request is refused with
-  `endpoint_insecure_not_confirmed`, which tells the user where to allow the server.
+  `isLoopbackHost()`, `isInsecureRemoteEndpoint()`, `upgradeInsecureEndpoint()`, `checkEndpoint()`
+  and `maskUrlCredentials()`. `upgradeInsecureEndpoint(value)` returns the address with its `http:`
+  scheme replaced by `https:` when `isInsecureRemoteEndpoint()` (a usable `http:` URL to a
+  non-loopback host), trimmed and otherwise as typed (an explicit port stays:
+  `http://192.168.1.10:11434` becomes `https://192.168.1.10:11434`), and any other value unchanged.
+  `checkEndpoint(value)` takes no approval list: a remote `http:` address is always `INSECURE`.
+  Credentials are never logged: `mztaPrefs._logValue()` and `mztaManaged._logValue()` mask the user
+  info of every `*_host` value that is a string (any other value is logged as it is), and so does the
+  options page's own "Saving option" log line for a `*_host` field.
+- **Where a remote `http:` address is upgraded**, so the user's setup keeps pointing at the same
+  server:
+  - **the host fields** of every connection panel (options page, feature pages, custom prompts,
+    setup wizard), when the field is left: see [05-options.md](05-options.md), "Custom Endpoint
+    Address". A note under the field says so (`endpoint_upgraded_note`);
+  - **the enterprise policy**, when it is read: the global `*_host`, the `_special_prompts_connection`
+    fields and the `*_host` of the organization prompts (`upgradePolicyHost()` in
+    `js/mzta-managed.js`, with a warning for the administrator); see
+    [08b-managed-connections.md](08b-managed-connections.md);
+  - **the saved values**, at every start: `migrateInsecureEndpoints()` (`js/mzta-prefs-migration.js`,
+    called from `mzta-background.js` after `migrateCustomPromptIdCollisions()`) rewrites the global
+    `ollama_host` / `openai_comp_host` / `open_responses_host` and the host fields of `_custom_prompt`, `_special_prompts`
+    and `_default_prompts_properties`, and removes `_approved_insecure_origins`, the list of approved
+    unencrypted servers of older versions. No one-shot flag: one read of named keys (never an
+    enumeration), a write only for a key that changed, so a steady-state start writes nothing and an
+    address that comes back later (an import, a restored backup) is upgraded at the next start.
+    Never fatal: it catches and logs its own failure, and runs again at the next start.
+
+  The upgrade changes only the scheme. A server that does not speak TLS then fails with the usual
+  connection error; the messages that can say so add how to reach it: put it behind a reverse proxy
+  with TLS (Caddy, nginx…) or reach it through `localhost` (`endpoint_upgraded_note`,
+  `endpoint_insecure_note`, `endpoint_insecure_not_confirmed`, and `endpoint_tls_hint` after
+  `connTest_error_network` when the connection test cannot reach an `https:` server on another
+  machine).
+- **`resolveEndpointAccess(host)`**, in `js/mzta-endpoint-access.js` (pages and background only, for
+  the localized message), is the one entry point. Synchronous, it returns `{ok: true}` or
+  `{ok: false, problem, message}`, with `message` localized by `endpointProblemMessage()`. It never
+  asks anything.
 - **Where it is checked**, always before anything is sent:
 
-  | Caller | `ask` | Refused |
-  |---|---|---|
-  | API chat window (`api_webchat/controller.js`), on a non-empty host | yes | the message in the transcript, input locked; no `init` to the worker, no `_ready_` to the background, so nothing is ever sent |
-  | Background special commands (`initWorker()`, see [Configuration Validation](#configuration-validation)) | no: nobody may be looking (incoming mail) | `isConfigError` with the message |
-  | Connection test (`runConnectionTest()`), on a non-empty host: `parseEndpoint()` before the host permission, `resolveEndpointAccess()` after it (`permissions.request()` must be the click's first `await`) | yes | the test's error |
-  | "Update list" (Ollama, OpenAI Comp) | yes | the red status under the button |
-  | Host field (`checkEndpointField()`): page load, `change`, approvals changed; see [05-options.md](05-options.md) | no | the red note under the field |
-  | Ollama capability probe, context-window lookup | no | the probe fails like an unreachable server |
+  | Caller | Refused |
+  |---|---|
+  | API chat window (`api_webchat/controller.js`), on a non-empty host | the message in the transcript, input locked; no `init` to the worker, no `_ready_` to the background, so nothing is ever sent |
+  | Background special commands (`initWorker()`, see [Configuration Validation](#configuration-validation)) | `isConfigError` with the message |
+  | Connection test (`runConnectionTest()`), on a non-empty host, before the host permission (`permissions.request()` must stay the click's first `await`, which the synchronous check allows) | the test's error; nothing asked or sent |
+  | "Update list" (Ollama, OpenAI Comp, Open Responses) | the red status under the button |
+  | Host field (`checkEndpointField()`): page load, `change`; see [05-options.md](05-options.md) | the red note under the field |
+  | Ollama capability probe, context-window lookup | the class refuses it: the probe fails like an unreachable server |
 
-- **The classes are the last line of defence.** `Ollama` and `OpenAIComp` take
-  `approved_insecure_origins` in their constructor, and every request method runs `checkEndpoint()`
-  before `fetch()`. A refused endpoint returns the network-failure shape with `endpoint_problem`, and
-  an English `error` from `endpointProblemText()`, since a worker has no `browser.i18n`. The workers
-  pass the init message's `approved_insecure_origins` to the class. A worker only knows what the
-  window or the background approved when it was created, so an approval revoked while a chat window
-  is open applies to the next window.
+- **The classes are the last line of defence.** `Ollama`, `OpenAIComp` and `OpenResponses` run
+  `checkEndpoint()` in every request method before `fetch()`. A refused endpoint returns the network-failure shape with
+  `endpoint_problem`, and an English `error` from `endpointProblemText()`, since a worker has no
+  `browser.i18n`. They take no approval list: an `approved_insecure_origins` passed by an older
+  caller, to the constructor or in a worker's `init` message, is ignored.
 
 ## Optional Permissions
 
@@ -1529,6 +1662,7 @@ any other non-API web integration — is `false`: there is no API to report anyt
 | `google_gemini_api` | input, output *(incl. thoughts)*, total, cached_input, reasoning | cache_creation, tokens_per_second |
 | `ollama_api` | input, output, total *(computed)*, tokens_per_second | cached_input, cache_creation, reasoning |
 | `openai_comp_api` | input, output, total, cached_input, reasoning *(all best effort)* | cache_creation, tokens_per_second |
+| `open_responses_api` | input, output, total, cached_input, reasoning *(as the server reports them)* | cache_creation, tokens_per_second |
 | `chatgpt_web` | — *(no extractor)* | everything |
 
 Where the data comes from, per provider:
@@ -1556,6 +1690,9 @@ Where the data comes from, per provider:
   parameter or never send `usage` — the request must still succeed and `extractUsage()` simply returns `null`.
   The usage frame is a frame with an **empty `choices` array**, so the worker reads it before its `choices`
   guard.
+- **open_responses** — as openai_responses (`extractResponsesUsage()` of the shared core): `response.usage` on
+  `response.completed`, or on a plain body. The spec requires the usage, but a server that leaves it out gives
+  `null`; extra fields (Perplexity's `cost`) are ignored.
 
 ### Wiring in the workers
 
@@ -1689,7 +1826,7 @@ the `taLog` debug output.
 
 ## Adding a New Provider
 
-1. Create `js/api/<provider>.js` with the API call logic. Use `fetchWithRetry()` (`js/api/api-retry.js`) instead of `fetch()` in `fetchResponse()`/`fetchModels()`, with a trailing `retryConfig` parameter and `is_aborted` in the exception object. A provider whose address the user types also goes through [Custom endpoint policy](#custom-endpoint-policy), and tracks its redirects like Ollama and OpenAI Comp (see [Redirects](#redirects)): `onRedirect` to `fetchWithRetry()` / `fetchDirect()`, `redirect_info` on the class, `is_redirect` in the exception object, the `endpoint_redirect` message from its worker, and its host field among the two of `ENDPOINT_INTEGRATIONS` in `pages/_lib/connection-ui.js`
+1. Create `js/api/<provider>.js` with the API call logic. Use `fetchWithRetry()` (`js/api/api-retry.js`) instead of `fetch()` in `fetchResponse()`/`fetchModels()`, with a trailing `retryConfig` parameter and `is_aborted` in the exception object. A provider whose address the user types also goes through [Custom endpoint policy](#custom-endpoint-policy), and tracks its redirects like Ollama and OpenAI Comp (see [Redirects](#redirects)): `onRedirect` to `fetchWithRetry()` / `fetchDirect()`, `redirect_info` on the class, `is_redirect` in the exception object, the `endpoint_redirect` message from its worker, and its host field among those of `ENDPOINT_INTEGRATIONS` in `pages/_lib/connection-ui.js` and of `ENDPOINT_HOST_FIELDS` in `js/mzta-managed.js` and `js/mzta-prefs-migration.js` (the `https://` upgrade of the policy and of the saved values)
 2. Create `js/workers/model-worker-<provider>.js` that imports and calls the API module
 3. Add a new `connection_type` value constant
 4. Add settings keys to `integration_options_config` in `options/mzta-options-default.js`

@@ -540,9 +540,6 @@
     "prefs_ollama_format_json": {
         "message": "Forceer JSON output"
     },
-    "prefs_insecure_origins_remove": {
-        "message": "Verwijder"
-    },
     "ai_processing": {
         "message": "Lokaal verwerken content…"
     },
@@ -648,5 +645,8 @@
     },
     "AddTags_excl_list_infoline": {
         "message": "Dit is een lijst met tags die niet aan e-mails mogen worden toegevoegd."
+    },
+    "prompt_spamfilter": {
+        "message": "Analyseer voor spam"
     }
 }

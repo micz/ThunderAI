@@ -1207,6 +1207,12 @@
     "placeholder_mail_plain_text_part": {
         "message": "メールの元のプレーンテキスト部分（HTML部分からの変換なし。ビジネスメールや自動メールに最適。ニュースレターでは空またはスタブの場合があります）"
     },
+    "placeholder_qnote_text": {
+        "message": "メールに添付された QNote メモのテキスト（メモがない場合、または ThunderAI のオプションで QNote へのアクセスが有効になっていない場合は空）"
+    },
+    "placeholder_qnote_datetime": {
+        "message": "メールに添付された QNote メモの日時（メモがない場合は空）"
+    },
     "prefs_OptionText_placeholders_use_default_value": {
         "message": "プレースホルダー：デフォルト値を使用"
     },
@@ -1320,6 +1326,69 @@
     "prefs_OptionText_openai_comp_extra_headers_info": {
         "message": "このサービスへのすべてのリクエストで送信する追加のHTTPヘッダーです。{\"x-opencode-session\": \"thunderai\"} や {\"api-key\": \"your-key\"} のように、テキスト値のJSONオブジェクトで指定します。独自のヘッダーを必要とするサービスやゲートウェイで便利です。ThunderAIが設定するヘッダー（Content-Type、およびAPIキー設定時のAuthorization）はここで上書きできません。無効なヘッダーは無視されます。"
     },
+    "prefs_Connection_type_Open_Responses_API": {
+        "message": "Open Responses API"
+    },
+    "prefsInfoDesc_open_responses": {
+        "message": "この連携を使用するには、Perplexity、OpenRouter、Ollama、LM StudioなどのOpen Responses APIを実装したサービスまたはサーバーが必要です。利用可能なサービスから1つを選択するかサーバーアドレスを入力し、その後モデルを選択してください。ローカルサーバーの場合、サーバーのCORS設定、またはThunderAIがサーバーに接続するための権限が必要になることがあります。"
+    },
+    "open_responses_api_request_failed": {
+        "message": "Open Responses APIリクエストが失敗しました"
+    },
+    "open_responses_empty_host": {
+        "message": "Open Responses APIのホストアドレスが設定されていません。オプションページで設定してください。"
+    },
+    "open_responses_empty_model": {
+        "message": "Open Responses APIのモデルが選択されていません。オプションページで選択してください。"
+    },
+    "open_responses_Models": {
+        "message": "Open Responses APIモデル"
+    },
+    "open_responses_Models_Error_fetching": {
+        "message": "Open Responses APIモデルの取得中にエラーが発生しました。モデルを手動で追加することもできます。"
+    },
+    "prefs_open_responses_AvailableServices_Info": {
+        "message": "Open Responses APIに対応しているサービスから1つを選択するか、手動で入力してください。"
+    },
+    "prefs_open_responses_API_Key": {
+        "message": "Open Responses APIキー"
+    },
+    "maybe_CORS_open_responses": {
+        "message": "ローカルサーバーでOpen Responses APIを使用するには、サーバーでCORS設定が必要な場合があります。"
+    },
+    "prefs_OptionText_open_responses_use_v1_info": {
+        "message": "チェックすると、APIコールのパスに「v1」セグメントが維持されます（例：「http://localhost:11434/v1/responses」）。"
+    },
+    "prefs_OptionText_open_responses_instructions": {
+        "message": "指示"
+    },
+    "prefs_OptionText_open_responses_instructions_Info": {
+        "message": "すべてのリクエストで \"instructions\" パラメーターとして送信されるシステムメッセージです。すべてのプロンプトに適用されるコンテキストやガイドラインをモデルに与えます。送信しない場合は空のままにしてください。"
+    },
+    "prefs_OptionText_open_responses_top_p_Info": {
+        "message": "Nucleus sampling：モデルは、累積確率がこの値に達するまでのトークンのみを考慮します。範囲は0.0から1.0です。モデルのデフォルトを使用するには空のままにしてください。"
+    },
+    "prefs_OptionText_open_responses_reasoning_effort_Info": {
+        "message": "推論モデルが回答前に考えるためにかける労力で、\"reasoning.effort\" として送信されます。対応していないサービスやモデルでは APIのデフォルト のままにしてください。Perplexityの \"max\" など、ここにない値は追加のボディデータで送信できます: {\"reasoning\": {\"effort\": \"max\"}}。"
+    },
+    "prefs_OptionText_open_responses_reasoning_summary_concise": {
+        "message": "簡潔"
+    },
+    "prefs_OptionText_open_responses_reasoning_summary_Info": {
+        "message": "モデルの推論の要約を要求します。\"reasoning.summary\" として送信され、チャットに折りたたみ可能なブロックとして表示されます。対応しているのは一部のサービスとモデルのみです。それ以外では無効のままにしてください。"
+    },
+    "prefs_OptionText_open_responses_store": {
+        "message": "応答を保存する"
+    },
+    "prefs_OptionText_open_responses_store_info": {
+        "message": "チェックすると、サービスが各応答を保存し、チャットの次のメッセージは会話全体を再送信する代わりに、その応答の続きとして送信されます（\"previous_response_id\"）。対応しているサービスでのみ使用してください。たとえばOllamaは対応していません。チェックしない場合、ThunderAIは応答を保存しないようサービスに要求します。"
+    },
+    "prefs_OptionText_open_responses_extra_body_info": {
+        "message": "すべてのAPI呼び出しで送信する追加パラメーターをJSONオブジェクトで指定します。このサービスは対応しているがThunderAIが公開していないオプション、たとえばPerplexityのウェブ検索などに便利です: {\"tools\": [{\"type\": \"web_search\"}]}。ThunderAIが設定するパラメーター（model、input、stream、instructions...）はここで上書きできません。"
+    },
+    "prefs_OptionText_chat_show_usage_data_open_responses_note": {
+        "message": "Open Responses APIの場合、利用できるかどうかはサービスによって異なります。トークン使用量をまったく報告しないサーバーもあります。"
+    },
     "prefs_extra_headers_error_name": {
         "message": "「$header_name$」は有効なヘッダー名ではありません。英字、数字、および - や _ などの文字のみを使用してください。",
         "placeholders": {
@@ -1355,6 +1424,15 @@
                 "example": "x-session"
             }
         }
+    },
+    "prefs_OptionText_openai_comp_reasoning_effort_Info": {
+        "message": "推論モデルが回答前に考えるためにかける労力で、\"reasoning_effort\" パラメーターとして送信されます。対応していないサービスやモデルでは APIのデフォルト のままにしてください。そうしないとリクエストが拒否される場合があります。\"max\" などの他の値は追加のボディデータで送信でき、こちらがこのオプションより優先されます: {\"reasoning_effort\": \"max\"}。"
+    },
+    "prefs_OptionText_openai_comp_chat_models_only": {
+        "message": "チャットモデルのみ表示"
+    },
+    "prefs_OptionText_openai_comp_chat_models_only_Info": {
+        "message": "モデル一覧を更新する際、サービスがチャットに使用できない（埋め込みモデルなど）または非推奨とマークしているモデルを除外し、\"-latest\" エイリアスを先頭に表示します。この情報がないモデルは常に表示されます。"
     },
     "prefs_OptionText_openai_comp_use_v1": {
         "message": "「v1」互換性を維持する"
@@ -1610,7 +1688,7 @@
         "message": "新しいカレンダーイベントを追加"
     },
     "prompt_get_calendar_event_full_text": {
-        "message": "以下のテキストからカレンダーイベントを生成するために必要なすべての関連詳細を抽出してください。抽出情報には以下を含めてください：\n- イベントタイトル\n- イベントの説明（メールの文脈、主要なトピック/議題、アクションアイテム、およびビデオ通話リンクやアクセス詳細を簡潔にまとめたもの）\n- 開始日時（指定されている場合はタイムゾーンを含む）\n- 終了日時（指定されている場合はタイムゾーンを含む）\n- 終日（言及されている場合）\n- 場所（言及されている場合、具体的な建物、部屋、またはオンラインのリンク）\n- 出席者\nデータはカレンダーイベントの作成に直接使用できるよう、明確かつ一貫した形式にしてください。\n相対的な時間参照がある場合、メールの日時は「{%mail_datetime%}」であることを考慮してください。この参照に基づいて開始日時を計算してください。計算された開始日時が「{%current_datetime%}」より前の場合、「{%current_datetime%}」を基準として開始日時を再計算してください。\n期間が指定されていない場合は、1時間に設定してください。\n出席者：{%author%}、{%recipients%}、{%cc_list%}。存在する場合、私のアドレス{%account_email_address%}を除外してください。\n終日イベントの場合、endDateはstartDateの翌日に設定し、時刻を「T000000」とする必要があります。\n必要な情報の1つ以上を取得できない場合は、空の文字列で応答してください。\nJSON形式のみで応答を生成してください。追加のテキストや説明は含めず、JSONのみを提供してください。使用する形式：\n{\n\"startDate\": \"YYYYMMDDTHHMMSS\",\n\"endDate\": \"YYYYMMDDTHHMMSS\",\n\"summary\": \"カレンダーイベントの概要をここに\",\n\"description\": \"アジェンダ、アクションアイテム、およびメールからの関連メモを含む詳細なイベントの説明。\",\n\"forceAllDay\": false,\n\"location\": \"場所またはURLをここに\",\n\"attendees\": [\"attendee1@example.com\", \"attendee2@example.com\", \"attendee3@example.com\"]\n}\nテキスト：「{%mail_text_body_or_selected%}」"
+        "message": "以下のテキストからカレンダーイベントを生成するために必要なすべての関連詳細を抽出してください。抽出情報には以下を含めてください：\n- イベントタイトル\n- イベントの説明（メールの文脈、主要なトピック/議題、アクションアイテム、およびビデオ通話リンクやアクセス詳細を簡潔にまとめたもの）\n- 開始日時（指定されている場合はタイムゾーンを含む）\n- 終了日時（指定されている場合はタイムゾーンを含む）\n- 終日（言及されている場合）\n- 場所（言及されている場合、具体的な建物、部屋、またはオンラインのリンク）\n- 出席者\n- カテゴリ（言及されている場合）\nデータはカレンダーイベントの作成に直接使用できるよう、明確かつ一貫した形式にしてください。\n相対的な時間参照がある場合、メールの日時は「{%mail_datetime%}」であることを考慮してください。この参照に基づいて開始日時を計算してください。計算された開始日時が「{%current_datetime%}」より前の場合、「{%current_datetime%}」を基準として開始日時を再計算してください。\n期間が指定されていない場合は、1時間に設定してください。\n出席者：{%author%}、{%recipients%}、{%cc_list%}。存在する場合、私のアドレス{%account_email_address%}を除外してください。\n利用可能なカテゴリ：{%calendar_categories%}。イベントに合うものだけを正確な名前で選んでください。該当するものがない場合は、空のリストを使用してください。\n終日イベントの場合、endDateはstartDateの翌日に設定し、時刻を「T000000」とする必要があります。\n必要な情報の1つ以上を取得できない場合は、空の文字列で応答してください。\nJSON形式のみで応答を生成してください。追加のテキストや説明は含めず、JSONのみを提供してください。使用する形式：\n{\n\"startDate\": \"YYYYMMDDTHHMMSS\",\n\"endDate\": \"YYYYMMDDTHHMMSS\",\n\"summary\": \"カレンダーイベントの概要をここに\",\n\"description\": \"アジェンダ、アクションアイテム、およびメールからの関連メモを含む詳細なイベントの説明。\",\n\"forceAllDay\": false,\n\"location\": \"場所またはURLをここに\",\n\"attendees\": [\"attendee1@example.com\", \"attendee2@example.com\", \"attendee3@example.com\"],\n\"categories\": [\"category1\", \"category2\"]\n}\nテキスト：「{%mail_text_body_or_selected%}」"
     },
     "prompt_get_calendar_event_from_clipboard": {
         "message": "クリップボードからカレンダーイベントを追加"
@@ -1770,6 +1848,36 @@
     },
     "prefs_OptionText_get_calendar_event_Sparks_wrong_version": {
         "message": "カレンダーイベントとタスク機能を使用するには、ThunderAI Sparksアドオンの更新版をインストールしてください。"
+    },
+    "prefs_OptionText_qnote_integration": {
+        "message": "QNote メモ"
+    },
+    "prefs_OptionText_qnote_integration_Info": {
+        "message": "{%qnote_text%} と {%qnote_datetime%} プレースホルダーを通じてメッセージの QNote メモを読み取ります。プロンプトがこれらを使用すると、メモのテキストが設定された AI プロバイダーに送信されます。初回は QNote が ThunderAI の許可を求めます。"
+    },
+    "prefs_OptionText_qnote_check_access": {
+        "message": "アクセスを確認"
+    },
+    "prefs_qnote_status_not_reachable": {
+        "message": "QNote がインストールされていないか、応答しません。"
+    },
+    "prefs_qnote_status_unsupported": {
+        "message": "このバージョンの QNote は他のアドオンとメモを共有できません。QNote を更新してください。"
+    },
+    "prefs_qnote_status_error": {
+        "message": "QNote から予期しない応答が返されました。"
+    },
+    "prefs_qnote_status_not_granted": {
+        "message": "ThunderAI はまだメモを読み取れません:「アクセスを確認」を押して、QNote のダイアログで応答してください。"
+    },
+    "prefs_qnote_status_denied": {
+        "message": "アクセスが拒否されました。QNote のオプションの \"Access from other add-ons\" で ThunderAI を許可してから、「アクセスを確認」を押してください。"
+    },
+    "prefs_qnote_status_granted": {
+        "message": "アクセスが許可されました: プロンプトで QNote のプレースホルダーを使用できます。"
+    },
+    "prefs_qnote_status_waiting": {
+        "message": "QNote のダイアログでの応答を待っています…"
     },
     "GetTask_PageTitle": {
         "message": "タスク設定の管理"
@@ -3911,16 +4019,8 @@
     "endpoint_error_credentials": {
         "message": "サーバーアドレスにユーザー名またはパスワードが含まれています。セキュリティのため、ThunderAIはアドレス内の認証情報を受け付けません。削除し、サーバーで必要な場合はAPIキーの欄を使用してください。"
     },
-    "endpoint_insecure_confirm": {
-        "message": "サーバー $origin$ は暗号化されていない接続（http://）を使用しています。\n\nメールの内容とAPIキーは平文のままネットワーク上を送信されるため、あなたとサーバーの間のネットワーク上の誰でもそれらを読み取ったり改ざんしたりできます。サーバーが対応している場合は、常に https:// を使用してください。\n\nそれでもこのサーバーへの暗号化されていない接続を許可しますか？",
-        "placeholders": {
-            "origin": {
-                "content": "$1"
-            }
-        }
-    },
     "endpoint_insecure_not_confirmed": {
-        "message": "$origin$ には何も送信されませんでした。このサーバーは許可されていない暗号化されていない接続（http://）を使用しています。許可するには、この接続のThunderAI設定を開いて「今すぐテスト」または「リストを更新」をクリックしてください。または https:// のアドレスを使用してください。",
+        "message": "$origin$ には何も送信されませんでした。ThunderAIでは、暗号化されていない接続（http://）はこのコンピューター上のサーバー（localhost）に対してのみ使用できます。ThunderAI設定でアドレスを https:// に変更してください。サーバーがHTTPSに対応していない場合は、TLS対応のリバースプロキシの背後に置くか、localhost経由で接続してください。",
         "placeholders": {
             "origin": {
                 "content": "$1"
@@ -3928,7 +4028,13 @@
         }
     },
     "endpoint_insecure_note": {
-        "message": "暗号化されていない接続（http://）はまだ許可されていません。許可するまで、ThunderAIはこのサーバーに何も送信しません。許可するには「今すぐテスト」または「リストを更新」をクリックするか、https:// のアドレスを使用してください。"
+        "message": "別のコンピューターへの暗号化されていない接続（http://）：ThunderAIはこのサーバーへの送信を許可しません。https:// のアドレスを使用してください。サーバーがHTTPSに対応していない場合は、TLS対応のリバースプロキシの背後に置くか、localhost経由で接続してください。"
+    },
+    "endpoint_upgraded_note": {
+        "message": "アドレスを https:// に変更しました：ThunderAIは、暗号化された接続でのみ別のコンピューターへのデータ送信を許可します。サーバーがHTTPSに対応していない場合は、TLS対応のリバースプロキシの背後に置くか、localhost経由で接続してください。"
+    },
+    "endpoint_tls_hint": {
+        "message": "サーバーがHTTPSに対応していない場合は、TLS対応のリバースプロキシの背後に置くか、localhost経由で接続してください。"
     },
     "api_error_redirect": {
         "message": "サーバーがたどることのできないリダイレクトで応答しました。設定にサーバーの最終的なアドレスを直接入力してください。"
@@ -3960,17 +4066,8 @@
             }
         }
     },
-    "prefs_insecure_origins_title": {
-        "message": "許可された暗号化されていないサーバー"
-    },
-    "prefs_insecure_origins_info": {
-        "message": "暗号化されていない接続（http://）での接続を許可したサーバーです。削除すると、次回使用時に再度確認されます。"
-    },
-    "prefs_insecure_origins_empty": {
-        "message": "なし"
-    },
-    "prefs_insecure_origins_remove": {
-        "message": "削除"
+    "placeholder_calendar_categories": {
+        "message": "既存の Thunderbird カレンダーカテゴリー（JSON 配列。Sparks が利用できない場合は []）"
     },
     "prefs_doc_title": {
         "message": "ドキュメント"

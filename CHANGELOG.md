@@ -1,9 +1,21 @@
  # ![ThunderAI icon](images/icon-32px.png "ThunderAI") ThunderAI Release Notes
 
 
-<h2>Version 5.3.0 - ??/??/2026</h2>
+<h2>Version 5.3.1 - ??/??/2026</h2>
 <ul>
+  <li>New <i>Open Responses API</i> connection, for the services that implement the open Responses API standard, such as Perplexity, OpenRouter, Ollama and LM Studio. Choose one of the available services or enter the server address. Advanced options: instructions, temperature, Top P, max output tokens, reasoning effort and summary, storing the responses, extra body data and extra headers [<a href="https://github.com/micz/ThunderAI/issues/1059">#1059</a>].</li>
+  <li><i>[OpenAI Comp API]</i> The Perplexity service preset has been removed: Perplexity no longer accepts OpenAI-compatible requests. If you use Perplexity, switch your connection type to <i>Open Responses API</i> and choose the Perplexity service; your current settings are not changed automatically [<a href="https://github.com/micz/ThunderAI/issues/1059">#1059</a>].</li>
+  <li><i>[Ollama API, OpenAI Comp API]</i> <b>Breaking change:</b> data sent to another computer now always travels over an encrypted connection. A plain <i>http://</i> address of another computer (a LAN address, <i>*.local</i>, <i>0.0.0.0</i>…) is changed to <i>https://</i>, both in the saved settings and when you type it. You can no longer allow unencrypted servers, and the policy cannot either. Plain <i>http://</i> keeps working for a server on this computer (<i>localhost</i>, <i>127.0.0.1</i>, <i>[::1]</i>). If your server does not support HTTPS, put it behind a reverse proxy with TLS (such as Caddy or nginx), or reach it through <i>localhost</i> [<a href="https://github.com/micz/ThunderAI/issues/1062">#1062</a>].</li>
+  <li>Slovak (sk) translation added, thanks to <a href="https://github.com/yachtshop-sk">YACHTSHOP.SK</a>.</li>
+  <li>Markdown library updated.</li>
   <li>...</li>
+</ul>
+<h2>Version 5.3.0 - 28/11/2026</h2>
+<ul>
+  <li>Calendar Event: the AI can choose existing Thunderbird categories for the event, and never creates new ones. The prompt asks for them with the new <i>{%calendar_categories%}</i> placeholder, which the default prompt holds; remove it to turn categories off. A calendar prompt saved by an earlier version may need <i>Reset to default</i>. It requires ThunderAI Sparks 3.2.0 or later.</li>
+  <li>QNote integration: the new <i>{%qnote_text%}</i> and <i>{%qnote_datetime%}</i> placeholders bring the QNote note of a message into a prompt. Turn on <i>QNote notes</i> in the options and allow ThunderAI in QNote's dialog; the note text is sent to the AI provider only by the prompts that use these placeholders. It needs a QNote version with access from other add-ons [<a href="https://github.com/micz/ThunderAI/issues/980">#980</a>].</li>
+  <li><i>[OpenAI Comp API]</i> Fixed the answers of Mistral's reasoning models (like <i>mistral-small</i> with a reasoning effort, <i>mistral-large-4</i> or <i>zai-glm</i>), which showed <i>[object Object]</i> or garbled text: the answer is now shown correctly and the reasoning appears in the reasoning block. The error messages are now shown in full [<a href="https://github.com/micz/ThunderAI/issues/1044">#1044</a>].</li>
+  <li><i>[OpenAI Comp API]</i> New advanced options: <i>Reasoning effort</i>, sent as the <i>reasoning_effort</i> parameter (other values can still be sent through the extra body data, which takes precedence), and <i>Show only chat models</i>, which leaves the models not usable for chat and the deprecated ones out of the model list and lists the <i>-latest</i> aliases first. The Mistral service preset turns on <i>Show only chat models</i>, without changing a value you already set [<a href="https://github.com/micz/ThunderAI/issues/1044">#1044</a>].</li>
 </ul>
 <h2>Version 5.2.0 - 08/11/2026</h2>
 <ul>

@@ -103,6 +103,7 @@
                 <span class="conntype_chatgpt_api info_specific">__MSG_prefsInfoDesc_2__</span>
                 <span class="conntype_ollama_api info_specific">__MSG_prefsInfoDesc_3__</span>
                 <span class="conntype_openai_comp_api info_specific">__MSG_prefsInfoDesc_4__</span>
+                <span class="conntype_open_responses_api info_specific">__MSG_prefsInfoDesc_open_responses__</span>
                 <span class="conntype_google_gemini_api info_specific">__MSG_prefsInfoDesc_7__</span>
                 <span class="conntype_anthropic_api info_specific">__MSG_prefsInfoDesc_8__</span>
                 <!-- Moved into the active provider's span by updateDescription(), which
@@ -242,6 +243,23 @@
             <span id="wrong_sparks_text">__MSG_prefs_OptionText_get_calendar_event_Sparks_wrong_version__</span>
             <br><a href="https://addons.thunderbird.net/it/thunderbird/addon/thunderai-sparks">__MSG_prefs_OptionText_download_now__</a>
           </div>
+
+          <!-- QNote integration [#980]: no settings page and no AI connection needed. Hidden by
+               the CSS until updateQNote() has asked QNote (getStatus, which never prompts): shown
+               when QNote answers, or while the switch is on so a missing QNote can be switched off.
+               The status and "Check access" only while the switch is on. -->
+          <div class="feature_row" id="qnote_tr">
+            <div class="feature_info">
+              <div class="feature_name">__MSG_prefs_OptionText_qnote_integration__</div>
+              <div class="feature_desc">__MSG_prefs_OptionText_qnote_integration_Info__</div>
+              <div class="feature_desc" id="qnote_status" role="status"></div>
+              <button type="button" id="btnQNoteCheckAccess" class="btn_no_border btn_small feature_manage">__MSG_prefs_OptionText_qnote_check_access__</button>
+            </div>
+            <label class="mzta_switch">
+              <input type="checkbox" id="qnote_integration" name="qnote_integration" class="option-input" />
+              <span class="track"></span>
+            </label>
+          </div>
         </div>
 
         <!-- ADVANCED OPTIONS (app-level disclosure) -->
@@ -364,6 +382,7 @@
                 <div class="mzta_adv_name">__MSG_prefs_OptionText_chat_show_usage_data__</div>
                 <div class="mzta_adv_desc">__MSG_prefs_OptionText_chat_show_usage_data_info__
                   <span id="chat_show_usage_data_openai_comp_note" style="display:none;">__MSG_prefs_OptionText_chat_show_usage_data_openai_comp_note__</span>
+                  <span id="chat_show_usage_data_open_responses_note" style="display:none;">__MSG_prefs_OptionText_chat_show_usage_data_open_responses_note__</span>
                 </div>
               </div>
               <label class="mzta_switch">
@@ -420,15 +439,6 @@
                 <input type="checkbox" id="do_debug" name="do_debug" class="option-input" />
                 <span class="track"></span>
               </label>
-            </div>
-
-            <!-- Unencrypted servers the user allowed (js/mzta-endpoint-approvals.js) -->
-            <div class="mzta_adv_row">
-              <div class="mzta_adv_info">
-                <div class="mzta_adv_name">__MSG_prefs_insecure_origins_title__</div>
-                <div class="mzta_adv_desc">__MSG_prefs_insecure_origins_info__</div>
-                <ul id="insecure_origins_list" class="mzta_insecure_origins_list"></ul>
-              </div>
             </div>
 
             <!-- Storage: the per-message data in IndexedDB (js/mzta-storage.js), managed on its own page (pages/storage/) -->

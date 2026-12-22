@@ -991,7 +991,7 @@
         "message": "Tröskel skräppost"
     },
     "spamfilter_no_reports": {
-        "message": "Inga meddelanden har ännu granskats för skräppost. Här hittar du en lista över de senaste 100 skräppostrapporter."
+        "message": "Inget meddelande har granskats för skräppost ännu. Här hittar du listan över skräppostrapporter."
     },
     "SpamReport_Title": {
         "message": "Rapporter om skräppostfilter"
@@ -1165,7 +1165,7 @@
         "message": "Citerad text i meddelandets brödtext"
     },
     "prompt_get_calendar_event_full_text": {
-        "message": "Extrahera all relevant information som krävs för att generera en kalenderhändelse från följande text. Den extraherade informationen bör innehålla:\n- Händelsetitel\n- Händelsebeskrivning (en kort sammanfattning av e-postens sammanhang, nyckelämnen/dagordning, aktionspunkter och eventuella videokonferenslänkar eller åtkomstuppgifter)\n- Startdatum och tid (inklusive tidszon, om angiven)\n- Slutdatum och tid (inklusive tidszon, om angiven)\n- Heldag (om angiven)\n- Plats (om angiven, specifik byggnad, rum eller online med länk)\n- Deltagare\nSe till att informationen är tydligt och konsekvent formaterad så att den kan användas direkt för att skapa en kalenderhändelse.\nOm det finns relativa tidsreferenser, tänk på att datum och tid för e-postmeddelandet är \"{%mail_datetime%}\". Beräkna startdatum och tid baserat på denna referens. Om det beräknade startdatumet och tiden är tidigare än \"{%current_datetime%}\", beräkna om startdatumet och tiden med \"{%current_datetime%}\" som bas.\nOm varaktigheten inte anges, sätt den till en timme.\nDessa är deltagarna: {%author%}, {%recipients%}, {%cc_list%}. Om det finns, exkludera min adress: {%account_email_address%}.\nOm händelsen är en heldagshändelse måste endDate vara en dag efter startDate med tiden inställd på \"T000000\".\nOm du inte kan få en eller flera av de obligatoriska uppgifterna, vänligen svara med en tom sträng.\nGenerera ett svar endast i JSON-format. Inkludera inte ytterligare text eller förklaringar; ange endast JSON. Här är formatet som ska användas:\n{\n\"startDate\": \"ÅÅÅÅMMDDTHHMMSS\",\n\"endDate\": \"ÅÅÅÅMMDDTHHMMSS\",\n\"summary\": \"Sammanfattning av kalenderhändelse här\",\n\"description\": \"Detaljerad händelsebeskrivning inklusive dagordning, aktionspunkter och relevanta anteckningar från e-postmeddelandet.\",\n\"forceAllDay\": false,\n\"location\": \"Plats eller URL här\",\n\"attendees\": [\"attendee1@example.com\", \"attendee2@example.com\", \"attendee3@example.com\"]\n}\nHär är texten: \"{%mail_text_body_or_selected%}\""
+        "message": "Extrahera all relevant information som krävs för att generera en kalenderhändelse från följande text. Den extraherade informationen bör innehålla:\n- Händelsetitel\n- Händelsebeskrivning (en kort sammanfattning av e-postens sammanhang, nyckelämnen/dagordning, aktionspunkter och eventuella videokonferenslänkar eller åtkomstuppgifter)\n- Startdatum och tid (inklusive tidszon, om angiven)\n- Slutdatum och tid (inklusive tidszon, om angiven)\n- Heldag (om angiven)\n- Plats (om angiven, specifik byggnad, rum eller online med länk)\n- Deltagare\n- Kategorier (om angivna)\nSe till att informationen är tydligt och konsekvent formaterad så att den kan användas direkt för att skapa en kalenderhändelse.\nOm det finns relativa tidsreferenser, tänk på att datum och tid för e-postmeddelandet är \"{%mail_datetime%}\". Beräkna startdatum och tid baserat på denna referens. Om det beräknade startdatumet och tiden är tidigare än \"{%current_datetime%}\", beräkna om startdatumet och tiden med \"{%current_datetime%}\" som bas.\nOm varaktigheten inte anges, sätt den till en timme.\nDessa är deltagarna: {%author%}, {%recipients%}, {%cc_list%}. Om det finns, exkludera min adress: {%account_email_address%}.\nDessa är de tillgängliga kategorierna: {%calendar_categories%}. Välj bara de som passar händelsen och använd deras exakta namn; om ingen passar, använd en tom lista.\nOm händelsen är en heldagshändelse måste endDate vara en dag efter startDate med tiden inställd på \"T000000\".\nOm du inte kan få en eller flera av de obligatoriska uppgifterna, vänligen svara med en tom sträng.\nGenerera ett svar endast i JSON-format. Inkludera inte ytterligare text eller förklaringar; ange endast JSON. Här är formatet som ska användas:\n{\n\"startDate\": \"ÅÅÅÅMMDDTHHMMSS\",\n\"endDate\": \"ÅÅÅÅMMDDTHHMMSS\",\n\"summary\": \"Sammanfattning av kalenderhändelse här\",\n\"description\": \"Detaljerad händelsebeskrivning inklusive dagordning, aktionspunkter och relevanta anteckningar från e-postmeddelandet.\",\n\"forceAllDay\": false,\n\"location\": \"Plats eller URL här\",\n\"attendees\": [\"attendee1@exempel.se\", \"attendee2@exempel.se\", \"attendee3@exempel.se\"],\n\"categories\": [\"category1\", \"category2\"]\n}\nHär är texten: \"{%mail_text_body_or_selected%}\""
     },
     "prompt_get_task_full_text": {
         "message": "Extrahera alla relevanta detaljer som krävs för att generera en uppgift från följande text. Den extraherade informationen bör innehålla:\n- Initialt datum och tid (inklusive tidszon, om angiven)\n- Förfallodatum och tid (inklusive tidszon, om angiven)\n- Uppgiftssammanfattning\n- Uppgiftsbeskrivning (en kort sammanfattning av e-postens sammanhang, nyckelämnen och aktionspunkter)\n- Plats (om angiven, specifik byggnad, rum eller online med länk)\nSe till att informationen är tydligt och konsekvent formaterad så att den kan användas direkt för att skapa en uppgift.\nOm det finns relativa tidsreferenser, tänk på att datum och tid för e-postmeddelandet är \"{%mail_datetime%}\". Beräkna startdatum och tid baserat på denna referens. Om det beräknade startdatumet och tiden är tidigare än \"{%current_datetime%}\", beräkna om startdatumet och tiden med \"{%current_datetime%}\" som bas.\nOm du inte kan få en eller flera av de obligatoriska uppgifterna, vänligen svara med en tom sträng.\nGenerera ett svar endast i JSON-format. Inkludera inte ytterligare text eller förklaringar; ange endast JSON. Här är formatet som ska användas:\n{\n\"initialDate\": \"ÅÅÅÅMMDDTHHMMSS\",\n\"dueDate\": \"ÅÅÅÅMMDDTHHMMSS\",\n\"summary\": \"Uppgiftssammanfattning här\",\n\"description\": \"Detaljerad uppgiftsbeskrivning inklusive aktionspunkter och relevanta anteckningar från e-postmeddelandet.\",\n\"location\": \"Plats eller URL här\"\n}\nOm det inte finns någon information om datumen, ta bort dem.\nHär är texten: \"{%selected_text%}\""
@@ -1919,7 +1919,7 @@
         }
     },
     "customPrompts_search_placeholder": {
-        "message": "Sök efter namn eller ID"
+        "message": "Sök efter namn, ID eller text…"
     },
     "customPrompts_filter_active": {
         "message": "Filtrerad: $SHOWN$ av $TOTAL$",
@@ -2520,5 +2520,1361 @@
     },
     "apiwebchat_usage_session_total": {
         "message": "Totalt session"
+    },
+    "prefs_OptionText_anthropic_top_p_Info": {
+        "message": "Nucleus sampling: modellen tar endast hänsyn till de tokens vars kumulativa sannolikhet når detta värde. Ranges från 0,0 till 1. 0. Lämna tom för att använda modellens standard. Antropic rekommenderar att antingen Temperatur eller Topp P, men inte båda. Nyare Claude- modeller accepterar inte alls inställningen och använd istället inställningen Anffort: när en av dem är markerad är fältet inaktiverat och dess värde inte skickas."
+    },
+    "prefs_OptionText_anthropic_top_k_Info": {
+        "message": "Bara ta prov från de översta K- alternativen för varje efterföljande token, ta bort svar med låg sannolikhet med lång svans. Lämna tomt för att använda standardmodellen. Nyare Claude- modeller accepterar inte alls inställningen och använd istället inställningen för ansträngning: när en av dem är markerad inaktiveras fältet och dess värde inte skickas."
+    },
+    "prefs_OptionText_anthropic_stop_sequences": {
+        "message": "Stoppa sekvenser"
+    },
+    "prefs_OptionText_anthropic_stop_sequences_Info": {
+        "message": "Anpassade textsekvenser som gör att modellen slutar generera. Skriv in en sekvens per rad; tomma rader ignoreras. Lämna tomma för att inaktivera. Inställningen accepteras av alla Claude- modeller."
+    },
+    "anthropic_warn_thinking_budget_min": {
+        "message": "Den utökade resonemangsbudgeten måste vara minst $MIN$ tokens. Det aktuella värdet kommer inte att skickas och utökat tänkande kommer inte att begäras.",
+        "placeholders": {
+            "min": {
+                "content": "$1"
+            }
+        }
+    },
+    "anthropic_warn_thinking_budget_max": {
+        "message": "Den utökade resonemangsbudgeten måste vara lägre än Max Tokens ($MAX$). Det aktuella värdet kommer inte att skickas och utökat tänkande kommer inte att begäras.",
+        "placeholders": {
+            "max": {
+                "content": "$1"
+            }
+        }
+    },
+    "prefs_level_off": {
+        "message": "Stäng av"
+    },
+    "prefs_level_none": {
+        "message": "Inget"
+    },
+    "prefs_level_on": {
+        "message": "På"
+    },
+    "prefs_OptionText_chatgpt_max_output_tokens_Info": {
+        "message": "En övre gräns på antalet token modellen kan generera för ett svar, inklusive resonemanget token på resonemang modeller. Det lägsta accepterade värdet är 16. Lämna det tomt eller 0 för att låta API avgöra."
+    },
+    "prefs_OptionText_chatgpt_verbosity": {
+        "message": "Detaljnivå"
+    },
+    "prefs_OptionText_chatgpt_verbosity_Info": {
+        "message": "Hur länge och detaljerat svaret ska vara, utan att ändra prompten. Endast familjen gpt-5 stöder det: med någon annan modell är detta fält inaktiverat och dess värde skickas inte."
+    },
+    "prefs_OptionText_chatgpt_text_format": {
+        "message": "Utdataformat"
+    },
+    "prefs_OptionText_chatgpt_text_format_Info": {
+        "message": "Tvinga modellen att svara med giltig JSON. \"JSON objekt\" garanterar bara att svaret är giltigt JSON, så prompten måste fortfarande beskriva strukturen du vill, medan \"JSON schema\" också gör svaret följa schemat nedan. Observera att detta ändrar svaret som visas i chattfönstret till rå JSON."
+    },
+    "prefs_OptionText_chatgpt_text_format_json_object": {
+        "message": "JSON-objekt"
+    },
+    "prefs_OptionText_chatgpt_text_format_json_schema": {
+        "message": "JSON schema"
+    },
+    "prefs_OptionText_chatgpt_text_format_schema_name": {
+        "message": "Namn enligt JSON-schema"
+    },
+    "prefs_OptionText_chatgpt_text_format_schema_name_Info": {
+        "message": "Ett namn för schemat nedan, som API:et kräver. Använd bara bokstäver, siffror, understreck och streck. Utdataformatet skickas inte alls när det är tomt."
+    },
+    "prefs_OptionText_chatgpt_text_format_schema": {
+        "message": "JSON schema"
+    },
+    "prefs_OptionText_chatgpt_text_format_schema_Info": {
+        "message": "Svaret på JSON Schema måste följa som ett JSON-objekt. Används endast när utdataformatet ovan är satt till \"JSON schema\". Ett ogiltigt värde ignoreras, och utdataformatet skickas inte."
+    },
+    "prefs_OptionText_chatgpt_top_p_Info": {
+        "message": "Nucleus sampling: modellen tar endast hänsyn till de tokens vars kumulativa sannolikhet når detta värde. Ranger från 0,0 till 1,0. Lämna tomt för att använda modellens standard. OpenAI rekommenderar att antingen Temperatur eller Topp P, men inte båda. Motiveringsmodeller accepterar inte inställningen: när en av dem är markerad är fältet inaktiverat och dess värde inte skickas."
+    },
+    "prefs_OptionText_chatgpt_truncation": {
+        "message": "Trunkering"
+    },
+    "prefs_OptionText_chatgpt_truncation_Info": {
+        "message": "Vad man ska göra när en konversation växer förbi modellens sammanhangsfönster. \"Auto\" släpper meddelanden från mitten av konversationen för att få det att passa, medan \"Inaktiverad\" gör att begäran misslyckas med ett fel istället."
+    },
+    "prefs_OptionText_chatgpt_truncation_auto": {
+        "message": "Automatiskt"
+    },
+    "prefs_OptionText_chatgpt_truncation_disabled": {
+        "message": "Inaktiverad"
+    },
+    "prefs_OptionText_chatgpt_prompt_cache_key": {
+        "message": "Promptcachenyckel"
+    },
+    "prefs_OptionText_chatgpt_prompt_cache_key_Info": {
+        "message": "Begäran om att dela samma nyckel kan återanvända OpenAI:s promptcache, vilket sänker kostnaden och latensen för upprepade samtal. Varje sträng du väljer fungerar: använd samma sträng över alla förfrågningar som börjar med samma text."
+    },
+    "prefs_OptionText_chatgpt_service_tier": {
+        "message": "Tjänstenivå"
+    },
+    "prefs_OptionText_chatgpt_service_tier_Info": {
+        "message": "Vilken bearbetningsnivå som ska användas för begäran. \"Flex\" och \"prioritet\" är endast tillgängliga på vissa planer och modeller, och API:et faller tillbaka till standardnivån när den valda inte kan användas."
+    },
+    "prefs_OptionText_chatgpt_service_tier_auto": {
+        "message": "Automatiskt"
+    },
+    "prefs_OptionText_chatgpt_service_tier_default": {
+        "message": "Förval"
+    },
+    "prefs_OptionText_chatgpt_service_tier_flex": {
+        "message": "Flex"
+    },
+    "prefs_OptionText_chatgpt_service_tier_priority": {
+        "message": "Prioriterat område"
+    },
+    "prefs_OptionText_chatgpt_safety_identifier": {
+        "message": "Säkerhetsbeteckning"
+    },
+    "prefs_OptionText_chatgpt_safety_identifier_Info": {
+        "message": "En stabil identifierare för slutanvändaren, som hjälper OpenAI att upptäcka missbruk som kommer från en enda användare. Använd inte en e- postadress eller någon annan personlig data: hash it, eller använd någon annan sträng som förblir densamma över alla dina önskemål. Det ersätter parametern deprecated \"användare \"."
+    },
+    "prefs_OptionText_chatgpt_include_encrypted_reasoning": {
+        "message": "Inkludera krypterade resonemang"
+    },
+    "prefs_OptionText_chatgpt_include_encrypted_reasoning_Info": {
+        "message": "Be API:et att returnera modellens resonemang i krypterad form, så att det kan återanvändas över förfrågningar utan att lagras av OpenAI. Endast meningsfullt när \"Använd lagring\" ovan är avstängd, och endast på resonemangsmodeller."
+    },
+    "chatgpt_note_sampling_unsupported": {
+        "message": "Den valda modellen accepterar inte den här inställningen och ignorerar det här fältet. Använd istället inställningen Rimlig ansträngning. Värdet behålls om du byter tillbaka till en annan modell."
+    },
+    "chatgpt_note_reasoning_unsupported": {
+        "message": "Den valda modellen har inget resonemangsstöd, så inställningen skickas inte. Värdet behålls om du byter tillbaka till en resonemangsmodell."
+    },
+    "chatgpt_note_verbosity_unsupported": {
+        "message": "Den valda modellen stöder inte inställningen Verbosity, så den skickas inte. Värdet behålls om du byter tillbaka till en modell som stöder den."
+    },
+    "prefs_ollama_think_default": {
+        "message": "Modellens standardvärde"
+    },
+    "ollama_note_thinking_unsupported": {
+        "message": "Den valda modellen rapporterar inte stöd för tänkande, så den här inställningen ignoreras."
+    },
+    "ollama_num_ctx_max_info": {
+        "message": "Denna modell stöder upp till $MAX$ kontexttoken.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "131072"
+            }
+        }
+    },
+    "prefs_Ollama_API_Key": {
+        "message": "Ollama API-nyckel"
+    },
+    "prefs_Ollama_API_Key_Info": {
+        "message": "Behövs endast för värdbaserade API:et på ollama.com, eller för en server som är självvärd bakom en proxy som kräver behörighetskontroll. Lämna tomt för en vanlig lokal Ollama-installation."
+    },
+    "prefs_ollama_keep_alive": {
+        "message": "Behåll modellen laddad"
+    },
+    "prefs_ollama_keep_alive_Info": {
+        "message": "Hur länge Ollama håller modellen i minnet efter en förfrågan: en varaktighet som 5m eller 30m, -1 för att hålla den laddad på obestämd tid, eller 0 för att omedelbart lossa den. Lämna tom för att använda serverns standard (5 minuter). Att höja den är användbart vid automatisk taggning, spamfiltret eller auto-summarisera kör på inkommande brev, eftersom modellen annars skulle laddas om för varje meddelande."
+    },
+    "Ollama_System_Prompt": {
+        "message": "Systemprompt"
+    },
+    "Ollama_System_Prompt_Info": {
+        "message": "Skickas som ett systemmeddelande i början av varje konversation, för att ge modellen en roll eller stående instruktioner."
+    },
+    "prefs_OptionText_ollama_extra_options": {
+        "message": "Extra alternativ"
+    },
+    "prefs_OptionText_ollama_extra_options_info": {
+        "message": "Ytterligare parametrar att skicka i Ollamas 'options'-objekt som ett JSON-objekt. Användbart för alternativ som ThunderAI inte visar, till exempel {\"top_p\": 0.9, \"seed\": 42} eller {\"num_predict\": 512}. Parametrar som ThunderAI hanterar (antal kontexttoken, temperatur) kan inte åsidosättas här. Ogiltiga värden ignoreras."
+    },
+    "prefs_api_max_output_tokens": {
+        "message": "Max utmatningspolletter"
+    },
+    "prefs_api_top_p": {
+        "message": "Topp P"
+    },
+    "prefs_api_top_k": {
+        "message": "Topp K"
+    },
+    "prefs_google_gemini_max_output_tokens_Info": {
+        "message": "Det maximala antalet token som kan genereras i svaret. Lämna det tomt eller vid 0 för att låta modellen bestämma."
+    },
+    "prefs_google_gemini_top_p_Info": {
+        "message": "Nucleus sampling: modellen tar endast hänsyn till de tokens vars kumulativa sannolikhet når detta värde. Det accepterade intervallet och standardvärdet varierar beroende på modellen. Lämna det tomt för att undvika att ställa in parametern i API-anropet."
+    },
+    "prefs_google_gemini_top_k_Info": {
+        "message": "Bara ta prov från de översta K- alternativen för varje efterföljande token, ta bort svar på lång svans med låg sannolikhet. Alla modeller stöder inte denna parameter. Låt den vara tom för att undvika att ställa in parametern i API-anropet."
+    },
+    "prefs_google_gemini_extra_body_Info": {
+        "message": "Ytterligare parametrar att skicka med varje API-anrop, som ett JSON-objekt. Användbart för alternativ som Gemini API stöder, men ThunderAI avslöjar inte, som {\"safetySettings\": []} eller {\"generationConfig\": {\"seed\": 42}. Nycklarna inuti \"generationConfig\" slås samman till de ThunderAI bygger. Parametrarna som hanteras av ThunderAI (innehåll, systeminstruktion, tänkande, temperatur, max utmatningspolletter, topp P, topp K) kan inte överskridas här. Ett ogiltigt värde ignoreras."
+    },
+    "prefs_OptionText_summarize_force_lang": {
+        "message": "Tvinga sammanfattningsspråk"
+    },
+    "prefs_OptionText_summarize_force_lang_Info": {
+        "message": "Om markerad, skrivs sammanfattningen alltid på det valda språket, oberoende av e- postspråket. Sammanfattningarna som redan genererats uppdateras inte: använd \"Uppdatera sammanfattning\" för att generera dem igen."
+    },
+    "prefs_OptionText_summarize_lang_Info": {
+        "message": "Språk i sammanfattningen. Låt det vara tomt att använda standardspråket som anges i ThunderAI- alternativen. Om båda är tomma, tvingas inget språk."
+    },
+    "prompt_summarize_force_lang": {
+        "message": "Sammanfattningen ska skrivas i"
+    },
+    "summarize_info_additional_statements": {
+        "message": "Detta uttalande kommer att läggas till i slutet av prompten:"
+    },
+    "prefs_OpenAIComp_AddManually": {
+        "message": "Lägg till manuellt"
+    },
+    "prefs_OpenAIComp_ClearList": {
+        "message": "Rensa lista"
+    },
+    "prompt_calendar_reminder_format": {
+        "message": "Förutom de fält som beskrivs ovan, lägg till i JSON-objektet ett fält \"reminderMinutes\", som måste ha ett av dessa tre värden: ett heltal, antalet minuter innan händelsen börjar där påminnelsen måste ställas in, enligt påminnelsereglerna som anges i denna prompt; noll, om påminnelseregler ges men ingen av dem gäller; strängen \"default\", om inga påminnelseregler ges alls."
+    },
+    "prompt_task_reminder_format": {
+        "message": "Förutom de fält som beskrivs ovan, lägg till i JSON objektet ett fält \"reminderMinutes\", som måste ha ett av dessa tre värden: ett heltal, antalet minuter före aktiviteten förfallodatum (eller före dess ursprungliga datum, om det inte finns något förfallodatum) vid vilken påminnelsen måste ställas in, enligt påminnelsereglerna som anges i denna prompt; noll, om påminnelse regler ges men ingen av dem gäller; strängen \"default\", om inga påminnelse regler ges alls."
+    },
+    "prompt_reminder_rules_intro": {
+        "message": "Påminnelseregler:"
+    },
+    "prefs_OptionText_reminder_enabled": {
+        "message": "Låt AI ställa in en påminnelse"
+    },
+    "prefs_OptionText_calendar_reminder_enabled_Info": {
+        "message": "Om markerad, uppmanas AI att ställa in en påminnelse, i förhållande till händelsens start, efter påminnelsereglerna. Reglerna kan skrivas i fältet nedan eller direkt i huvudprompten: i båda fallen måste alternativet markeras. Om ingen regel gäller, skapas händelsen utan påminnelse. Om inga regler skrivs, varken nedan eller i huvudprompten, gäller Thunderbirds förvalda påminnelseinställningar. Om inte markerad, gäller alltid Thunderbirds förvalda påminnelseinställningar."
+    },
+    "prefs_OptionText_task_reminder_enabled_Info": {
+        "message": "Om markerad, ombeds AI att ställa in en påminnelse, i förhållande till aktivitetens förfallodatum (eller till dess ursprungliga datum, om det inte finns något förfallodatum), efter påminnelsereglerna. Reglerna kan skrivas i fältet nedan eller direkt i huvudprompten: i båda fallen måste alternativet markeras. Om ingen regel gäller, skapas aktiviteten utan påminnelse. Om inga regler skrivs, varken nedan eller i huvudprompten, gäller Thunderbirds förvalda påminnelseinställningar. Om inte markerad, gäller Thunderbirds förvalda påminnelseinställningar alltid."
+    },
+    "prefs_OptionText_reminder_rules_title": {
+        "message": "Påminnelseregler"
+    },
+    "prefs_OptionText_reminder_rules_Info": {
+        "message": "Skriv reglerna i naturligt språk. Fältet är valfritt: om det är tomt, tas reglerna från huvudprompten ovan."
+    },
+    "prefs_OptionText_calendar_reminder_rules_example": {
+        "message": "Exempel: \"Om händelsen är på morgonen i byggnad A eller B, ställa in påminnelsen 45 minuter innan. Om det är på eftermiddagen, 15 minuter innan. Annars, ingen påminnelse.\""
+    },
+    "prefs_OptionText_task_reminder_rules_example": {
+        "message": "Exempel: \"Om uppgiften handlar om en betalning, ange påminnelsen en dag före förfallodagen. Om det handlar om en rapport, två timmar före. Annars, ingen påminnelse.\""
+    },
+    "reminder_prompt_warning": {
+        "message": "Huvudprompten innehåller \"reminderMinutes\", men \"Låt AI ställa in en påminnelse\" kontrolleras inte: påminnelseinstruktionerna i huvudprompten ignoreras, och Thunderbirds standardpåminnelse gäller, tills alternativet är markerat."
+    },
+    "prefs_OptionText_batch_max_concurrency": {
+        "message": "E-postmeddelanden som behandlas parallellt"
+    },
+    "prefs_OptionText_batch_max_concurrency_Info": {
+        "message": "Maximalt antal e-postmeddelanden behandlas samtidigt när flera e-postmeddelanden hanteras tillsammans, till exempel när nya e-postmeddelanden anländer eller flera e-postmeddelanden väljs. Varje e-post går igenom sina funktioner (spamfilter, lägga till taggar, sammanfatta, översätta) en efter den andra, så detta är också det maximala antalet AI-förfrågningar skickas på en gång. Högre värden är snabbare, men kan träffa hastighetsgränserna för din AI leverantör eller överbelasta en lokal modell som Ollama."
+    },
+    "prefs_OptionText_add_tags_max_messages_Info": {
+        "message": "Det maximala antalet markerade brev som kan taggas på en gång från den sammanhangsberoende menyn. Användbart med AI- leverantörer som har en daglig begäran kvot. Automatisk taggning av inkommande meddelanden är inte begränsad. Ställ in till 0 för ingen gräns."
+    },
+    "prompt_add_tags_force_existing": {
+        "message": "Välj taggarna ENDAST från listan med befintliga taggar som separeras från kommatecknen, och använd dem exakt som de är skrivna, och uppfinna inte nya."
+    },
+    "apiwebchat_retrying": {
+        "message": "Servern är inte tillgänglig ($REASON$), försöker igen i $SECONDS$ s (försök $ATTEMPT$ $MAX$)",
+        "placeholders": {
+            "reason": {
+                "content": "$1",
+                "example": "HTTP 503"
+            },
+            "seconds": {
+                "content": "$2",
+                "example": "2"
+            },
+            "attempt": {
+                "content": "$3",
+                "example": "1"
+            },
+            "max": {
+                "content": "$4",
+                "example": "3"
+            }
+        }
+    },
+    "apiwebchat_retrying_rate_limit": {
+        "message": "Prisgräns nått, försöker igen i $SECONDS$ s (försök $ATTEMPT$ av $MAX$)",
+        "placeholders": {
+            "seconds": {
+                "content": "$1",
+                "example": "10"
+            },
+            "attempt": {
+                "content": "$2",
+                "example": "2"
+            },
+            "max": {
+                "content": "$3",
+                "example": "5"
+            }
+        }
+    },
+    "apiwebchat_retry_reason_network": {
+        "message": "nätverksfel"
+    },
+    "apiwebchat_retry_reason_timeout": {
+        "message": "Tidsgräns"
+    },
+    "apiwebchat_request_cancelled": {
+        "message": "Begäran inställd."
+    },
+    "batch_stopped_rate_limit": {
+        "message": "E-postbehandling stoppas efter $COUNT$ meddelanden: AI leverantörens prisgräns eller kvot överskreds. Försök igen senare.",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "batch_stopped_retry_after": {
+        "message": "E-postbehandling stoppas efter $COUNT$ meddelanden: AI-leverantören accepterar inte förfrågningar och ber att försöka igen i $WAIT$.",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            },
+            "wait": {
+                "content": "$2"
+            }
+        }
+    },
+    "api_retry_after_hint": {
+        "message": "AI-leverantören ber att försöka igen i $WAIT$.",
+        "placeholders": {
+            "wait": {
+                "content": "$1"
+            }
+        }
+    },
+    "add_tags_too_many_messages": {
+        "message": "Du valde $SELECTED$ meddelanden, men som mest $MAX$ kan märkas på en gång. Välj färre meddelanden.",
+        "placeholders": {
+            "selected": {
+                "content": "$1"
+            },
+            "max": {
+                "content": "$2"
+            }
+        }
+    },
+    "SpamFilter_block_addresses_title": {
+        "message": "Fältlista för e- postadress"
+    },
+    "SpamFilter_block_addresses_infoline": {
+        "message": "E-post från dessa adresser eller domäner kommer alltid att rapporteras som spam, utan att skicka dem till AI. När skräppostfiltret körs automatiskt, flyttas de till skräpmappen."
+    },
+    "SpamFilter_address_lists_precedence": {
+        "message": "Om en avsändare finns i båda listorna, vinner mer specifika poster (en full adress slår en domän); om båda posterna är lika specifika, vinner hoppa över listan. Båda listorna kontrolleras innan adressböckerna."
+    },
+    "spamfilter_block_addresses_explanation": {
+        "message": "Avsändaren är i e-postadressen antispam block lista."
+    },
+    "customPrompts_autosave_info": {
+        "message": "Varje förändring sparas omedelbart."
+    },
+    "customPrompts_import_saved_now": {
+        "message": "De importerade samtalen sparas omedelbart."
+    },
+    "customPrompts_import_completed_saved": {
+        "message": "Anpassade samtal importerade och sparade!"
+    },
+    "customPrompts_save_error": {
+        "message": "Fel när uppmaningarna skulle sparas:"
+    },
+    "customPrompts_view_detail": {
+        "message": "Närmare uppgifter"
+    },
+    "customPrompts_view_table": {
+        "message": "Källa:"
+    },
+    "customPrompts_view_switch": {
+        "message": "Visa"
+    },
+    "customPrompts_new_prompt": {
+        "message": "+ Ny fråga"
+    },
+    "customPrompts_badge_system": {
+        "message": "Systemet"
+    },
+    "customPrompts_badge_personal": {
+        "message": "Personligt"
+    },
+    "customPrompts_badge_readonly": {
+        "message": "Skrivskyddad"
+    },
+    "customPrompts_system_tooltip": {
+        "message": "Systemprompt, skrivskyddad"
+    },
+    "customPrompts_system_banner": {
+        "message": "Systemprompt: dess text kan inte ändras. Duplicera den för att skapa din egen version."
+    },
+    "customPrompts_org_banner": {
+        "message": "Organisationsprompt: det hanteras av din organisations inställningspolicy och kan inte ändras. Duplicera det för att skapa din egen version."
+    },
+    "customPrompts_btnDuplicate": {
+        "message": "Dubbla"
+    },
+    "customPrompts_btnDuplicateEdit": {
+        "message": "Duplicera och redigera"
+    },
+    "customPrompts_btnSavePrompt": {
+        "message": "Spara"
+    },
+    "customPrompts_btnExport": {
+        "message": "Exportera"
+    },
+    "customPrompts_btnOpen": {
+        "message": "Öppna"
+    },
+    "customPrompts_more_actions": {
+        "message": "Fler åtgärder"
+    },
+    "customPrompts_col_prompt": {
+        "message": "Snabbt"
+    },
+    "customPrompts_col_text": {
+        "message": "Texten"
+    },
+    "customPrompts_col_menu": {
+        "message": "Menyn"
+    },
+    "customPrompts_col_options": {
+        "message": "Inställningar"
+    },
+    "customPrompts_col_actions": {
+        "message": "Åtgärder"
+    },
+    "customPrompts_label_text": {
+        "message": "Snabbtext"
+    },
+    "customPrompts_label_options": {
+        "message": "Inställningar"
+    },
+    "customPrompts_label_connection": {
+        "message": "Anslutning"
+    },
+    "customPrompts_chip_need_selected": {
+        "message": "Urval"
+    },
+    "customPrompts_chip_need_signature": {
+        "message": "Namnteckning"
+    },
+    "customPrompts_chip_need_custom_text": {
+        "message": "Extra text"
+    },
+    "customPrompts_chip_define_response_lang": {
+        "message": "Språk"
+    },
+    "customPrompts_chip_use_diff_viewer": {
+        "message": "Jämför"
+    },
+    "customPrompts_flag_fixed_suffix": {
+        "message": "fast av prompten"
+    },
+    "customPrompts_new_prompt_title": {
+        "message": "Ny uppmaning"
+    },
+    "customPrompts_no_selection": {
+        "message": "Välj en fråga från listan, eller skapa en ny."
+    },
+    "customPrompts_dirty_confirm": {
+        "message": "Prompten du redigerar har ändringar som inte har tillämpats. Vad vill du göra?"
+    },
+    "customPrompts_dirty_apply": {
+        "message": "Verkställ ändringar"
+    },
+    "customPrompts_dirty_discard": {
+        "message": "Kassera ändringar"
+    },
+    "customPrompts_error_id": {
+        "message": "ID krävs, kan inte innehålla utrymmen och måste vara unik."
+    },
+    "customPrompts_error_required": {
+        "message": "Namn och snabbtext krävs."
+    },
+    "AccountSelector_managed_note": {
+        "message": "Kontona är valda av organisationens inställningspolicy och kan inte ändras här."
+    },
+    "AccountSelector_managed_none": {
+        "message": "Din organisations inställningspolicy begränsar denna funktion till konton som inte finns i den här profilen, så den körs inte automatiskt på något konto."
+    },
+    "prefs_OptionText_calendar_no_selection_save_missing_placeholder": {
+        "message": "Alternativet att inte fråga efter markerad text är aktiverat, så prompten måste innehålla platshållaren {%mail_text_body_or_selected%} eller {%mail_html_body_or_selected%}. Lägg till en av dem i prompten eller återställ den till standardvärdet."
+    },
+    "prefs_OptionText_calendar_no_selection_policy_missing_placeholder": {
+        "message": "Alternativet att inte fråga efter markerad text är aktiverat, så prompten måste innehålla platshållaren {%mail_text_body_or_selected%} eller {%mail_html_body_or_selected%}. Lägg till en av dem i prompten eller återställ den till standardvärdet."
+    },
+    "managed_banner": {
+        "message": "Vissa inställningar hanteras av din organisation och kan inte ändras."
+    },
+    "managed_banner_org": {
+        "message": "Vissa inställningar hanteras av $ORG$ och kan inte ändras.",
+        "placeholders": {
+            "org": {
+                "content": "$1",
+                "example": "ACME Corp"
+            }
+        }
+    },
+    "managed_marker": {
+        "message": "Hanterad"
+    },
+    "managed_marker_org": {
+        "message": "Hanteras av $ORG$",
+        "placeholders": {
+            "org": {
+                "content": "$1",
+                "example": "ACME Corp"
+            }
+        }
+    },
+    "managed_marker_tooltip": {
+        "message": "Inställningen är inställd på din organisations inställningspolicy och kan inte ändras här."
+    },
+    "managed_prompt_text_tooltip": {
+        "message": "Den här snabbtexten ställs in av organisationens inställningspolicy och kan inte ändras här. Du kan fortfarande välja och kopiera den."
+    },
+    "managed_restriction_tooltip": {
+        "message": "Denna åtgärd är inaktiverad av organisationens inställningspolicy."
+    },
+    "managed_restriction_prompts": {
+        "message": "Snabbhantering inaktiveras av organisationens inställningspolicy. Prompt kan inte skapas, kopieras, importeras eller exporteras, och dina egna befintliga prompter är läsbara och är inte tillgängliga i menyerna."
+    },
+    "customPrompts_policy_inert_note": {
+        "message": "Läs endast och inte tillgänglig i menyerna: organisationens inställningspolicy inaktiverar snabbhantering. Din fråga tas inte bort."
+    },
+    "managed_restriction_default_prompts": {
+        "message": "De inbyggda samtalen är inaktiverade av organisationens inställningspolicy. De listas fortfarande här, men de är inte tillgängliga i menyerna."
+    },
+    "customPrompts_policy_default_inert_note": {
+        "message": "Inte tillgänglig i menyerna: din organisations inställningspolicy inaktiverar de inbyggda samtalen."
+    },
+    "menu_order_badge_policy_inactive": {
+        "message": "Handikappad av politiken"
+    },
+    "menu_order_badge_shadowed": {
+        "message": "Inaktiverad: dubblett- id"
+    },
+    "managed_restriction_wizard": {
+        "message": "Inställningsguiden inaktiveras av organisationens inställningspolicy. Din AI-anslutning konfigureras centralt."
+    },
+    "managed_restriction_wizard_title": {
+        "message": "Inställningsguide inte tillgänglig"
+    },
+    "customPrompts_org_badge": {
+        "message": "Organisationen"
+    },
+    "customPrompts_org_shadowing_note": {
+        "message": "En av dina prompter använder samma ID och är inaktiverad medan denna organisation prompt är aktiv."
+    },
+    "customPrompts_shadowed_note": {
+        "message": "Inaktiverad: en organisationsprompt använder samma ID. Din prompt sparas och kommer att fungera igen om organisationen prompt tas bort."
+    },
+    "menu_order_badge_org": {
+        "message": "Organisationen"
+    },
+    "connTest_managed_api_key": {
+        "message": "API-nyckeln ställs in av din organisation och kan inte testas härifrån"
+    },
+    "chatgpt_win_retrying": {
+        "message": "Försöker igen…"
+    },
+    "chatgpt_composer_click_to_continue": {
+        "message": "Kunde inte hitta brevrutan ChattGPT. Klicka inne i den för att fortsätta."
+    },
+    "customPrompts_error_name_percent": {
+        "message": "Namnet kan inte innehålla tecknet%."
+    },
+    "apiwebchat_unknown_connection": {
+        "message": "Okänd anslutningstyp \"$TYPE$\": det här chattfönstret kan inte skicka något. Öppna ThunderAI-inställningarna och välj en AI-leverantör.",
+        "placeholders": {
+            "type": {
+                "content": "$1",
+                "example": "foo_api"
+            }
+        }
+    },
+    "customDataPH_save_error": {
+        "message": "Fel när egna dataplatshållare skulle sparas:"
+    },
+    "menu_order_save_error": {
+        "message": "Fel när menyordningen skulle sparas:"
+    },
+    "feature_permission_missing": {
+        "message": "\"$FEATURE$\" kan inte fungera: Thunderbird har inte beviljat ThunderAI den behörighet den behöver. För att bevilja den, öppna ThunderAI-inställningarna och stäng av och på igen.",
+        "placeholders": {
+            "feature": {
+                "content": "$1",
+                "example": "Add tags to emails"
+            }
+        }
+    },
+    "feature_permission_missing_managed": {
+        "message": "\"$FEATURE$\" är aktiverat av din organisation, men Thunderbird har inte beviljat ThunderAI den behörighet den behöver, så det kan inte fungera. Kontakta din administratör.",
+        "placeholders": {
+            "feature": {
+                "content": "$1",
+                "example": "Automatic Spam Filter"
+            }
+        }
+    },
+    "feature_permission_denied": {
+        "message": "Thunderbird gav inte tillstånd \"$FEATURE$\" behov, så alternativet stannar av.",
+        "placeholders": {
+            "feature": {
+                "content": "$1",
+                "example": "Add tags to emails"
+            }
+        }
+    },
+    "feature_permission_error": {
+        "message": "Fel vid begäran om behörighet för \"$FEATURE$\" - behov. Försök igen.",
+        "placeholders": {
+            "feature": {
+                "content": "$1",
+                "example": "Add tags to emails"
+            }
+        }
+    },
+    "spamfilter_addressbook_permission_missing": {
+        "message": "spamfiltret kontrollerade inte adressböckerna, eftersom Thunderbird inte har gett ThunderAI tillgång till dem; meddelandena analyserades ändå. För att bevilja det, slå av \"$FEATURE$\" och på igen i inställningarna spamfilter.",
+        "placeholders": {
+            "feature": {
+                "content": "$1",
+                "example": "Skip address books addresses"
+            }
+        }
+    },
+    "prefs_OptionText_chatgpt_web_model_extended_check": {
+        "message": "Utökad modellkontroll"
+    },
+    "prefs_OptionText_chatgpt_web_model_extended_check_info": {
+        "message": "Om markerad, öppnar ThunderAI kort menyn ChatGPT- modell för att läsa vilken modell som är vald innan du skickar prompten. Endast kända modeller verifieras (för närvarande gpt-6 och gpt-6- tänkande). Kontrollen kan sluta fungera när ChatGPT ändrar sin sida."
+    },
+    "customPrompts_form_label_ID_rules_prompt": {
+        "message": "Måste vara unikt, smått och utan mellanslag, och kan inte börja med prompt_"
+    },
+    "customPrompts_insert_at_cursor": {
+        "message": "Infoga vid markörens position"
+    },
+    "chatgpt_win_insert_at_cursor": {
+        "message": "Infoga vid markören"
+    },
+    "customPrompts_error_id_reserved": {
+        "message": "ID:t kan inte starta med prompt_: det är reserverat för inbyggda prompts."
+    },
+    "error_stream_idle_timeout": {
+        "message": "Servern slutade svara: ingen data mottogs för $SECONDS$ sekunder",
+        "placeholders": {
+            "seconds": {
+                "content": "$1",
+                "example": "120"
+            }
+        }
+    },
+    "prefs_OptionText_api_stream_idle_timeout": {
+        "message": "Tidsgräns för API-flöde som är inaktivt (ms)"
+    },
+    "prefs_OptionText_api_stream_idle_timeout_Info": {
+        "message": "Tid i millisekunder utan data, när svaret väl har börjat, innan begäran ges upp med ett fel. Motiveringsmodeller och långsamma lokala modeller kan förbli tysta under en lång tid medan de fortfarande fungerar: öka det om deras svar är avskurna. Detta gäller endast API- baserade anslutningar, inte ChatGPT webbgränssnitt."
+    },
+    "connTest_ok_redirect": {
+        "message": "Ansluten — $API$ nåbar, men servern omdirigeras till $TO$: ange den adressen direkt. Vissa omdirigerar släppa innehållet i förfrågningar, och sedan chatten fungerar inte.",
+        "placeholders": {
+            "api": {
+                "content": "$1",
+                "example": "Ollama API"
+            },
+            "to": {
+                "content": "$2",
+                "example": "http://localhost:11434/v2"
+            }
+        }
+    },
+    "endpoint_error_invalid": {
+        "message": "Serveradressen är inte giltig. Skriv in hela adressen, till exempel http://localhost:11434 eller https://api.example.com."
+    },
+    "endpoint_error_scheme": {
+        "message": "Serveradressen måste börja med http:// eller https://."
+    },
+    "endpoint_error_credentials": {
+        "message": "Serveradressen innehåller ett användarnamn eller lösenord. För din säkerhet accepterar inte ThunderAI dem i adressen: ta bort dem, och använd API-nyckelfältet om servern behöver en."
+    },
+    "endpoint_insecure_not_confirmed": {
+        "message": "Ingenting skickades till $origin$: ThunderAI tillåter att använda en okrypterad anslutning (http://) endast för en server på den här datorn (lokalt värddator). Ändra adressen i ThunderAI-inställningarna till https://. Om servern inte stöder HTTPS, lägg den bakom en omvänd proxy med TLS, eller nå den via localhost.",
+        "placeholders": {
+            "origin": {
+                "content": "$1"
+            }
+        }
+    },
+    "endpoint_insecure_note": {
+        "message": "Okrypterad anslutning (http://) till en annan dator: ThunderAI tillåter inte att något skickas till servern. Använd en adress som börjar med https://. Om servern saknar HTTPS kan du använda en omvänd proxy med TLS eller ansluta via localhost."
+    },
+    "api_error_redirect": {
+        "message": "Servern svarade med en omdirigering som inte kunde följas: skriv in serverns slutliga adress direkt i inställningarna."
+    },
+    "endpoint_redirect_note": {
+        "message": "Denna server omdirigerar förfrågningar till $to$. ThunderAI följer omdirigeringen, men det är bättre att ange den adressen direkt.",
+        "placeholders": {
+            "to": {
+                "content": "$1"
+            }
+        }
+    },
+    "endpoint_redirect_note_unverified": {
+        "message": "Denna server omdirigerar förfrågningar till $to$. Ange den adressen direkt: vissa omdirigerar släppa innehållet i förfrågningar, och sedan chatten fungerar inte.",
+        "placeholders": {
+            "to": {
+                "content": "$1"
+            }
+        }
+    },
+    "endpoint_redirect_failed_note": {
+        "message": "Servern svarar med en omdirigering som inte kan följas: förfrågningarna misslyckas tills du anger serverns slutliga adress."
+    },
+    "endpoint_redirect_failed_note_to": {
+        "message": "Denna server omdirigerar förfrågningar till $to$, och de misslyckas efter omdirigering (det kan släppa deras innehåll): ange den adressen istället.",
+        "placeholders": {
+            "to": {
+                "content": "$1"
+            }
+        }
+    },
+    "prompt_json_error_missing": {
+        "message": "Prompten måste innehålla JSON svarsformatet, inneslutet i lockigt hängslen: denna funktion läser AI svaret som ett JSON objekt."
+    },
+    "prompt_json_error_invalid": {
+        "message": "Svarsformatet JSON i prompten är inte giltigt:"
+    },
+    "ai_processing_unclassified_field": {
+        "message": "Ett oklassificerat leverantör innehåll fält blockerad bearbetning. Uppdatera ThunderAI innan försök."
+    },
+    "ai_processing_busy": {
+        "message": "En begäran behandlas redan. Vänta tills den är klar. Det ytterligare meddelandet skickades inte."
+    },
+    "ai_processing": {
+        "message": "Behandling av innehåll lokalt…"
+    },
+    "ai_processing_chunks": {
+        "message": "Bearbetar innehåll… del $CURRENT$ av $TOTAL$",
+        "placeholders": {
+            "current": {
+                "content": "$1"
+            },
+            "total": {
+                "content": "$2"
+            }
+        }
+    },
+    "ai_processing_unavailable": {
+        "message": "ThunderAI Sekretess är aktiverat men inte tillgängligt. Ingenting skickades av den här åtgärden. Aktivera eller installera om ThunderAI Sekretess, eller stäng av \"Använd ThunderAI Sekretess\" i ThunderAI: s avancerade alternativ om du inte längre vill använda det."
+    },
+    "ai_processing_incompatible": {
+        "message": "Innehållsprocessorn använder ett inkompatibelt API. Uppdatera ThunderAI och dess följeslagare tillsammans. Ingenting skickades av den här operationen."
+    },
+    "ai_processing_session_expired": {
+        "message": "Behandlingssessionen är inte tillgänglig. Stäng den här chatten och starta ThunderAI-prompten igen."
+    },
+    "ai_processing_failed": {
+        "message": "Innehållsbehandling misslyckades. Operationen blockerades."
+    },
+    "ai_processing_timeout": {
+        "message": "Innehållsprocessorn har gått ut. Operationen var blockerad."
+    },
+    "ai_processing_cancelled": {
+        "message": "Innehållsbehandling inställd."
+    },
+    "ai_processing_invalid_result": {
+        "message": "Processorn returnerade ett ogiltigt resultat. Operationen blockerades."
+    },
+    "ai_processing_invalid_sender": {
+        "message": "Innehållsbehandling är begränsad till betrodda utökningskontexter."
+    },
+    "ai_processing_chatgpt_web_unsupported": {
+        "message": "ThunderAI Sekretess fungerar inte med ChatGPT Web, så denna fråga skickades inte. Använd en API-anslutning, eller stäng av \"Använd ThunderAI Sekretess\" i ThunderAI avancerade alternativ."
+    },
+    "ai_processing_setting_locked": {
+        "message": "Den här inställningen sköts av din organisation."
+    },
+    "prefs_OptionText_ai_processing_enabled": {
+        "message": "Använd ThunderAI Sekretess"
+    },
+    "prefs_OptionText_ai_processing_enabled_info": {
+        "message": "Personuppgifter maskeras lokalt av ThunderAI Privacy add-on innan det skickas till AI- leverantören, och återställs i svaret. Det kan aktiveras när den lokala modellen laddas ner. Medan detta är på, AI-förfrågningar blockeras om ThunderAI Sekretess inte är tillgänglig. Ändringar gäller för nya chattar och kommandon."
+    },
+    "prefs_OptionText_ai_processing_Privacy_not_present": {
+        "message": "För att dölja personuppgifter innan det skickas till AI-leverantören, installera ThunderAI Privacy add-on."
+    },
+    "prefs_OptionText_ai_processing_Privacy_wrong_version": {
+        "message": "Den installerade ThunderAI Sekretesstillägg är inte kompatibel med denna version av ThunderAI. Uppdatera ThunderAI Sekretess."
+    },
+    "prefs_OptionText_ai_processing_download_now": {
+        "message": "Hämta ThunderAI Sekretess nu!"
+    },
+    "prefs_OptionText_ai_processing_model_missing": {
+        "message": "Ladda ner den lokala modellen innan du slår på den."
+    },
+    "prefs_OptionText_ai_processing_model_downloading": {
+        "message": "Laddar ner den lokala modellen... $PERCENT$%",
+        "placeholders": {
+            "percent": {
+                "content": "$1",
+                "example": "42"
+            }
+        }
+    },
+    "prefs_OptionText_ai_processing_download_model": {
+        "message": "Ladda ner modellen"
+    },
+    "prefs_OptionText_ai_processing_open_settings": {
+        "message": "Öppna ThunderAI Sekretessinställningar"
+    },
+    "apiwebchat_privacy_active": {
+        "message": "ThunderAI Privacy är på: personuppgifter maskeras innan de skickas till AI-leverantören."
+    },
+    "prefs_OptionText_openai_comp_extra_headers_info": {
+        "message": "Ytterligare HTTP-huvuden att skicka med varje begäran till tjänsten som ett JSON-objekt med textvärden, till exempel {\"x-opencode-session\": \"thunderai\"} eller {\"api-key\": \"your-key\"}. Användbart för tjänster och gateways som kräver egna huvuden. Huvuden som ThunderAI anger (Content-Type och Authorization när en API-nyckel är inställd) kan inte åsidosättas här. Ogiltiga huvuden ignoreras."
+    },
+    "prefs_extra_headers_error_name": {
+        "message": "\"$header_name$\" är inte ett giltigt rubriknamn: använd endast bokstäver, siffror och tecken som - eller _.",
+        "placeholders": {
+            "header_name": {
+                "content": "$1",
+                "example": "my header"
+            }
+        }
+    },
+    "prefs_extra_headers_error_forbidden": {
+        "message": "Rubriken \"$header_name$\" kan inte ställas in av ett tillägg: Thunderbird ignorerar det.",
+        "placeholders": {
+            "header_name": {
+                "content": "$1",
+                "example": "Host"
+            }
+        }
+    },
+    "prefs_extra_headers_error_not_string": {
+        "message": "Värdet på rubriken \"$header_name$\" måste vara text, bifogad i dubbla citationstecken.",
+        "placeholders": {
+            "header_name": {
+                "content": "$1",
+                "example": "x-retry-count"
+            }
+        }
+    },
+    "prefs_extra_headers_error_value": {
+        "message": "Värdet på rubriken \"$header_name$\" får inte innehålla radbrytningar.",
+        "placeholders": {
+            "header_name": {
+                "content": "$1",
+                "example": "x-session"
+            }
+        }
+    },
+    "prefs_api_extra_headers": {
+        "message": "Extra rubriker"
+    },
+    "AddTags_account_settings_title": {
+        "message": "Inställningar för enstaka konton"
+    },
+    "AddTags_account_settings_infoline": {
+        "message": "Välj ett konto för att ge det sina egna inställningar. För meddelandena på det kontot används de istället för de globala inställningarna."
+    },
+    "AddTags_account_settings_infoline2": {
+        "message": "Varje alternativ följer den globala inställningen, som visas till höger, tills du aktiverar växeln bredvid dess namn. Då kan du ange ett värde för kontot."
+    },
+    "AddTags_account_settings_uselist_info": {
+        "message": "Används endast av den automatiska taggningen, som alternativet ovan."
+    },
+    "AddTags_account_settings_prompt_title": {
+        "message": "Snabbt för det här kontot"
+    },
+    "AddTags_account_settings_placeholder": {
+        "message": "Ingen prompt för detta konto, den globala prompt kommer att användas."
+    },
+    "AddTags_account_settings_copy_prompt": {
+        "message": "Kopiera den globala uppmaningen"
+    },
+    "AddTags_account_settings_remove": {
+        "message": "Återställ till de globala inställningarna"
+    },
+    "AddTags_account_settings_custom_suffix": {
+        "message": "(egna inställningar)"
+    },
+    "AddTags_account_settings_discard_confirm": {
+        "message": "Inställningarna för det markerade kontot har ändringar som inte sparats. Vill du kasta dem?"
+    },
+    "AddTags_account_settings_override": {
+        "message": "Använd ett annat värde för kontot"
+    },
+    "AddTags_account_settings_global": {
+        "message": "Globalt: $VALUE$",
+        "placeholders": {
+            "value": {
+                "content": "$1",
+                "example": "5"
+            }
+        }
+    },
+    "AddTags_account_settings_global_none": {
+        "message": "inget"
+    },
+    "managed_restriction_add_tags_account_settings": {
+        "message": "Inställningarna för enskilda konton inaktiveras av organisationens inställningspolicy. Varje konto använder inställningarna ovan."
+    },
+    "releaseNotes_one_change": {
+        "message": "1 förändring"
+    },
+    "releaseNotes_n_changes": {
+        "message": "$COUNT$ ändringar",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "12"
+            }
+        }
+    },
+    "releaseNotes_in_development": {
+        "message": "I utveckling"
+    },
+    "prefs_shortcut_change_link": {
+        "message": "Lär dig att ändra genvägen"
+    },
+    "storage_migration_in_progress": {
+        "message": "ThunderAI flyttar de sparade skräppostrapporterna, sammanfattningarna och översättningarna till ett nytt lagringsutrymme. Öppna den här sidan på ett ögonblick för att se dem igen."
+    },
+    "storage_migration_failed": {
+        "message": "De skräppostrapporter, sammanfattningar och översättningar som sparats av den tidigare versionen kunde inte flyttas till den nya lagringen. ThunderAI kommer att försöka igen vid nästa start."
+    },
+    "prefs_storage_manage_button": {
+        "message": "Hantera sparad data…"
+    },
+    "storage_page_title": {
+        "message": "Sparade uppgifter"
+    },
+    "storage_page_info": {
+        "message": "De spamrapporter, sammanfattningar och översättningar ThunderAI sparat för dina meddelanden, de regler som rensar upp dem automatiskt, och verktygen för att ta bort dem."
+    },
+    "storage_overview_title": {
+        "message": "Översikt"
+    },
+    "storage_refresh": {
+        "message": "Uppdatera"
+    },
+    "storage_col_type": {
+        "message": "Typ"
+    },
+    "storage_col_entries": {
+        "message": "Inlägg"
+    },
+    "storage_col_errors": {
+        "message": "Med ett fel"
+    },
+    "storage_col_size": {
+        "message": "Beräknad storlek"
+    },
+    "storage_col_oldest": {
+        "message": "Den äldsta posten"
+    },
+    "storage_col_newest": {
+        "message": "Nyaste post"
+    },
+    "storage_col_saved": {
+        "message": "Sparad på"
+    },
+    "storage_col_status": {
+        "message": "Status"
+    },
+    "storage_col_language": {
+        "message": "Språk"
+    },
+    "storage_col_actions": {
+        "message": "Åtgärder"
+    },
+    "storage_total": {
+        "message": "Totalt"
+    },
+    "storage_type_summary": {
+        "message": "Sammanfattning"
+    },
+    "storage_type_translation": {
+        "message": "Översättningar"
+    },
+    "storage_type_spam": {
+        "message": "Spamrapporter"
+    },
+    "storage_count_item": {
+        "message": "$TYPE$: $COUNT$",
+        "placeholders": {
+            "type": {
+                "content": "$1"
+            },
+            "count": {
+                "content": "$2"
+            }
+        }
+    },
+    "storage_disk_note": {
+        "message": "Det diskutrymme som faktiskt används är ungefär dubbelt så stort som den uppskattade storleken: varje post sparas också i en hållbar kopia, från vilken data byggs om om Thunderbird raderar databasen."
+    },
+    "storage_last_cleanup": {
+        "message": "Senaste automatiska rengöring: $DATE$, poster bort: $REMOVED$.",
+        "placeholders": {
+            "date": {
+                "content": "$1"
+            },
+            "removed": {
+                "content": "$2"
+            }
+        }
+    },
+    "storage_last_cleanup_never": {
+        "message": "Sista automatiska saneringen: aldrig."
+    },
+    "storage_rules_title": {
+        "message": "Bestämmelser om kvarhållande"
+    },
+    "storage_rules_info": {
+        "message": "Städningen raderar, för varje typ, först posterna med ett fel som är äldre än deras maximala ålder, sedan posterna äldre än den maximala åldern, sedan de äldsta posterna utöver det maximala antalet."
+    },
+    "storage_rule_max_age": {
+        "message": "Högsta ålder (dagar)"
+    },
+    "storage_rule_max_entries": {
+        "message": "Maximalt antal poster"
+    },
+    "storage_rule_error_max_age": {
+        "message": "Högsta ålder för poster med ett fel (dagar)"
+    },
+    "storage_rule_zero_hint": {
+        "message": "0 = ingen gräns"
+    },
+    "storage_cleanup_auto": {
+        "message": "Automatisk rengöring"
+    },
+    "storage_cleanup_auto_info": {
+        "message": "Gäller automatiskt: vid uppstart om den sista upprensningen är mer än 24 timmar gammal, annars 2 timmar efter uppstart, sedan var 24:e timme."
+    },
+    "storage_rules_invalid": {
+        "message": "Varje gräns måste vara ett heltal, 0 eller mer."
+    },
+    "storage_rules_saved": {
+        "message": "Regler sparade."
+    },
+    "storage_rules_save_confirm": {
+        "message": "Med dessa regler kommer nästa automatiska rengöring ta bort $COUNT$ sparade poster ($DETAIL$). Spara dem ändå?",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            },
+            "detail": {
+                "content": "$2"
+            }
+        }
+    },
+    "storage_restore_defaults": {
+        "message": "Återställa förvalda värden"
+    },
+    "storage_preview": {
+        "message": "Förhandsgranskning"
+    },
+    "storage_preview_result": {
+        "message": "Dessa regler skulle radera nu: $DETAIL$.",
+        "placeholders": {
+            "detail": {
+                "content": "$1"
+            }
+        }
+    },
+    "storage_apply_now": {
+        "message": "Tillämpa regler nu"
+    },
+    "storage_apply_confirm": {
+        "message": "Tillämpa sparade regler nu? Posterna de täcker tas bort. Åtgärden kan inte ångras."
+    },
+    "storage_actions_title": {
+        "message": "Ta bort sparad data"
+    },
+    "storage_delete_summary": {
+        "message": "Ta bort alla sammanfattningar"
+    },
+    "storage_delete_translation": {
+        "message": "Ta bort alla översättningar"
+    },
+    "storage_delete_spam": {
+        "message": "Ta bort alla skräppostrapporter"
+    },
+    "storage_delete_summary_confirm": {
+        "message": "Ta bort alla sparade sammanfattningar? Åtgärden kan inte ångras."
+    },
+    "storage_delete_translation_confirm": {
+        "message": "Ta bort alla sparade översättningar? Åtgärden kan inte ångras."
+    },
+    "storage_delete_spam_confirm": {
+        "message": "Ta bort alla sparade skräppostrapporter? Åtgärden kan inte ångras."
+    },
+    "storage_delete_errors": {
+        "message": "Ta bort posterna med ett fel"
+    },
+    "storage_delete_errors_confirm": {
+        "message": "Ta bort varje sparad post som innehåller ett fel? Åtgärden kan inte ångras."
+    },
+    "storage_delete_older_label": {
+        "message": "Uppgifter äldre än (dagar):"
+    },
+    "storage_delete_older": {
+        "message": "Ta bort"
+    },
+    "storage_delete_older_confirm": {
+        "message": "Ta bort varje sparad post som är äldre än $DAYS$ dagar? Denna åtgärd kan inte ångras.",
+        "placeholders": {
+            "days": {
+                "content": "$1"
+            }
+        }
+    },
+    "storage_days_invalid": {
+        "message": "Ange ett antal dagar, 1 eller mer."
+    },
+    "storage_removed_result": {
+        "message": "Poster borttagna: $DETAIL$.",
+        "placeholders": {
+            "detail": {
+                "content": "$1"
+            }
+        }
+    },
+    "storage_action_error": {
+        "message": "Åtgärden misslyckades: $ERROR$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "storage_action_error_partial": {
+        "message": "Åtgärden slutade med ett fel efter att ha tagit bort $DETAIL$: $ERROR$",
+        "placeholders": {
+            "detail": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            }
+        }
+    },
+    "storage_realign": {
+        "message": "Anpassa med den hållbara kopian"
+    },
+    "storage_realign_info": {
+        "message": "Återställer poster som saknas i databasen och tar bort de som tagits bort från den hållbara kopian. Användbar om översikten inte matchar vad du förväntar dig."
+    },
+    "storage_realign_confirm": {
+        "message": "Anpassa databasen med den hållbara kopian av sparad data?"
+    },
+    "storage_realign_done": {
+        "message": "Omvandling: $DETAIL$.",
+        "placeholders": {
+            "detail": {
+                "content": "$1"
+            }
+        }
+    },
+    "storage_realign_item": {
+        "message": "$TYPE$ $RESTORED$ återställda, $REMOVED$ borttagna",
+        "placeholders": {
+            "type": {
+                "content": "$1"
+            },
+            "restored": {
+                "content": "$2"
+            },
+            "removed": {
+                "content": "$3"
+            }
+        }
+    },
+    "storage_no_answer": {
+        "message": "inget svar från ThunderAI"
+    },
+    "storage_entries_title": {
+        "message": "Sparade poster"
+    },
+    "storage_no_entries": {
+        "message": "Inga sparade poster."
+    },
+    "storage_status_ok": {
+        "message": "Okej."
+    },
+    "storage_status_error": {
+        "message": "Fel"
+    },
+    "storage_open_message": {
+        "message": "Öppna"
+    },
+    "storage_delete_entry": {
+        "message": "Ta bort"
+    },
+    "storage_delete_entry_confirm": {
+        "message": "Ta bort den sparade posten? Åtgärden kan inte ångras."
+    },
+    "storage_entry_deleted": {
+        "message": "Posten utgår."
+    },
+    "storage_message_not_found": {
+        "message": "Originalmeddelandet hittades inte: det kan ha tagits bort, eller finnas i en katalog som inte är synkroniserad eller indexerad."
+    },
+    "storage_orphans_title": {
+        "message": "Poster utan meddelande"
+    },
+    "storage_orphans_info": {
+        "message": "Visar meddelandet för varje sparad post, för att hitta poster vars brev inte längre finns och för att fylla i ämnet, avsändaren och datum för posterna som saknar dem. Med många poster kan det ta lång tid. Du kan stoppa det när som helst."
+    },
+    "storage_orphans_confirm": {
+        "message": "Sökningen slår upp varje meddelande, ett i taget: med många sparade poster kan det ta lång tid. Starta det?"
+    },
+    "storage_orphans_start": {
+        "message": "Starta sökningen"
+    },
+    "storage_orphans_stop": {
+        "message": "Sluta"
+    },
+    "storage_orphans_progress": {
+        "message": "$DONE$ av $TOTAL$ meddelanden kontrollerade",
+        "placeholders": {
+            "done": {
+                "content": "$1"
+            },
+            "total": {
+                "content": "$2"
+            }
+        }
+    },
+    "storage_orphans_stopped": {
+        "message": "Sökningen slutade."
+    },
+    "storage_orphans_found": {
+        "message": "$COUNT$ poster vars meddelande inte hittades.",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "storage_orphans_filled": {
+        "message": "$COUNT$ poster avslutade med ämnet, avsändare och datum för deras meddelande.",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "storage_orphans_note": {
+        "message": "Denna lista är indikativ: brev från mappar som inte är synkroniserade eller inte indexerade kan felaktigt visas som saknas."
+    },
+    "storage_orphans_delete": {
+        "message": "Ta bort dessa poster"
+    },
+    "storage_orphans_delete_confirm": {
+        "message": "Ta bort $COUNT$ poster vars meddelande inte hittades? Denna åtgärd kan inte ångras.",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "storage_save_failed": {
+        "message": "Detta resultat kunde inte sparas: $ERROR$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "spamfilter_report_previous": {
+        "message": "Föregående"
+    },
+    "spamfilter_report_next": {
+        "message": "Nästa"
+    },
+    "spamfilter_report_page_label": {
+        "message": "$FROM$–$TO$ av $TOTAL$",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "total": {
+                "content": "$3"
+            }
+        }
+    },
+    "spamfilter_report_newest_info": {
+        "message": "De 20 senaste rapporterna."
+    },
+    "spamfilter_report_manage_link": {
+        "message": "Se alla sparade rapporter"
+    },
+    "placeholder_qnote_text": {
+        "message": "Text på QNote-noten som bifogas e-postmeddelandet (tom om det inte finns någon, eller om QNote-åtkomst inte är aktiverad i ThunderAI-alternativ)"
+    },
+    "placeholder_qnote_datetime": {
+        "message": "Datum och tid för den QNote-not som bifogas posten (tom om det inte finns någon)"
+    },
+    "prefs_OptionText_qnote_integration": {
+        "message": "QNote-anteckningar"
+    },
+    "prefs_OptionText_qnote_integration_Info": {
+        "message": "Läs meddelandets QNote-anteckning via platshållarna {%qnote_text%} och {%qnote_datetime%}. När en prompt använder dem skickas anteckningstexten till den konfigurerade AI-leverantören. Första gången ber QNote dig att tillåta ThunderAI."
+    },
+    "prefs_OptionText_qnote_check_access": {
+        "message": "Kontrollera åtkomst"
+    },
+    "prefs_qnote_status_not_reachable": {
+        "message": "QNote är inte installerat eller går inte att nå."
+    },
+    "prefs_qnote_status_unsupported": {
+        "message": "Denna QNote-version kan inte dela sina anteckningar med andra tillägg. Uppdatera QNote."
+    },
+    "prefs_qnote_status_error": {
+        "message": "QNote gav ett oväntat svar."
+    },
+    "prefs_qnote_status_not_granted": {
+        "message": "ThunderAI kan ännu inte läsa anteckningarna: tryck på \"Check access\" och svara i QNotes dialogruta."
+    },
+    "prefs_qnote_status_denied": {
+        "message": "Åtkomst nekades. Tillåt ThunderAI i QNote alternativ, under \"Tillgång från andra tillägg\", tryck sedan på \"Check access\"."
+    },
+    "prefs_qnote_status_granted": {
+        "message": "Åtkomst beviljad: Prompter kan använda QNotes platshållare."
+    },
+    "prefs_qnote_status_waiting": {
+        "message": "Väntar på ditt svar i QNotes dialogruta…"
+    },
+    "placeholder_calendar_categories": {
+        "message": "Befintliga kalenderkategorier för Thunderbird (JSON- array; [] när Sparks inte är tillgänglig)"
+    },
+    "prefs_OptionText_openai_comp_reasoning_effort_Info": {
+        "message": "Hur mycket ansträngning en resonemangsmodell lägger ner på att tänka innan du svarar, skickas som parametern \"reasoning_effort\". Lämna det på API-standard för tjänster och modeller som inte stöder det, eller så kan de avvisa begäran. Andra värden, som \"max\", kan skickas via extra kroppsdata, som har företräde framför det här alternativet: {\"reasoning_effort\": \"max\"}."
+    },
+    "prefs_OptionText_openai_comp_chat_models_only": {
+        "message": "Visa endast chattmodeller"
+    },
+    "prefs_OptionText_openai_comp_chat_models_only_Info": {
+        "message": "När du uppdaterar modelllistan, utelämnar du modellerna som inte kan användas för chatt (som inbäddade modeller) eller som borttagna, och lista de \"-senaste\" aliasen först. Modeller utan denna information är alltid listade."
+    },
+    "endpoint_upgraded_note": {
+        "message": "Adressen ändrades till https://: ThunderAI gör det möjligt att skicka data till en annan dator endast via en krypterad anslutning. Om servern inte stöder HTTPS, lägg den bakom en omvänd proxy med TLS, eller nå den via localhost."
+    },
+    "endpoint_tls_hint": {
+        "message": "Om servern inte stöder HTTPS, lägg den bakom en omvänd proxy med TLS, eller nå den via localhost."
     }
 }

@@ -41,7 +41,7 @@ import {
     createProviderWorker,
     ProcessingWorker
 } from '../js/mzta-processing-worker.js';
-import { resolveEndpointAccess } from '../js/mzta-endpoint-approvals.js';
+import { resolveEndpointAccess } from '../js/mzta-endpoint-access.js';
 import { saveEndpointRedirect } from '../js/mzta-endpoint-redirects.js';
 import {
     isCredentialHeader,
@@ -125,6 +125,7 @@ const worker_path_map = {
     google_gemini: '../js/workers/model-worker-google_gemini.js',
     ollama: '../js/workers/model-worker-ollama.js',
     openai_comp: '../js/workers/model-worker-openai_comp.js',
+    open_responses: '../js/workers/model-worker-open_responses.js',
     anthropic: '../js/workers/model-worker-anthropic.js',
 };
 
@@ -196,14 +197,14 @@ if (worker) {
             }
         }
 
-        // A custom endpoint is checked before anything is sent to it [#1000]. This window
-        // is in front of the user, so an unencrypted remote server not yet confirmed is
-        // asked about here; refused, the window stays inert: no init, no ready message.
+        // A custom endpoint is checked before anything is sent to it [#1000, #1062]: an
+        // unusable address, or plain http:// to another machine, is refused and the window
+        // stays inert: no init, no ready message. Nothing is ever asked.
         // An empty host is left to the background's own check, which says so.
-        let endpointAccess = { ok: true, approvedOrigins: [] };
+        let endpointAccess = { ok: true };
         const endpointHost = prefs_api[`${integration_prefix}_host`];
-        if ((integration === 'ollama' || integration === 'openai_comp') && (endpointHost ?? '').trim() !== '') {
-            endpointAccess = await resolveEndpointAccess(endpointHost, { ask: true });
+        if (Object.prototype.hasOwnProperty.call(options_config, 'host') && (endpointHost ?? '').trim() !== '') {
+            endpointAccess = resolveEndpointAccess(endpointHost);
         }
 
         let i18nStrings = {};
@@ -229,6 +230,7 @@ if (worker) {
             case 'google_gemini': llmName = "Google Gemini"; break;
             case 'ollama': llmName = "Ollama Local"; break;
             case 'openai_comp': llmName = prefs_api.openai_comp_chat_name || "OpenAI Comp"; break;
+            case 'open_responses': llmName = prefs_api.open_responses_chat_name || "Open Responses"; break;
             case 'anthropic': llmName = "Claude"; break;
         }
         messagesArea.setLLMName(llmName);
@@ -248,6 +250,7 @@ if (worker) {
             google_gemini: "Google Gemini API",
             ollama: "Ollama API",
             openai_comp: "OpenAI Compatible API",
+            open_responses: "Open Responses API",
             anthropic: "Claude API"
         };
 
@@ -298,7 +301,6 @@ if (worker) {
             // still extracts and debug-logs the usage, but emits nothing.
             chat_show_usage_data: show_usage,
             api_stream_idle_timeout: prefs_api.api_stream_idle_timeout,
-            approved_insecure_origins: endpointAccess.ok ? endpointAccess.approvedOrigins : [],
         };
 
         for (const key in options_config) {
@@ -349,6 +351,18 @@ if (worker) {
             ],
             openai_comp: [
                 { key: 'temperature', labelKey: 'prefs_api_temperature', type: 'string' },
+                { key: 'reasoning_effort', labelKey: 'prefs_OptionText_chatgpt_reasoning_effort', type: 'string' },
+                { key: 'extra_body', labelKey: 'prefs_api_extra_body', type: 'string' },
+                { key: 'extra_headers', labelKey: 'prefs_api_extra_headers', type: 'headers' }
+            ],
+            open_responses: [
+                { key: 'store', labelKey: 'prefs_OptionText_open_responses_store', type: 'boolean' },
+                { key: 'instructions', labelKey: 'prefs_OptionText_open_responses_instructions', type: 'string' },
+                { key: 'temperature', labelKey: 'prefs_api_temperature', type: 'string' },
+                { key: 'top_p', labelKey: 'prefs_api_top_p', type: 'string' },
+                { key: 'max_output_tokens', labelKey: 'prefs_api_max_output_tokens', type: 'number_gt_zero' },
+                { key: 'reasoning_effort', labelKey: 'prefs_OptionText_chatgpt_reasoning_effort', type: 'string' },
+                { key: 'reasoning_summary', labelKey: 'prefs_OptionText_chatgpt_reasoning_summary', type: 'string' },
                 { key: 'extra_body', labelKey: 'prefs_api_extra_body', type: 'string' },
                 { key: 'extra_headers', labelKey: 'prefs_api_extra_headers', type: 'headers' }
             ],

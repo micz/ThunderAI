@@ -99,6 +99,7 @@ one did (each file says so).
 | `dom/webchat/webchat-21-endpoint-redirect` | spec 04 "Redirects" (an Ollama API window: the `endpoint_redirect` message of the worker saved into `_endpoint_redirects` under its host, with the origin of the destination; the same outcome again writes nothing; a failed redirect saved as failed; a success with no redirect removing the entry; nothing shown in the transcript) |
 | `dom/webchat/webchat-22-processing` | spec 09 (ThunderAI Privacy active in the API chat: the prepared prompts, the busy-message notice, the answers buffered and restored; see "Companion processing" below) |
 | `dom/webchat/webchat-23-extra-headers-notice` | spec 01 "Component structure" (an OpenAI Comp API window: the extra headers in the startup notice as a section, the label alone then one indented `name: value` line per header sent; a dropped header not listed, no raw JSON; the value of a credential-like header hidden; a value holding markup shown as text) |
+| `dom/webchat/webchat-24-open-responses` | spec 01 "Web Workers", "Component structure" (an Open Responses window on an allowed local server: its worker, the open_responses_* fields and the approved origin in the init message, the API chip and its tint, the startup notice with instructions, store and extra headers, the ready command), spec 04 "Open Responses" (the worker's error string) |
 | `webchat/99-harness-known-issues` | the known-issue shape (level 1) |
 
 ## The fake Worker

@@ -26,19 +26,24 @@ import { GoogleGemini } from './api/google_gemini.js';
 import { Anthropic } from './api/anthropic.js';
 import { Ollama } from './api/ollama.js';
 import { OpenAIComp } from './api/openai_comp.js';
+import { OpenResponses } from './api/open_responses.js';
 import { prepareOriginURL } from './mzta-utils.js';
 import { MANAGED_SECRET_MARKER } from './mzta-managed.js';
+import { resolveEndpointAccess } from './mzta-endpoint-access.js';
 import {
-    endpointProblemMessage,
-    resolveEndpointAccess
-} from './mzta-endpoint-approvals.js';
-import { parseEndpoint } from './mzta-endpoint-policy.js';
+    isLoopbackHost,
+    parseEndpoint
+} from './mzta-endpoint-policy.js';
 import {
     redirectTarget,
     saveEndpointRedirect
 } from './mzta-endpoint-redirects.js';
 
 const CONN_TEST_TIMEOUT_MS = 10000;
+
+// The limit of a test that is a real generation (Open Responses): a local server may have
+// to load the model before it answers.
+const CONN_TEST_GENERATION_TIMEOUT_MS = 60000;
 
 function _val(id) {
   const el = document.getElementById(id);
@@ -49,7 +54,7 @@ function _val(id) {
 // current form fields (each callback gets the field-id prefix: '' on the options page and
 // in the wizard, e.g. 'summarize_' on the feature pages), its display-name i18n key, the id
 // of its API key field without the prefix (if any), the id of its host field for a custom
-// endpoint (checked by js/mzta-endpoint-approvals.js), and how to obtain the needed host
+// endpoint (checked by js/mzta-endpoint-access.js), and how to obtain the needed host
 // permission. chatgpt_web is intentionally absent (no testable endpoint).
 const TESTABLE = {
   chatgpt_api: {
@@ -80,10 +85,9 @@ const TESTABLE = {
     nameKey: 'prefs_Connection_type_Ollama_API',
     keyId: 'ollama_api_key',
     hostId: 'ollama_host',
-    makeClient: (p, approvedOrigins) => new Ollama({
+    makeClient: (p) => new Ollama({
       host: _val(p + 'ollama_host'),
       api_key: _val(p + 'ollama_api_key'),
-      approved_insecure_origins: approvedOrigins,
     }),
     // /api/version rather than the default fetchModels() (/api/tags): it answers
     // whatever is installed, so it separates "server unreachable / CORS not
@@ -95,17 +99,39 @@ const TESTABLE = {
     nameKey: 'prefs_Connection_type_OpenAI_Comp_API',
     keyId: 'openai_comp_api_key',
     hostId: 'openai_comp_host',
-    makeClient: (p, approvedOrigins) => {
+    makeClient: (p) => {
       const use_v1_el = document.getElementById(p + 'openai_comp_use_v1');
       return new OpenAIComp({
         host: _val(p + 'openai_comp_host'),
         apiKey: _val(p + 'openai_comp_api_key'),
         use_v1: use_v1_el ? use_v1_el.checked : true,
         extra_headers: _val(p + 'openai_comp_extra_headers'),
-        approved_insecure_origins: approvedOrigins,
       });
     },
     requestPermission: async (p) => _requestHostPermission(_val(p + 'openai_comp_host')),
+  },
+  open_responses_api: {
+    nameKey: 'prefs_Connection_type_Open_Responses_API',
+    keyId: 'open_responses_api_key',
+    hostId: 'open_responses_host',
+    // The test is a real request to /responses (testResponse()), never /models alone: a
+    // server whose /models answers while /responses does not must not read "Connected".
+    // That request needs a model.
+    modelId: 'open_responses_model',
+    missingModelKey: 'open_responses_empty_model',
+    makeClient: (p) => {
+      const use_v1_el = document.getElementById(p + 'open_responses_use_v1');
+      return new OpenResponses({
+        host: _val(p + 'open_responses_host'),
+        apiKey: _val(p + 'open_responses_api_key'),
+        model: _val(p + 'open_responses_model'),
+        use_v1: use_v1_el ? use_v1_el.checked : true,
+        extra_headers: _val(p + 'open_responses_extra_headers'),
+      });
+    },
+    testMethod: 'testResponse',
+    timeoutMs: CONN_TEST_GENERATION_TIMEOUT_MS,
+    requestPermission: async (p) => _requestHostPermission(_val(p + 'open_responses_host')),
   },
 };
 
@@ -130,8 +156,18 @@ export function isTestableConnection(connType) {
   return !!TESTABLE[connType];
 }
 
+// The "unreachable" message. For an https: server on another machine it adds how to
+// reach a server that does not speak TLS [#1062]: a remote http:// address is upgraded
+// to https:// where it is typed, so a plain-http server fails here.
+function _networkError(host) {
+  const message = browser.i18n.getMessage('connTest_error_network');
+  const parsed = parseEndpoint(host);
+  if (!parsed.ok || parsed.url.protocol !== 'https:' || isLoopbackHost(parsed.url.hostname)) return message;
+  return message + ' ' + browser.i18n.getMessage('endpoint_tls_hint');
+}
+
 // Interpret a fetchModels() result / thrown error into a user-facing message key.
-function _mapError(data) {
+function _mapError(data, host = '') {
   // A redirect that could not be followed, or that ended in an error: say so, and what
   // to enter instead.
   if (data && data.is_redirect) {
@@ -139,7 +175,7 @@ function _mapError(data) {
   }
   // Network / CORS / thrown exception (no HTTP response reached us).
   if (data && data.is_exception) {
-    return browser.i18n.getMessage('connTest_error_network');
+    return _networkError(host);
   }
   // HTTP error: data.error holds the raw response body (often JSON with .error.message;
   // Ollama's is {"error": "<message>"}), data.status / data.statusText the response's.
@@ -164,7 +200,7 @@ function _mapError(data) {
   if (detail.trim()) return detail;
   // The server answered, with nothing to say: its status, never "unreachable".
   if (data.status) return ('HTTP ' + data.status + ' ' + (data.statusText || '')).trim();
-  return browser.i18n.getMessage('connTest_error_network');
+  return _networkError(host);
 }
 
 // Runs the connectivity check for the current form values of `connType`, read from the
@@ -187,37 +223,34 @@ export async function runConnectionTest(connType, idPrefix = '') {
     return { status: 'error', message: browser.i18n.getMessage('connTest_managed_api_key') };
   }
 
-  // A custom endpoint that cannot be used at all (not a URL, credentials in it) ends here,
-  // before anything is asked or sent [#1000]. Synchronous on purpose: see below. An empty
-  // host is left to the permission step, which reports it as before.
+  // A test that needs a model (a real chat request) ends here without one, before anything
+  // is asked or sent. Synchronous, like the endpoint check below.
+  if (entry.modelId && _val(idPrefix + entry.modelId).trim() === '') {
+    return { status: 'error', message: browser.i18n.getMessage(entry.missingModelKey) };
+  }
+
+  // A custom endpoint that cannot be used (not a URL, credentials in it, plain http:// to
+  // another machine) ends here, before anything is asked or sent [#1000, #1062].
+  // Synchronous on purpose: permissions.request() is only allowed from a user input
+  // handler, so it must stay the first await after the click. An empty host is left to the
+  // permission step, which reports it as before.
   const host = entry.hostId ? _val(idPrefix + entry.hostId) : '';
-  const hostSet = host.trim() !== '';
-  if (hostSet) {
-    const parsed = parseEndpoint(host);
-    if (!parsed.ok) return { status: 'error', message: endpointProblemMessage(parsed.problem) };
+  if (host.trim() !== '') {
+    const access = resolveEndpointAccess(host);
+    if (!access.ok) return { status: 'error', message: access.message };
   }
 
   // Ensure we have the host permission the request needs (mirrors the fetch-models buttons).
-  // permissions.request() is only allowed from a user input handler: it must be the first
-  // await after the click, so nothing that reads the storage may come before it.
   const granted = await entry.requestPermission(idPrefix);
   if (!granted) {
     return { status: 'error', message: browser.i18n.getMessage('Optional_Permission_Denied_Model_Fetching') };
   }
 
-  // The test is the user's explicit action, so an unencrypted remote server not yet
-  // allowed is asked about here, still before anything is sent [#1000].
-  let approvedOrigins = [];
-  if (hostSet) {
-    const access = await resolveEndpointAccess(host, { ask: true });
-    if (!access.ok) return { status: 'error', message: access.message };
-    approvedOrigins = access.approvedOrigins;
-  }
+  const client = entry.makeClient(idPrefix);
 
-  const client = entry.makeClient(idPrefix, approvedOrigins);
-
+  const timeoutMs = entry.timeoutMs || CONN_TEST_TIMEOUT_MS;
   const timeout = new Promise((resolve) =>
-    setTimeout(() => resolve({ __timeout: true }), CONN_TEST_TIMEOUT_MS));
+    setTimeout(() => resolve({ __timeout: true }), timeoutMs));
 
   // Most providers probe with fetchModels(); an entry may name a cheaper or more
   // precise endpoint instead (Ollama uses fetchVersion()). Every such method shares
@@ -228,11 +261,11 @@ export async function runConnectionTest(connType, idPrefix = '') {
   try {
     // The probe resolves with {ok, error, is_exception}; the catch is a safety net for an unexpected throw.
     // No automatic retry: the test must report the current state of the
-    // connection right away, well within CONN_TEST_TIMEOUT_MS. fetchVersion()
+    // connection right away, well within timeoutMs. fetchVersion()
     // ignores the argument.
-    data = await Promise.race([client[probe]({ maxRetries: 0, timeoutMs: CONN_TEST_TIMEOUT_MS }), timeout]);
+    data = await Promise.race([client[probe]({ maxRetries: 0, timeoutMs }), timeout]);
   } catch (error) {
-    return { status: 'error', message: browser.i18n.getMessage('connTest_error_network') };
+    return { status: 'error', message: _networkError(host) };
   }
 
   // A custom endpoint reports whether it redirected [#1000]: saved for the note under its
@@ -244,14 +277,15 @@ export async function runConnectionTest(connType, idPrefix = '') {
   }
 
   if (data && data.ok) {
-    // Reached through a redirect [#1000]: the test is a GET, which every redirect keeps,
-    // so it cannot tell whether the chat (a POST) survives it: the strip says so.
+    // Reached through a redirect [#1000]: the test is a GET (a POST only for Open
+    // Responses), and a GET cannot tell whether the chat (a POST) survives it: the strip
+    // says so.
     const info = entry.hostId ? client.redirect_info : null;
     const redirectTo = info?.redirected === true ? redirectTarget(client.host, info.url, info.from) : '';
     return { status: 'ok', apiName, redirectTo };
   }
 
-  return { status: 'error', message: _mapError(data || {}) };
+  return { status: 'error', message: _mapError(data || {}, host) };
 }
 
 // Show the result of runConnectionTest() on a strip: green when the server answered,

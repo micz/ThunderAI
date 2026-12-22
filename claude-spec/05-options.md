@@ -24,7 +24,8 @@ Stored flat in `prefs_default` with `{provider}_{key}` naming:
 ```
 chatgpt_api_key, chatgpt_model, chatgpt_developer_messages, chatgpt_temperature, chatgpt_store, chatgpt_reasoning_summary, chatgpt_reasoning_effort, chatgpt_extra_body, chatgpt_max_output_tokens, chatgpt_verbosity, chatgpt_text_format, chatgpt_text_format_schema_name, chatgpt_text_format_schema, chatgpt_top_p, chatgpt_truncation, chatgpt_prompt_cache_key, chatgpt_service_tier, chatgpt_safety_identifier, chatgpt_include_encrypted_reasoning
 ollama_host, ollama_api_key, ollama_model, ollama_num_ctx, ollama_temperature, ollama_think, ollama_format_json, ollama_keep_alive, ollama_system_prompt, ollama_extra_options
-openai_comp_host, openai_comp_model, openai_comp_api_key, openai_comp_use_v1, openai_comp_chat_name, openai_comp_temperature, openai_comp_extra_body, openai_comp_extra_headers
+openai_comp_host, openai_comp_model, openai_comp_api_key, openai_comp_use_v1, openai_comp_chat_name, openai_comp_temperature, openai_comp_reasoning_effort, openai_comp_chat_models_only, openai_comp_extra_body, openai_comp_extra_headers
+open_responses_host, open_responses_model, open_responses_api_key, open_responses_use_v1, open_responses_chat_name, open_responses_instructions, open_responses_temperature, open_responses_top_p, open_responses_max_output_tokens, open_responses_reasoning_effort, open_responses_reasoning_summary, open_responses_store, open_responses_extra_body, open_responses_extra_headers
 google_gemini_api_key, google_gemini_model, google_gemini_system_instruction, google_gemini_thinking_budget, google_gemini_temperature, google_gemini_max_output_tokens, google_gemini_top_p, google_gemini_top_k, google_gemini_extra_body
 anthropic_api_key, anthropic_model, anthropic_version, anthropic_max_tokens, anthropic_system_prompt, anthropic_temperature, anthropic_top_p, anthropic_top_k, anthropic_stop_sequences, anthropic_extended_thinking_budget, anthropic_effort
 ```
@@ -34,7 +35,7 @@ free-text field. The UI validates advisorily (`warn_InvalidJson` → red border)
 persists the value regardless, so the consumer must tolerate malformed input: `parseExtraBody()`
 (`js/api/api-utils.js`) falls back to `{}`. See
 [Extra body data](04-api-integrations.md#extra-body-data).
-`openai_comp_extra_headers` holds raw JSON too (an object of string header values), with the same
+`openai_comp_extra_headers` and `open_responses_extra_headers` hold raw JSON too (an object of string header values), with the same
 advisory validation and the same tolerance at request time: see
 [Extra headers](04-api-integrations.md#extra-headers).
 
@@ -199,7 +200,7 @@ its panel is always visible, so it prints `prefs_Connection_type_none` instead o
 | `dynamic_menu_order_alphabet` | `true` | Internal migration flag only; no UI. **Not declared in `prefs_default`** — unlike every other preference, its default (`true`) is hardcoded in the `browser.storage.local.get()` call in `js/mzta-prompts.js`, not in `options/mzta-options-default.js`. **Because that default means "not yet run", the flag has to be carried across by `migratePrefsToLocal()`** — reading it from an area the migration did not populate would re-run `migrateMenuOrderAlphabetic()` and overwrite the user's custom menu ordering. Set to `false` by `migrateMenuOrderAlphabetic()` on first boot after upgrade to bootstrap position-based ordering. It is therefore also one of the two deliberate **bypasses** of `js/mzta-prefs.js` — see [Preference access](#preference-access-jsmzta-prefsjs). See `claude-spec/02-prompts.md` for details. |
 | `placeholders_use_default_value` | `false` | Use placeholder defaults when empty |
 | `hide_thinking` | `true` | Controls the initial state of the thinking `<details>` block prepended above the answer: `true` = collapsed by default, `false` = open by default. The user can always toggle with a click; thinking content is never discarded. |
-| `chat_show_usage_data` | `true` | Show the token counts the API reports as a chip in each answer's action bar in the chat window, whose detail popover also shows the context used and the session total. **Row visibility is conditional**: `disable_ChatShowUsageData()` in `options/mzta-options.js` hides `#chat_show_usage_data_tr` unless at least one *currently configured* integration reports usage — the global `connection_type` or any `special_prompts_with_integration` prefix resolved through `getConnectionType()`, tested with `supportsUsageData()` from `js/mzta-utils.js`. A web-only setup never sees the row. The nested `#chat_show_usage_data_openai_comp_note` is shown only when one of those types is `openai_comp_api`, because availability then depends on the specific server. Both are `display:none` in the markup so there is no flash before the function runs, and the function is called at load, on every `connection_type` change, and from the `storage.onChanged` handler that also refreshes the feature rows. |
+| `chat_show_usage_data` | `true` | Show the token counts the API reports as a chip in each answer's action bar in the chat window, whose detail popover also shows the context used and the session total. **Row visibility is conditional**: `disable_ChatShowUsageData()` in `options/mzta-options.js` hides `#chat_show_usage_data_tr` unless at least one *currently configured* integration reports usage — the global `connection_type` or any `special_prompts_with_integration` prefix resolved through `getConnectionType()`, tested with `supportsUsageData()` from `js/mzta-utils.js`. A web-only setup never sees the row. The nested `#chat_show_usage_data_openai_comp_note` is shown only when one of those types is `openai_comp_api`, because availability then depends on the specific server; `#chat_show_usage_data_open_responses_note` likewise for `open_responses_api`. Both are `display:none` in the markup so there is no flash before the function runs, and the function is called at load, on every `connection_type` change, and from the `storage.onChanged` handler that also refreshes the feature rows. |
 | `diff_granularity` | `'words'` | Comparison unit the proofreading change picker **opens with**: `'words'` or `'sentences'`. The picker's own toolbar toggle changes it for the current review; there is no per-prompt override — see [07-diff-picker.md](07-diff-picker.md). Rendered as a `<select>` in the advanced section; needs an explicit entry in `restoreOptions()`'s `select-one` branch, since a select restoring to `''` would render blank. |
 | `max_prompt_length` | `30000` | Max prompt string length |
 | `special_command_timeout` | `120000` | Timeout (ms) for special commands (`js/mzta-special-commands.js`). Active companion progress renews the processing budget; provider dispatch starts a fresh response budget. Stalled initialization/queueing also times out. Without active processing, it bounds the whole request. **Always shown**, because a special prompt can use an API even when the global connection is ChatGPT Web; it does not time out ChatGPT Web automation itself. |
@@ -279,6 +280,7 @@ ThunderAI Privacy owns model management and diagnostics. See
 | `translate_max_display_length` | `0` | Maximum characters shown in inline translation before truncation. `0` = no limit (show full text). When set, text is truncated at a word boundary and a "See more"/"See less" toggle link is shown. |
 | `translate_lang` | `''` | Target language for translation. Falls back to `default_chatgpt_lang` if empty. |
 | `translate_exclude_lang` | `''` | Languages the translation skips: free text, typically comma-separated language codes (`en, fr, it`), stored trimmed as typed (not normalized). **No code reads it**: it only fills `{%thunderai_translate_exclude_lang%}` in `prompt_translate_this`, whose shipped text asks the AI to answer `status: -1` when the email is in one of those languages (or already in the target one), which the banner shows as "skipped" (see [02-prompts.md](02-prompts.md#translate-inline-only-prompt-system)). So the decision is the AI's, after the request: the manual button is still shown, and an automatic translation still makes the call. Empty = no exclusion (the placeholder resolves to `""`). A user prompt without the placeholder ignores it. |
+| `qnote_integration` | `false` | Read the QNote note of a message for the `{%qnote_text%}` / `{%qnote_datetime%}` placeholders [#980] (see [03-placeholders.md](03-placeholders.md#the-qnote-placeholders)). Off: the placeholders resolve to `''` and QNote is never asked. Off by default because, once on, the note text reaches the AI provider of every prompt that uses them. The last row of the Features section, described in "QNote integration row" below. Boolean, so policy-settable with no extra rule; locking it does not touch QNote's own consent, which only the user can give in QNote's dialog. |
 
 #### Permission-gated toggles
 
@@ -302,6 +304,9 @@ deniedMsgKey, errorMsgKey})` in `pages/_lib/permission-toggle.js`, so the pages 
   page's Manage button, the calendar page's `reload_menus`);
 - a key locked by the policy is disabled by `applyManagedUI()`; if its switch still fires
   (re-enabled from the developer tools) the change is put back, with no prompt and no write.
+
+`qnote_integration` is **not** one of them: it needs no Thunderbird permission, only QNote's own
+consent, which QNote asks for itself (see "QNote integration row").
 
 **Why the order matters**: every storage write wakes the background reconciliation, which turns
 off a gated preference whose permissions are missing. Written before the grant, the preference
@@ -1082,7 +1087,13 @@ The two optional registry fields:
   configured"* with *"reachable but no models pulled"* — it answers with an empty list in
   the second case and not at all in the first. `/api/version` answers whatever is installed,
   so a success means exactly "reachable and speaking Ollama". `fetchModels()` still uses
-  `/api/tags`: it is what populates the model dropdown.
+  `/api/tags`: it is what populates the model dropdown. **Open Responses sets it to
+  `'testResponse'`**, a real non-streamed `POST /responses` with the selected model, because
+  `/models` is not part of its spec and answering it proves nothing about `/responses`; its entry
+  raises the 10 s limit of the test to 60 s (`timeoutMs`), as a local server may have to load the
+  model first, and also names a `modelId` and a `missingModelKey`, so a test with no model ends before any
+  permission is asked or anything is sent, with `open_responses_empty_model` (see
+  [04-api-integrations.md](04-api-integrations.md#open-responses-open_responses_api)).
 
 A successful Ollama test also re-runs `updateOllamaModelCapabilityUI()`, because granting the
 host permission through the test is often what makes `/api/show` reachable in the first place
@@ -1090,27 +1101,37 @@ host permission through the test is often what makes `/api/show` reachable in th
 
 ### Connection Settings Panel — Custom Endpoint Address
 
-The address of the two custom endpoints (`{prefix}ollama_host`, `{prefix}openai_comp_host`) follows
+The address of the three custom endpoints (`{prefix}ollama_host`, `{prefix}openai_comp_host`, `{prefix}open_responses_host`) follows
 the rules of [04-api-integrations.md "Custom endpoint policy"](04-api-integrations.md#custom-endpoint-policy)
-[#1000]. Each host field has two notes under it, in every panel `injectConnectionUI()` builds
-(options page, feature pages, custom prompts, setup wizard). The two integrations are
+[#1000, #1062]. Each host field has two notes under it, in every panel `injectConnectionUI()` builds
+(options page, feature pages, custom prompts, setup wizard). The three integrations are
 `ENDPOINT_INTEGRATIONS`.
 
+- **The upgrade to `https://`** (`upgradeEndpointField()`): when the field is left (`change`), a
+  plain `http://` address of another machine is rewritten to `https://` with
+  `upgradeInsecureEndpoint()` (only the scheme changes; a loopback `http://` address, an `https://`
+  one, another scheme and an unusable value are kept as typed). The listener is registered on
+  `document` in the **capture phase**, so it runs before every listener of the field itself: the
+  page saves the upgraded value on its own `change` (options page, feature pages), or reads it later
+  (custom prompts, setup wizard), and the notes below read it too. The field remembers the value it
+  was upgraded to (`endpointHostUpgraded`, by field id); every `change` starts afresh, so an
+  `https://` address typed as such is no upgrade, and neither is a value set by code since. A field
+  the policy locked (`data-mzta-managed="1"`) is never touched: the policy's hosts are upgraded when
+  the policy is read ([08b-managed-connections.md](08b-managed-connections.md)).
 - **The red note** (`#{prefix}{integration}_host_endpoint_note`, `.endpoint_note`, `[hidden]` when
   empty), filled by `checkEndpointField(modelId_prefix, integration)`: a non-empty address goes
-  through `resolveEndpointAccess(host)` **without `ask`**, so the field never shows a dialog. When the
-  address cannot be used the note says why: the localized `endpoint_error_*` message, or
-  `endpoint_insecure_note` for an unencrypted server on another machine not yet allowed. It runs:
+  through `resolveEndpointAccess(host)`, which never asks anything. When the address cannot be used
+  the note says why: the localized `endpoint_error_*` message, or `endpoint_insecure_note` for plain
+  `http://` to another machine (a value saved by an older version before the start-up migration ran,
+  or one set by code). Right after an upgrade, the same element shows `endpoint_upgraded_note` in
+  amber (the `endpoint_note_warning` class) while the field holds the upgraded value. It runs:
   - at page load, for the restored values: `updateEndpointNotes(modelId_prefix)`, called by
     `updateWarnings()` (options page, feature pages, custom prompts when a prompt is loaded into
-    the form) and by the setup wizard after its `restoreOptions()`. A user with a remote `http:`
-    Ollama not yet allowed sees the note at once;
-  - on `change` of the field;
-  - on every `storage.local` change of `_approved_insecure_origins`, so the note goes away as soon
-    as the user allows the server with "Test now" or "Update list" (here or on another page).
+    the form) and by the setup wizard after its `restoreOptions()`;
+  - on `change` of the field, after the upgrade.
 
-  Saving is never blocked; the requests are. A field the policy locked (`data-mzta-managed="1"`) is
-  skipped: its host is approved without asking.
+  Saving is never blocked; the requests are. A field the policy locked is skipped: its host was
+  checked when the policy was read.
 - **The amber note** (`#{prefix}{integration}_host_redirect_note`, `.endpoint_note.endpoint_note_warning`,
   the `--warnColor` of `mzta-design.css`), filled by `showEndpointRedirectNote()` from the stored
   redirect of the address in the field (`getEndpointRedirect()`, see
@@ -1130,16 +1151,17 @@ the rules of [04-api-integrations.md "Custom endpoint policy"](04-api-integratio
   (`clearEndpointRedirect()`, the value the field held when its notes were last filled) and hides
   the note; the storage change then shows the entry of the new address, if it has one. An address
   that only gained or lost spaces or trailing slashes is the same host, and keeps both. No buttons.
-- **"Test now" and "Update list"** check the address with `resolveEndpointAccess(host, {ask: true})`
-  before anything is sent: an unencrypted server on another machine not yet allowed gets the
-  `endpoint_insecure_confirm` dialog, once per origin. "Test now" asks it after the host permission:
+- **"Test now" and "Update list"** check the address with `resolveEndpointAccess(host)` before
+  anything is sent, and never ask anything: plain `http://` to another machine is refused like any
+  unusable address. "Test now" checks it before the host permission, synchronously:
   `permissions.request()` is only allowed from a user input handler, so it must be the first `await`
-  of the click, before anything reads the storage; an unusable address (not a URL, credentials in
-  it) is refused before it with the synchronous `parseEndpoint()`, so it asks for nothing. Refused, their own error shows the message,
-  and nothing is sent. An empty host keeps its previous behaviour (the disabled button; the
+  of the click, before anything reads the storage; a refused address therefore asks for nothing.
+  Refused, their own error shows the message, and nothing is sent. When the test cannot reach an
+  `https://` server on another machine, `endpoint_tls_hint` follows `connTest_error_network`: the
+  server may not speak TLS. An empty host keeps its previous behaviour (the disabled button; the
   connection test's permission error). After the request, both save its redirect outcome.
-- **The Ollama capability probe** never asks: an unencrypted server not yet allowed is simply not
-  probed, like an unreachable one. It saves its redirect outcome too.
+- **The Ollama capability probe** never asks: plain `http://` to another machine is refused by the
+  class, and the panel degrades like an unreachable server. It saves its redirect outcome too.
 
 ### Connection Settings Panel — "Update list" Model Fetch Buttons
 
@@ -1155,7 +1177,8 @@ naturally. The leading `::before` is an inline-block icon drawn as a CSS mask fi
 `currentColor` (alert-circle, or check-circle with `.is_ok`), so it stays next to the first word
 of the text and follows the red/green state colour.
 
-**OpenAI Comp label row.** The label cell of the OpenAI Comp models field is a
+**OpenAI Comp label row.** (The Open Responses models field has the same row, with
+`btnOpenResponsesForceModel` and `btnOpenResponsesClearModelsList`.) The label cell of the OpenAI Comp models field is a
 `.models_label_row` flex row: the label on the left and, in `.models_label_actions`, two small
 ghost buttons separated by a `.models_action_divider`, "+ Add manually"
 (`btnOpenAICompForceModel`, `.models_action_add`, accent colour, prompts for a model name) and
@@ -1256,10 +1279,10 @@ the entry points below.
   scale is deliberately one step down from the feature pages to suit the narrow card:
   16px step title / 12px subtitle / 13px provider name / 11.5px descriptions.
 
-**Step 0 — Choose your AI:** six provider cards built in JS from a local `PROVIDERS` array, in
-this order: ChatGPT Web, OpenAI API, Google Gemini, Claude, Ollama, OpenAI Compatible
-(`chatgpt_web`, `chatgpt_api`, `google_gemini_api`, `anthropic_api`, `ollama_api`,
-`openai_comp_api`). The wizard's own `CONN_TYPES` is derived from it; it is not the options page's
+**Step 0 — Choose your AI:** seven provider cards built in JS from a local `PROVIDERS` array, in
+this order: ChatGPT Web, OpenAI API, Google Gemini, Claude, Ollama, OpenAI Compatible, Open
+Responses (`chatgpt_web`, `chatgpt_api`, `google_gemini_api`, `anthropic_api`, `ollama_api`,
+`openai_comp_api`, `open_responses_api`). The wizard's own `CONN_TYPES` is derived from it; it is not the options page's
 `CONN_TYPES`, whose order differs. Names reuse `prefs_Connection_type_*`, tags use the
 `wizard_provider_tag_*` keys. Selecting a card sets the hidden select's value and dispatches
 `change` (so the shared UI reacts and `connection_type` persists via the same
@@ -1481,6 +1504,79 @@ though it sits with those rows: the `querySelectorAll('.get_calendar_event_tr')`
 would otherwise write a `display` to it from the calendar-event toggle state, which is not the rule
 this notice follows.
 
+The QNote row at the end of the section is **not** one of these rows: it is outside this logic
+altogether (see the next section).
+
+### QNote integration row
+
+The last `.feature_row` of the Features section (`#qnote_tr`), **after** the `#no_sparks` notice so
+that notice stays attached to the Sparks rows. It is the switch of `qnote_integration` [#980], with
+the same markup as the other rows (name, description, `mzta_switch` toggle, the input an
+`.option-input` written by `saveOptions()`), but instead of a "Manage ›" button that opens a page it
+has a status line (`#qnote_status`, `role="status"`) and a small "Check access" button
+(`#btnQNoteCheckAccess`, styled `feature_manage`, no `›` since it opens nothing). The description
+(`prefs_OptionText_qnote_integration_Info`) states that the note text is sent to the configured AI
+provider when a prompt uses the placeholders. The code is the "QNote integration row" block of
+`options/mzta-options.js`; the QNote client is `js/mzta-qnote.js` (see
+[03-placeholders.md](03-placeholders.md#the-qnote-placeholders)).
+
+**Visibility.** `#qnote_tr { display: none }` in `options/mzta-options.css`, so the row cannot flash
+before the check. At load, `updateQNote()` asks QNote `getStatus` (`getQNoteStatus()`, which never
+prompts) and `renderQNote()` shows the row (explicit `'flex'`) when QNote answered with its API, **or
+while the switch is on**: with QNote missing (or too old) and the switch on the row stays, with the
+"not reachable" (or "update QNote") status, so the user can switch it off; with the switch off it is
+hidden. A QNote without the API (`unsupported`) counts as missing for this rule. The status line and
+"Check access" are shown only while the switch is on.
+
+**Status line**, from the last QNote answer:
+
+| Answer | Message |
+|---|---|
+| `requestAccess` pending (QNote's dialog open) | `prefs_qnote_status_waiting`, and the button disabled |
+| `not_reachable` | `prefs_qnote_status_not_reachable` |
+| `unsupported` (`apiVersion` missing or below 1) | `prefs_qnote_status_unsupported` |
+| `error` | `prefs_qnote_status_error` |
+| `"unknown"` / `"pending"` | `prefs_qnote_status_not_granted` (press "Check access" and answer QNote's dialog) |
+| `"denied"` | `prefs_qnote_status_denied` (allow ThunderAI in QNote options, "Access from other add-ons", then press "Check access") |
+| `"granted"` | `prefs_qnote_status_granted` |
+
+**Status colour.** `renderQNote()` sets `data-state` on `#qnote_status` (`qnoteStatusState()`):
+`granted` for `"granted"` (green), `not_granted` for `"unknown"` / `"pending"` / `"denied"` (red). It
+is removed while waiting for QNote's dialog, before the first answer, for `not_reachable` /
+`unsupported` / `error`, and with the switch off: those lines keep the neutral description colour.
+The colours are in `mzta-options.css`, with lighter values under `prefers-color-scheme: dark`
+(light `#1f8a5b` / `#b3261e`, dark `#6fd6a0` / `#f2837c`).
+
+**Only a user action calls `requestAccess`**, whose dialog is modal: switching the toggle **on**
+(after `saveOptions()` stored `true`) and "Check access". The page load calls `getStatus` alone. With
+the access already decided, `requestAccess` returns the state without a dialog, so "Check access"
+also works as a refresh (after allowing ThunderAI in QNote's options, for instance). The preference
+stays as the user set it whatever QNote answers: only the status line follows the answer. Switching
+the toggle **off** stores `false` and calls nothing.
+
+**Which answer counts.** `requestAccess` has no time-out (it waits for the user), so "Check access"
+can be pressed again, or the switch turned off and on, while it is pending. Each request takes a
+number from `qnoteRequestSeq`; the answer to a request a newer one replaced is dropped. Switching
+**off** bumps nothing: an open dialog's answer arriving afterwards is still applied (it is QNote's
+current state; the status line stays hidden while off, but the row's visibility follows it), and so
+is the load's `getStatus`. Each applied `requestAccess` answer bumps `qnoteAnswerSeq`, which the
+load's `getStatus` checks, so a `getStatus` answered later never overwrites a newer `requestAccess`
+answer. (Switching off used to bump `qnoteRequestSeq` too, which dropped a `getStatus` still
+pending at that moment and hid a row QNote could use until the page was reloaded.)
+
+**Why it is outside the connection logic.** The placeholders work with every integration, ChatGPT
+Web included, and need no AI connection to be configured, so the row is never greyed out:
+`getFeatureConnState()`, `disable_ApiFeature()` and `updateNoConnectionBanner()` do not know it,
+and `#features_no_connection_note` does not apply to it.
+
+**Why it is not a permission-gated toggle.** It needs no optional Thunderbird permission (a
+cross-extension message needs none), so it is not in `FEATURE_PERMISSIONS`
+(`js/mzta-feature-permissions.js`) and does not go through `bindPermissionToggle()`: the consent it
+needs is QNote's, asked by QNote itself.
+
+**Policy.** A lock disables the switch through `applyManagedUI()` like any `.option-input`. "Check
+access" stays usable while the switch is on, locked or not: it only asks QNote.
+
 ### Mandatory Specific Integration (feature settings pages)
 
 When the global connection cannot drive a feature (ChatGPT Web, or nothing selected),
@@ -1661,7 +1757,7 @@ unchanged so `updateDescription()` keeps working.
 
 The note itself is **untinted**: only the body text carries the provider colour, as a 3px
 `--tint-accent` left bar on the `.conntype_<provider> .info_specific` spans
-(`prefsInfoDesc_1/2/3/4/7/8`). The provider's links sit in one row, `#mzta_info_links`,
+(`prefsInfoDesc_1/2/3/4/7/8`, `prefsInfoDesc_open_responses`). The provider's links sit in one row, `#mzta_info_links`,
 **moved inside the active provider's span** by `updateDescription()`, so it stays within the
 accent bar. The row holds two links: `#mzta_info_guide` (`prefs_full_guide`) and
 `#mzta_info_extra`, a second page for the providers that have one. They are **chips centred on
@@ -1677,8 +1773,9 @@ toggles the `tint_*` class on `#miczDescription`, and fills `#mzta_info_links` a
 the active span (idempotent — it only re-appends when the parent differs).
 - `#mzta_info_guide` points at `getMiczItUrl(CONN_GUIDE_PATH[conntype])`, the provider's setup
   guide on micz.it (`thunderbird-addon-thunderai/guides/<provider>/`: `chatgpt-web`, `openai-api`,
-  `ollama`, `openai-compatible-api`, `google-gemini`, `claude-api`). Every provider has one,
-  translated in all the languages of `getMiczItUrl()`, so it is always shown.
+  `ollama`, `openai-compatible-api`, `google-gemini`, `claude-api`), translated in all the
+  languages of `getMiczItUrl()`. Open Responses has no guide page yet: with no `CONN_GUIDE_PATH`
+  entry its link (and, with no extra link either, the whole row) is hidden.
 - `#mzta_info_extra` comes from `CONN_EXTRA_LINK[conntype]` (its text from the entry's message,
   plus ` ›`), and is hidden for the providers without an entry. **ChatGPT Web** gets
   `prefs_status_page` (the same lowercase text as the link in the ChatGPT Web window; the chip
@@ -1799,14 +1896,6 @@ its `#no_privacy` notice), `do_debug`, the allowed unencrypted servers and the s
   migration flag), `#message_storage_migrating` (`storage_migration_in_progress`) is shown under it;
   after a failed attempt (the flag `'failed'`), `#message_storage_migration_failed`
   (`storage_migration_failed`) instead.
-- **Allowed unencrypted servers.** `#insecure_origins_list` lists the user's own approvals
-  (`getUserApprovedInsecureOrigins()`, see
-  [04-api-integrations.md "Custom endpoint policy"](04-api-integrations.md#custom-endpoint-policy)),
-  one origin per line with a "Remove" button (`revokeInsecureOrigin()`), or
-  `prefs_insecure_origins_empty`. Removed, the next request to that server is blocked until it is
-  allowed again. The hosts the policy sets are not listed: they are never asked about. The list is
-  rendered at load and again on every `storage.local` change of `_approved_insecure_origins`, so an
-  approval given in the connection panel of the same page shows at once.
 
 ### Owl for Exchange Warning (`#owl_warning`)
 
@@ -2024,10 +2113,9 @@ case for nearly every user and is swallowed silently.
   enumerated (`get(null)`) only by the move of the legacy records (once per add-on version), by
   `taStorage.clear()` / `clearAllRecords()` and by `taStorage.reconcileWithMirror()`; the one-shot
   `migratePrefsToLocal()` read runs before the marker exists and only tests key presence.
-- **The approved unencrypted servers** (`_approved_insecure_origins` in `storage.local`, see
-  [04-api-integrations.md "Custom endpoint policy"](04-api-integrations.md#custom-endpoint-policy))
-  are not a preference: no `prefs_default` entry, no policy key, read and written only by
-  `js/mzta-endpoint-approvals.js`. The leading underscore keeps it out of every preference scan.
+- **`_approved_insecure_origins`**, the approved unencrypted servers of versions before #1062, is
+  no longer read or written: `migrateInsecureEndpoints()` removes it at start-up (see
+  [04-api-integrations.md "Custom endpoint policy"](04-api-integrations.md#custom-endpoint-policy)).
 - **The redirects of the custom endpoints** (`_endpoint_redirects` in `storage.local`, see
   [04-api-integrations.md "Redirects"](04-api-integrations.md#redirects)) are not a preference
   either: one entry per configured host, read and written only by `js/mzta-endpoint-redirects.js`,

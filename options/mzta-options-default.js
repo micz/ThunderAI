@@ -37,7 +37,8 @@ export const valid_connection_types = [
     'google_gemini_api',
     'anthropic_api',
     'ollama_api',
-    'openai_comp_api'
+    'openai_comp_api',
+    'open_responses_api'
 ];
 
 export const integration_options_config = {
@@ -87,6 +88,39 @@ export const integration_options_config = {
         use_v1: true,
         chat_name: 'OpenAI Comp',
         temperature: '',
+        // '' (not sent), or 'none'|'low'|'medium'|'high', sent as reasoning_effort. An
+        // extra_body entry for it wins [#1044].
+        reasoning_effort: '',
+        // Filter the fetched model list: no non-chat or deprecated model, "-latest"
+        // aliases first. Only the "Update list" button reads it [#1044].
+        chat_models_only: false,
+        extra_body: '',
+        // A JSON object of request headers, sent with every request of the connection.
+        extra_headers: ''
+    },
+    // The Open Responses spec (POST {host}[/v1]/responses) [#1059]. Only spec fields are
+    // sent; see js/api/open_responses.js.
+    open_responses: {
+        host: '',
+        model: '',
+        api_key: '',
+        use_v1: true,
+        chat_name: 'Open Responses',
+        // Sent as the top-level `instructions` field (the system prompt) when not empty.
+        instructions: '',
+        // Kept as strings, not numbers: an empty pref must stay distinguishable
+        // from a legitimate 0, which is a valid value for both.
+        temperature: '',
+        top_p: '',
+        // 0 = not sent; otherwise at least 16, as for the OpenAI Responses integration.
+        max_output_tokens: 0,
+        // '' (not sent) or a value of the spec's enumeration, sent as reasoning.effort /
+        // reasoning.summary. An extra_body `reasoning` entry wins.
+        reasoning_effort: '',
+        reasoning_summary: '',
+        // Off: stateless, the whole history with every turn. On: store: true and the next
+        // turn continues with previous_response_id.
+        store: false,
         extra_body: '',
         // A JSON object of request headers, sent with every request of the connection.
         extra_headers: ''
@@ -142,7 +176,14 @@ export const integration_content_fields = {
         text: [],
         json: ['extra_body'],
         // Request headers carry no mail content, and may carry a secret.
-        nonContent: ['host', 'model', 'api_key', 'chat_name', 'temperature', 'extra_headers']
+        nonContent: ['host', 'model', 'api_key', 'chat_name', 'temperature', 'reasoning_effort', 'extra_headers']
+    },
+    open_responses: {
+        text: ['instructions'],
+        json: ['extra_body'],
+        // Request headers carry no mail content, and may carry a secret.
+        nonContent: ['host', 'model', 'api_key', 'chat_name', 'temperature', 'top_p',
+            'reasoning_effort', 'reasoning_summary', 'extra_headers']
     },
     google_gemini: {
         text: ['system_instruction'],
@@ -216,7 +257,7 @@ export const prefs_default = {
     reply_type: 'reply_all',
     // Empty means "no AI connection selected yet": a new user is guided to the setup wizard
     // instead of having a provider forced on them.
-    // Values: 'chatgpt_web', 'chatgpt_api', 'ollama_api', 'openai_comp_api', 'google_gemini_api', 'anthropic_api'
+    // Values: 'chatgpt_web', 'chatgpt_api', 'ollama_api', 'openai_comp_api', 'open_responses_api', 'google_gemini_api', 'anthropic_api'
     connection_type: '',
     chatgpt_web_model: '',
     chatgpt_web_tempchat: false,
@@ -248,6 +289,9 @@ export const prefs_default = {
     // ask it to download the model (once per start of either add-on). Off by default:
     // the model is a large download from Hugging Face, made by every machine.
     ai_processing_model_autodownload: false,
+    // Read the QNote note of a message for the {%qnote_text%} / {%qnote_datetime%} placeholders
+    // (js/mzta-qnote.js, #980). Off by default: the note then reaches the AI provider.
+    qnote_integration: false,
     max_prompt_length: 30000,   // max string length for prompt
     add_tags: false,
     add_tags_maxnum: 3,
