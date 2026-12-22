@@ -3262,7 +3262,7 @@
         "message": "Behandling av innehåll lokalt…"
     },
     "ai_processing_chunks": {
-        "message": "Bearbetning innehåll... del $KURRENT$ $TOTAL$",
+        "message": "Bearbetar innehåll… del $CURRENT$ av $TOTAL$",
         "placeholders": {
             "current": {
                 "content": "$1"
@@ -3510,7 +3510,7 @@
         "message": "Spamrapporter"
     },
     "storage_count_item": {
-        "message": "- Vad är det som händer?",
+        "message": "$TYPE$: $COUNT$",
         "placeholders": {
             "type": {
                 "content": "$1"
@@ -3585,7 +3585,7 @@
         "message": "Förhandsgranskning"
     },
     "storage_preview_result": {
-        "message": "Dessa regler skulle radera nu: $ DETALJ$.",
+        "message": "Dessa regler skulle radera nu: $DETAIL$.",
         "placeholders": {
             "detail": {
                 "content": "$1"
@@ -3643,7 +3643,7 @@
         "message": "Ange ett antal dagar, 1 eller mer."
     },
     "storage_removed_result": {
-        "message": "Poster borttagna: $ DETALJ$.",
+        "message": "Poster borttagna: $DETAIL$.",
         "placeholders": {
             "detail": {
                 "content": "$1"
@@ -3687,7 +3687,7 @@
         }
     },
     "storage_realign_item": {
-        "message": "$TYPE$ $ RESTORED$ återställd, $ REMOVED$ bort",
+        "message": "$TYPE$ $RESTORED$ återställda, $REMOVED$ borttagna",
         "placeholders": {
             "type": {
                 "content": "$1"
@@ -3746,7 +3746,7 @@
         "message": "Sluta"
     },
     "storage_orphans_progress": {
-        "message": "$DONE$ $ TOTAL$ meddelanden kontrolleras",
+        "message": "$DONE$ av $TOTAL$ meddelanden kontrollerade",
         "placeholders": {
             "done": {
                 "content": "$1"
@@ -3804,7 +3804,7 @@
         "message": "Nästa"
     },
     "spamfilter_report_page_label": {
-        "message": "$FROM$-$-$$ för $TOTAL$",
+        "message": "$FROM$–$TO$ av $TOTAL$",
         "placeholders": {
             "from": {
                 "content": "$1"
