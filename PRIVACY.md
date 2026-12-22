@@ -1,6 +1,6 @@
 # "ThunderAI" Thunderbird Add-on Privacy Policy
 
-Last updated: December 2026
+Last updated: 2026/12/22
 
 This policy covers the ThunderAI add-on for Thunderbird only.
 
@@ -65,7 +65,6 @@ ThunderAI sends the prompt to the server you configured. The settings offer read
 | Grok API (xAI) | https://api.x.ai |
 | Mistral API | https://api.mistral.ai |
 | OpenRouter API | https://openrouter.ai/api |
-| Perplexity API | https://api.perplexity.ai |
 
 A preset only fills in the server address for you. Nothing is sent to these services unless you select one, enter your own API key and use it. With a custom address, data goes only to the server you entered.
 
@@ -75,7 +74,28 @@ How the data is handled depends on the service you connect to. Please read its p
 - xAI: https://x.ai/legal/privacy-policy
 - Mistral AI: https://mistral.ai/terms#privacy-policy
 - OpenRouter: https://openrouter.ai/privacy
+
+### Open Responses API
+
+ThunderAI sends the prompt to the server you configured, which must support the Open Responses standard. The settings offer ready-made presets for these services:
+
+| Preset | Server |
+|---|---|
+| Perplexity API | https://api.perplexity.ai |
+| OpenRouter API | https://openrouter.ai/api |
+| Ollama | http://localhost:11434 (your own computer) |
+| LM Studio | http://localhost:1234 (your own computer) |
+
+A preset only fills in the server address for you. Nothing is sent to these services unless you select one and use it. With a custom address, data goes only to the server you entered.
+
+**Stored responses:** the "Store the responses" option is off by default. If you turn it on, ThunderAI asks the service to store each response, so that the next message of the chat can continue from it. When it is off, ThunderAI does not ask the service to store anything, but the service may still keep data under its own policy.
+
+How the data is handled depends on the service you connect to. Please read its privacy policy:
+
 - Perplexity: https://www.perplexity.ai/hub/legal/privacy-policy
+- OpenRouter: https://openrouter.ai/privacy
+
+For Ollama, LM Studio or another server of your own, it depends on how that server is set up.
 
 ## Automatic features
 
