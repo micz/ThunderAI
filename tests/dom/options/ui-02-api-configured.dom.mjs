@@ -81,7 +81,7 @@ const S_TEST = 'spec 05 "Connection Settings Panel — Connection Test Status St
 const S_FETCH = 'spec 05 "Connection Settings Panel — \'Update list\' Model Fetch Buttons"';
 
 const OPENAI_MODELS = 'https://api.openai.com/v1/models';
-const OLLAMA = 'http://ollama.example:11434';
+const OLLAMA = 'https://ollama.example:11434';
 const strip = () => $('#mzta_conn_test');
 const stripText = () => $('#mzta_conn_test_text').textContent;
 const stripLink = () => $('#mzta_conn_test_link');

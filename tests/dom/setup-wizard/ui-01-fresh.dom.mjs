@@ -416,7 +416,7 @@ k.test('web-flags-untouched', S_WIZ, 'the wizard never writes the feature flags 
 
 // ---- Ollama ------------------------------------------------------------------------------
 
-const OLLAMA = 'http://ollama.example:11434';
+const OLLAMA = 'https://ollama.example:11434';
 
 k.test('ollama-reprobe', S_TEST, 'a successful Ollama test probes /api/version, then re-reads the model capabilities', async () => {
     await ctx.click(card('ollama_api'));

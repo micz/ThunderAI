@@ -30,7 +30,7 @@ const PROMPTS = [
 const EXTRAS = Array.from({ length: 10 }, (_, i) => 'extra_' + i);
 
 const ctx = await openPage('popup', {
-    local: { connection_type: 'ollama_api', ollama_host: 'http://ollama.example:11434', ollama_api_key: '',
+    local: { connection_type: 'ollama_api', ollama_host: 'https://ollama.example:11434', ollama_api_key: '',
         dynamic_menu_force_enter: true },
     commands: {
         popup_menu_ready: () => ({
