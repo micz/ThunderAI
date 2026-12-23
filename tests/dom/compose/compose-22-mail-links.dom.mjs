@@ -37,7 +37,7 @@ k.test('base', S, 'a relative target is resolved on the mail\'s own <base href>,
         { text: 'Relative', url: 'https://evil.example/dir/login' },
         { text: 'No scheme', url: 'https://other.example/x' },
     ]);
-    assert.deepEqual(getMailLinks(body, 1, 'https://evil.example/dir/'), [{ text: 'Relative', url: 'https://evil.example/dir/login' }]);
+    assert.deepEqual(getMailLinks(body, 1, 'https://evil.example/dir/'), [{ text: 'Relative', url: 'https://evil.example/dir/login' }, { omitted: 1 }]);
     assert.deepEqual(getMailLinks(body, 30, 'imap://mail.example/INBOX?number=8'), [], 'the address of the displayed message is not a base');
 });
 
@@ -69,9 +69,21 @@ k.test('hidden', S, 'a hidden link is kept and marked, whether it or an ancestor
         'an ancestor\'s style': `<div style="VISIBILITY:hidden"><p><a href="${URL_A}">Text</a></p></div>`,
         'an ancestor\'s attribute': `<table hidden><tr><td><a href="${URL_A}">Text</a></td></tr></table>`,
         'its label hidden too': `<a hidden href="${URL_A}"><span hidden>Text</span></a>`,
+        'only its whole text': `<a href="${URL_A}"> <span style="display:none">Te</span><b hidden>xt</b></a>`,
+        'its whole text, next to an image with no alt': `<a href="${URL_A}"><img src="b.png"><span hidden>Text</span></a>`,
+        'only its image': `<a href="${URL_A}"><img hidden alt="Text" src="b.png"></a>`,
     };
     for (const [name, html] of Object.entries(cases)) assert.deepEqual(getMailLinks(html), [{ text: 'Text', url: URL_A, hidden: true }], name);
     assert.deepEqual(getMailLinks(`<style>.x{display:none}</style><a class="x" href="${URL_A}">Text</a>`), [{ text: 'Text', url: URL_A }], 'a class rule is not resolved');
+});
+
+k.test('visible-image', S, 'a link showing an image with an alt is visible, whatever its hidden text', () => {
+    assert.deepEqual(getMailLinks(`<a href="${URL_A}"><img alt="Pay" src="b.png"><span hidden>Text</span></a>`), [{ text: 'Pay', url: URL_A }]);
+});
+
+k.test('same-start', S, 'two labels of one address that start alike are both listed', () => {
+    const label = end => `<a href="${URL_A}">${'word '.repeat(60)}<b>${end}</b></a>`;
+    assert.equal(getMailLinks(label('one') + label('two') + label('one')).length, 2);
 });
 
 k.test('visible-label', S, 'the text of a visible link leaves out its hidden parts and any style source', () => {
@@ -85,6 +97,7 @@ k.test('lines', S, 'the lines and cells of a label are separated by a space, its
     assert.equal(text('<table><tr><td>One</td><td>Two</td></tr><tr><td>Three</td></tr></table>'), 'One Two Three');
     assert.equal(text('https://www.<b>pay</b><span>pal</span>.com'), 'https://www.paypal.com');
     assert.equal(text('<div> </div><p></p>'.repeat(300) + '<div>After empty blocks</div>'), 'After empty blocks');
+    assert.equal(text(' '.repeat(25000) + 'After a long blank'), 'After a long blank');
     assert.equal(text('x '.repeat(400)), 'x '.repeat(50).trim() + ' [...]');
 });
 
@@ -98,7 +111,7 @@ k.test('nested', S, 'nested links holding the rest of the message do not multipl
     } finally {
         proto.matches = original;
     }
-    assert.ok(calls > 0 && calls <= 100 * 2000 * 3, calls + ' calls');
+    assert.ok(calls > 0 && calls <= 100 * 2 * 2000 * 3, calls + ' calls');
 });
 
 k.test('end-of-long-message', S, 'a link at the end of a long message is kept, whatever the limit of the body placeholder', async () => {
@@ -112,8 +125,8 @@ k.test('end-of-long-message', S, 'a link at the end of a long message is kept, w
 
 k.test('limit', S, 'the limit reaches the body extraction', () => {
     const html = Array.from({ length: 40 }, (_, i) => `<a href="https://example.org/${i}">${i}</a>`).join('');
-    assert.equal(getMailLinks(html).length, 30);
-    assert.equal(getMailLinks(html, 3).length, 3);
+    assert.deepEqual(getMailLinks(html).at(-1), { omitted: 10 });
+    assert.deepEqual(getMailLinks(html, 1), [{ text: '0', url: 'https://example.org/0' }, { omitted: 39 }]);
 });
 
 k.test('nothing', S, 'no HTML part, or no link, gives an empty list', () => {

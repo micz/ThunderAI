@@ -64,33 +64,61 @@ k.test('phishing-targets', 'the address as the browser reads it: credentials kep
     assert.deepEqual(urls, ['https://paypal.com@evil.example/login', 'https://xn--pypal-4ve.com/', 'https://evil.example/login']);
 });
 
-k.test('duplicates', 'identical entries are listed once; another text, or the same link hidden, is another entry', async () => {
+k.test('malformed-targets', 'whatever new URL() makes an HTTP/HTTPS address of is kept: https:/host, backslashes, whitespace', async () => {
+    const spellings = ['https:/evil.example/a', 'https:evil.example/a', 'https:///evil.example/a', 'https:\\\\evil.example\\a', '\thttps://ev\nil.example/a '];
+    for (const href of spellings) assert.deepEqual(await listed([link('x', href)]), [{ text: 'x', url: 'https://evil.example/a' }], href);
+});
+
+k.test('duplicates', 'a text/url pair is listed once; another text or another address is another entry', async () => {
     const url = 'https://example.org/a';
-    assert.deepEqual(await listed([link('A', url), link('A', url), link('B', url), link('A', url, true), link('A', 'https://example.org/b')]), [
-        { text: 'A', url }, { text: 'B', url }, { text: 'A', url, hidden: true }, { text: 'A', url: 'https://example.org/b' },
+    assert.deepEqual(await listed([link('A', url), link('A', url), link('B', url), link('A', 'https://example.org/b')]), [
+        { text: 'A', url }, { text: 'B', url }, { text: 'A', url: 'https://example.org/b' },
     ]);
 });
 
-k.test('limit', 'the first 30 by default, the first N with {%mail_links:N%}: whole entries, always valid JSON', async () => {
-    const urls = async token => (await listed(many(40), token)).map(entry => entry.url);
-    const first = n => many(n).map(entry => entry.href);
-    assert.deepEqual(await urls('{%mail_links%}'), first(30));
-    assert.deepEqual(await urls('{%mail_links:2%}'), first(2));
-    assert.deepEqual(await urls('{% mail_links : 35 %}'), first(35));
+k.test('duplicates-hidden', 'a pair is hidden only if every copy of it is, whatever their order', async () => {
+    const url = 'https://example.org/a';
+    assert.deepEqual(await listed([link('A', url, true), link('A', url)]), [{ text: 'A', url }]);
+    assert.deepEqual(await listed([link('A', url), link('A', url, true)]), [{ text: 'A', url }]);
+    assert.deepEqual(await listed([link('A', url, true), link('A', url, true)]), [{ text: 'A', url, hidden: true }]);
 });
 
-k.test('limit-counts-entries', 'skipped and repeated links do not use up the limit', async () => {
+k.test('duplicates-before-cut', 'pairs are compared before the text is cut: a second label that differs only later is kept', async () => {
+    const url = 'https://example.org/a', start = 'x'.repeat(150);
+    const entry = { text: 'x'.repeat(100) + ' [...]', url };
+    assert.deepEqual(await listed([link(start + ' one', url), link(start + ' two', url), link(start + ' one', url)]), [entry, entry]);
+});
+
+// The list as it should be for many(40): the first n links, then the count of the others.
+const cut = n => [...many(n).map(({ text, href }) => ({ text, url: href })), { omitted: 40 - n }];
+
+k.test('limit', 'the first 30 by default, the first N with {%mail_links:N%}, then {"omitted": n} as the last entry, not counted in the limit', async () => {
+    assert.deepEqual(await listed(many(40)), cut(30));
+    assert.deepEqual(await listed(many(40), '{%mail_links:2%}'), cut(2));
+    assert.deepEqual(await listed(many(40), '{% mail_links : 35 %}'), cut(35));
+});
+
+k.test('omitted-only-when-dropped', 'nothing is added when every link is listed', async () => {
+    for (const [n, token] of [[30, '{%mail_links%}'], [40, '{%mail_links:40%}'], [3, '{%mail_links:50%}']]) {
+        const list = await listed(many(n), token);
+        assert.equal(list.length, n, token);
+        assert.ok(list.every(entry => !('omitted' in entry)), token);
+    }
+});
+
+k.test('limit-counts-entries', 'skipped and repeated links use up neither the limit nor the omitted count', async () => {
     const links = [link('m', 'mailto:a@example.org'), link('A', 'https://example.org/a'), link('A', 'https://example.org/a'), link('B', 'https://example.org/b')];
     assert.deepEqual((await listed(links, '{%mail_links:2%}')).map(entry => entry.text), ['A', 'B']);
+    assert.deepEqual(await listed([...links, ...links], '{%mail_links:1%}'), [{ text: 'A', url: 'https://example.org/a' }, { omitted: 1 }]);
 });
 
 k.test('limit-invalid', 'a parameter that is not a positive integer falls back to 30', async () => {
-    for (const bad of ['0', '-5', 'abc', '']) assert.equal((await listed(many(40), `{%mail_links:${bad}%}`)).length, 30, bad);
+    for (const bad of ['0', '-5', 'abc', '']) assert.deepEqual(await listed(many(40), `{%mail_links:${bad}%}`), cut(30), bad);
 });
 
 k.test('two-limits', 'two tokens with different limits in one prompt resolve independently', async () => {
-    const [one, three, all] = (await resolve('{%mail_links:1%}|{%mail_links:3%}|{%mail_links%}', { selection_links: many(40) })).split('|').map(s => JSON.parse(s).length);
-    assert.deepEqual([one, three, all], [1, 3, 30]);
+    const lists = (await resolve('{%mail_links:1%}|{%mail_links:3%}|{%mail_links%}', { selection_links: many(40) })).split('|').map(s => JSON.parse(s));
+    assert.deepEqual(lists, [cut(1), cut(3), cut(30)]);
 });
 
 k.test('long-text', 'a text is cut to 100 characters, an address never', async () => {

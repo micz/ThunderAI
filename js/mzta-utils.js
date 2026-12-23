@@ -601,14 +601,16 @@ export const MAIL_LINKS_MAX = 30;
 const MAIL_LINK_TEXT_MAX = 100;
 
 // The {%mail_links%} entries of links described by mztaDescribeLink(): [{text, url}], plus
-// hidden: true on a link the reader cannot see. In document order, each entry once, the first
-// maxLinks. HTTP/HTTPS targets only, as the browser reads them (URL.href: a homograph domain shows
-// as xn--..., credentials before the host are kept), since that is what a phishing check compares
-// with the text.
+// hidden: true on a link the reader cannot see. In document order, the first maxLinks, then
+// {omitted: n} when n more were dropped. HTTP/HTTPS targets only, whatever new URL() makes one of:
+// credentials before the host, backslashes, https:/host... are phishing signals. The url is the
+// address as the browser reads it (URL.href: a homograph domain shows as xn--...).
+//
+// A text/url pair is listed once, compared on the whole text, not on the cut one: a misleading
+// second label of the same address must not be lost. Hidden only if every copy of it is.
 export function mailLinksFromDescriptions(descriptions, maxLinks = MAIL_LINKS_MAX) {
   const links = new Map();
   for (const { text, href, hidden } of descriptions) {
-    if (links.size >= maxLinks) break;
     let url;
     try {
       url = new URL(href);
@@ -616,10 +618,16 @@ export function mailLinksFromDescriptions(descriptions, maxLinks = MAIL_LINKS_MA
       continue; // no usable address
     }
     if (url.protocol !== 'http:' && url.protocol !== 'https:') continue;
-    const link = { text: truncateText(text, MAIL_LINK_TEXT_MAX), url: url.href, ...(hidden ? { hidden: true } : {}) };
-    links.set(JSON.stringify(link), link);
+    const pair = JSON.stringify([text, url.href]);
+    if (!links.has(pair)) {
+      links.set(pair, { text: truncateText(text, MAIL_LINK_TEXT_MAX), url: url.href, ...(hidden ? { hidden: true } : {}) });
+    } else if (!hidden) {
+      delete links.get(pair).hidden;
+    }
   }
-  return [...links.values()];
+  const entries = [...links.values()];
+  const omitted = entries.length - maxLinks;
+  return omitted > 0 ? [...entries.slice(0, maxLinks), { omitted }] : entries;
 }
 
 // The links of an HTML body. The parsed document is detached: nothing is loaded from it. baseHref:

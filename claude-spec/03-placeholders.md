@@ -63,7 +63,7 @@ may be left out.
 | `mail_attachments_info` | Information about the email's attachments | 1 | |
 | `mail_text_body_or_selected` | Plain text body, or selected text if any; `{%mail_text_body_or_selected:N%}` cuts it to N characters | 0 | ✓ |
 | `mail_html_body_or_selected` | HTML body, or selected HTML if any | 0 | |
-| `mail_links` | Links of the email, or of the selection if any, as a JSON array of displayed text and real address; `{%mail_links:N%}` lists up to N of them instead of 30 (see *Mail links*) | 0 | ✓ |
+| `mail_links` | Links of the email, or of the selection if any, as a JSON array of displayed text and real address; `{%mail_links:N%}` lists up to N of them instead of 30, and a last entry counts the others (see *Mail links*) | 0 | ✓ |
 | `mail_plain_text_part` | The original `text/plain` MIME part, verbatim (no HTML conversion) | 1 | |
 | `qnote_text` | Text of the QNote note attached to the email (see *The QNote placeholders*) | 1 | |
 | `qnote_datetime` | Date and time of that note, formatted like `mail_datetime` | 1 | |
@@ -936,7 +936,8 @@ Three things bite when adding one:
 
 ```json
 [{"text":"https://www.paypal.com","url":"https://suspicious-domain.example/login"},
- {"text":"Unsubscribe","url":"https://tracking.example/u?id=123","hidden":true}]
+ {"text":"Unsubscribe","url":"https://tracking.example/u?id=123","hidden":true},
+ {"omitted":12}]
 ```
 
 **Privacy.** The full addresses are sent to the AI provider, and they often carry personal tokens,
@@ -965,17 +966,25 @@ on both paths, `mailLinksFromDescriptions()` (`js/mzta-utils.js`) builds the ent
   which no HTML value keeps, so its address travels apart, in `msg_text.base_href`
   (`getMailInlineTextParts()` on the automatic paths, `getSelectedLinks` in a menu action).
 - `url` is the address as the browser reads it (`URL.href`), never cut: a homograph domain shows as
-  `xn--…`, and credentials before the host are kept (`https://paypal.com@evil.example/`).
+  `xn--…`. Whatever `new URL()` makes an HTTP/HTTPS address of is kept, since the odd spellings are
+  phishing signals too: credentials before the host (`https://paypal.com@evil.example/`), backslashes,
+  whitespace, `https:/host`.
 - `text` is what the reader sees: on one line, whitespace collapsed, the hidden parts of the label left
   out, cut to 100 characters with `truncateText()`. A link showing only an image takes the image's
   `alt`.
 - `hidden: true` marks a link that is hidden, or inside a hidden element, by the rule of the text side
   (`mztaIsHiddenElement()`: the `hidden` attribute, inline `display:none` / `visibility:hidden`; no CSS
-  class rule). Its `text` is then the whole label. It is kept because hiding a link is a spam signal.
+  class rule), or whose whole text is hidden, even next to an image with no `alt`. Its `text` is then
+  the whole label. It is kept because hiding a link is a spam signal.
 - Links inside ThunderAI's own panels are left out.
-- Identical entries are listed once, in document order, up to 30 or the N of `{%mail_links:N%}`; an N
-  that is not a positive integer falls back to 30. Whole entries are dropped, so the value is always
-  valid JSON, and nothing says that some were dropped.
+- A text/url pair is listed once, in document order, and marked hidden only if every copy of it is.
+  Pairs are compared before the text is cut (on its first 10,000 characters), so a misleading second
+  label of the same address is kept even when it starts like the first.
+- **Limit.** The first 30 entries, or the first N of `{%mail_links:N%}`; an N that is not a positive
+  integer falls back to 30. When more were found, `{"omitted": n}` is added as the last entry: a sender
+  can put harmless links before the real one, and the model must know that the list is not whole. It
+  counts the entries left out, after the duplicates are removed, and does not count in the limit.
+  Entries are dropped whole, so the value is always valid JSON.
 
 ## Native calendar categories
 
