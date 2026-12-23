@@ -23,7 +23,7 @@ name: Tom Select
 changelog: https://github.com/orchidjs/tom-select/releases
 
 file: js\lib\diff.js
-source: https://cdn.jsdelivr.net/npm/diff@9.0.0/dist/diff.js
+source: https://cdn.jsdelivr.net/npm/diff@10.0.1/dist/diff.js
 name: jsdiff
 changelog: https://github.com/kpdecker/jsdiff/blob/master/release-notes.md
 
