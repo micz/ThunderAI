@@ -2775,7 +2775,7 @@
         "message": "Det maximala antalet markerade brev som kan taggas på en gång från den sammanhangsberoende menyn. Användbart med AI- leverantörer som har en daglig begäran kvot. Automatisk taggning av inkommande meddelanden är inte begränsad. Ställ in till 0 för ingen gräns."
     },
     "prompt_add_tags_force_existing": {
-        "message": "Välj taggarna ENDAST från listan med befintliga taggar som separeras från kommatecknen, och använd dem exakt som de är skrivna, och uppfinna inte nya."
+        "message": "Välj taggarna ENDAST från listan med befintliga taggar som separeras från kommatecknen, och använd dem exakt som de är skrivna, och uppfinna inte nya"
     },
     "apiwebchat_retrying": {
         "message": "Servern är inte tillgänglig ($REASON$), försöker igen i $SECONDS$ s (försök $ATTEMPT$ $MAX$)",
@@ -2890,7 +2890,7 @@
         "message": "Närmare uppgifter"
     },
     "customPrompts_view_table": {
-        "message": "Källa:"
+        "message": "Tabell"
     },
     "customPrompts_view_switch": {
         "message": "Visa"
@@ -3521,7 +3521,7 @@
         }
     },
     "storage_disk_note": {
-        "message": "Det diskutrymme som faktiskt används är ungefär dubbelt så stort som den uppskattade storleken: varje post sparas också i en hållbar kopia, från vilken data byggs om om Thunderbird raderar databasen."
+        "message": "Det faktiska diskutrymmet som används är ungefär dubbelt så stort som den beräknade storleken: varje post sparas även i en beständig kopia, från vilken data kan återskapas om Thunderbird tar bort databasen."
     },
     "storage_last_cleanup": {
         "message": "Senaste automatiska rengöring: $DATE$, poster bort: $REMOVED$.",
@@ -3876,5 +3876,68 @@
     },
     "endpoint_tls_hint": {
         "message": "Om servern inte stöder HTTPS, lägg den bakom en omvänd proxy med TLS, eller nå den via localhost."
+    },
+    "prefs_Connection_type_Open_Responses_API": {
+        "message": "Open Responses API"
+    },
+    "prefsInfoDesc_open_responses": {
+        "message": "För att använda denna integration behöver du en tjänst eller en server som implementerar Open Responses API, till exempel Perplexity, OpenRouter, Ollama eller LM Studio. Välj en av de tillgängliga tjänsterna eller ange serveradressen, och välj därefter en modell. För en lokal server kan det krävas justeringar av CORS-inställningarna, eller att ThunderAI ges behörighet att ansluta till den."
+    },
+    "open_responses_api_request_failed": {
+        "message": "API-anrop för Open Responses misslyckades"
+    },
+    "open_responses_empty_host": {
+        "message": "Du har inte angett någon värdadress för Open Responses-API:et. Vänligen lägg till en på inställningssidan."
+    },
+    "open_responses_empty_model": {
+        "message": "Du har inte valt någon modell för Open Responses API. Vänligen välj en på inställningssidan."
+    },
+    "open_responses_Models": {
+        "message": "Open Responses API modeller"
+    },
+    "open_responses_Models_Error_fetching": {
+        "message": "Ett fel uppstod vid hämtning av modeller från Open Responses-API:et. Du kan även lägga till modellen manuellt."
+    },
+    "prefs_open_responses_AvailableServices_Info": {
+        "message": "Välj en av tjänsterna som stöder Open Responses API, eller lägg till en manuellt."
+    },
+    "prefs_open_responses_API_Key": {
+        "message": "Open Responses API nyckel"
+    },
+    "maybe_CORS_open_responses": {
+        "message": "Att använda Open Responses API med en lokal server kan kräva att CORS-inställningar konfigureras på servern."
+    },
+    "prefs_OptionText_open_responses_use_v1_info": {
+        "message": "Om detta är markerat behålls segmentet ”v1” i sökvägen för API-anrop, till exempel ”http://localhost:11434/v1/responses”."
+    },
+    "prefs_OptionText_open_responses_instructions": {
+        "message": "Instruktioner"
+    },
+    "prefs_OptionText_open_responses_instructions_Info": {
+        "message": "Ett systemmeddelande som skickas med varje anrop via ”instructions”, parametern i syfte att ge modellen kontext eller riktlinjer som gäller för varje prompt. Lämna fältet tomt om inget meddelande ska skickas."
+    },
+    "prefs_OptionText_open_responses_top_p_Info": {
+        "message": "Nucleus-sampling: modellen tar endast hänsyn till de tokens vars kumulativa sannolikhet når detta värde. Värdet kan ligga mellan 0,0 och 1,0. Lämna tomt för att använda modellens standardvärde."
+    },
+    "prefs_OptionText_open_responses_reasoning_effort_Info": {
+        "message": "Hur mycket ansträngning en resonerande modell lägger på att tänka innan den svarar, angivet som \"reasoning.effort\". Låt inställningen vara kvar på API:ets standardvärde för tjänster och modeller som inte stöder den. Ett värde som inte finns med i listan här – till exempel \"max\" hos Perplexity – kan skickas med i den extra brödtexten (body data): {\"reasoning\": {\"effort\": \"max\"}}."
+    },
+    "prefs_OptionText_open_responses_reasoning_summary_concise": {
+        "message": "Koncis"
+    },
+    "prefs_OptionText_open_responses_reasoning_summary_Info": {
+        "message": "Fråga efter en sammanfattning av modellens resonemang, skickad som \"reasoning.summary\" och visad i chatten som ett hopfällbart block. Funktionen stöds endast av vissa tjänster och modeller; låt den vara inaktiverad för övriga."
+    },
+    "prefs_OptionText_open_responses_store": {
+        "message": "Lagra svaren"
+    },
+    "prefs_OptionText_open_responses_store_info": {
+        "message": "Om detta är markerat sparar tjänsten varje svar, och nästa meddelande i chatten bygger vidare på detta (via ”previous_response_id”) istället för att hela konversationen skickas på nytt. Detta gäller endast tjänster som har stöd för funktionen; Ollama saknar till exempel stöd för detta. Om alternativet inte är markerat ber ThunderAI tjänsten att inte spara svaren."
+    },
+    "prefs_OptionText_open_responses_extra_body_info": {
+        "message": "Ytterligare parametrar som ska skickas med varje API-anrop, i form av ett JSON-objekt. Detta är användbart för alternativ som stöds av tjänsten men som inte exponeras av ThunderAI, till exempel Perplexitys webbsökning: {\"tools\": [{\"type\": \"web_search\"}]}. Parametrar som anges av ThunderAI (modell, indata, stream, instruktioner med mera) kan inte åsidosättas här."
+    },
+    "prefs_OptionText_chat_show_usage_data_open_responses_note": {
+        "message": "Med Open Responses API beror tillgängligheten på tjänsten: vissa servrar rapporterar aldrig tokenanvändning."
     }
 }
