@@ -138,12 +138,80 @@ const MZTA_HIDDEN_STYLE_RE =
 // so its rules are not even present to consult.
 function mztaStripHidden(root) {
   for (const el of root.querySelectorAll('[style], [hidden]')) {
-    if (el.hasAttribute('hidden') ||
-        MZTA_HIDDEN_STYLE_RE.test(el.getAttribute('style') || '')) {
+    if (mztaIsHiddenElement(el)) {
       el.remove();
     }
   }
   return root;
+}
+
+// The same rule for one element, without removing it.
+function mztaIsHiddenElement(el) {
+  return el.hasAttribute('hidden') || MZTA_HIDDEN_STYLE_RE.test(el.getAttribute('style') || '');
+}
+
+// The links {%mail_links%} lists: the anchors, and the areas of an image map. This and
+// mztaDescribeLink() are shared by the body (getMailLinks() in js/mzta-utils.js) and the
+// selection (getSelectedLinks in js/mzta-compose-script.js), so both see the same links.
+function mztaFindLinks(root) {
+  return [...root.querySelectorAll('a[href], area[href]')];
+}
+
+// One of those links as {text, href, hidden}. `link` is only read: it can be a live node.
+//
+// href is the address a click opens. It is resolved here, where the document is: Thunderbird
+// honors the mail's own <base href>, so a relative href can lead to a website. '' for an empty
+// href, an #anchor or an address that cannot be parsed.
+//
+// text is what the reader sees: the hidden parts of a visible link's label are left out, and a
+// link showing only an image takes the image's alt. A link hidden itself, by one of its ancestors
+// or because its whole text is, is flagged and keeps that text: hiding a link is a phishing signal.
+function mztaDescribeLink(link) {
+  let hidden = false;
+  for (let el = link; el && !hidden; el = el.parentElement) hidden = mztaIsHiddenElement(el);
+  let text = mztaLinkText(link, !hidden);
+  if (!hidden && text === '') {
+    text = mztaLinkText(link, false);
+    hidden = text !== '';
+  }
+  const raw = link.getAttribute('href').trim();
+  let href = '';
+  try {
+    if (raw && !raw.startsWith('#')) href = new URL(raw, link.baseURI).href;
+  } catch (e) { /* not an address: '' */ }
+  return { text, href, hidden };
+}
+
+// The label of a link on one line, its lines and table cells separated by a space. Read in place,
+// and no further than 10,000 characters or 2,000 nodes: far more than a real label, but in a hostile
+// mail hundreds of nested links can each hold the rest of the message, and reading every label
+// whole would block the background page.
+function mztaLinkText(link, visibleOnly) {
+  const breaks = [MZTA_PARA_BLOCK_SELECTOR, MZTA_LINE_BLOCK_SELECTOR, MZTA_LINE_VOID_SELECTOR, MZTA_LINE_CELL_SELECTOR].join(', ');
+  const oneLine = s => (s || '').replace(/\s+/g, ' ');
+  const maxChars = 10000;
+  let nodesLeft = 2000;
+  let text = '';
+  let alt = oneLine(link.getAttribute('alt')).trim(); // an <area>
+  const add = s => { text += (text === '' || text.endsWith(' ')) ? s.trimStart() : s; };
+  const read = parent => {
+    for (let node = parent.firstChild; node && text.length < maxChars && nodesLeft-- > 0; node = node.nextSibling) {
+      if (node.nodeType === 3) {
+        // In pieces: node.data would copy the whole text, however long, for each link holding it.
+        for (let at = 0; at < node.length && text.length < maxChars; at += maxChars) {
+          add(oneLine(node.substringData(at, maxChars)));
+        }
+      }
+      if (node.nodeType !== 1 || node.matches('style, script') || (visibleOnly && mztaIsHiddenElement(node))) continue;
+      if (node.matches('img')) alt = alt || oneLine(node.getAttribute('alt')).trim();
+      const separator = node.matches(breaks) ? ' ' : '';
+      add(separator);
+      read(node);
+      add(separator);
+    }
+  };
+  read(link);
+  return text.trim() || alt;
 }
 
 // Inject the line structure into `root`, IN PLACE, then let the caller read the

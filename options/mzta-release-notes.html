@@ -8,6 +8,11 @@
   <body>
     <div id="miczBackPrefs"><a href="mzta-options.html">__MSG_backToOptionsText__</a></div>
     <div id="miczRelNotes"><h1>ThunderAI Release Notes</h1>
+      <h2>Version 5.4.0 - ??/??/2027</h2>
+      <ul>
+        <li>New <i>{%mail_links%}</i> placeholder: the links of the message, or of the selected text, as a JSON list of the displayed text and the real address, hidden links included and marked. It gives a prompt that uses the plain text body the link targets, for instance to detect phishing. <i>{%mail_links:N%}</i> lists up to N links instead of 30, and a last entry tells how many were left out. No default prompt uses it: the full addresses are sent to the AI provider, and they can hold personal tokens or meeting passwords [<a href="https://github.com/micz/ThunderAI/issues/1072">#1072</a>].</li>
+        <li>...</li>
+      </ul>
       <h2>Version 5.3.1 - ??/??/2026</h2>
       <ul>
         <li>New <i>Open Responses API</i> connection, for the services that implement the open Responses API standard, such as Perplexity, OpenRouter, Ollama and LM Studio. Choose one of the available services or enter the server address. Advanced options: instructions, temperature, Top P, max output tokens, reasoning effort and summary, storing the responses, extra body data and extra headers [<a href="https://github.com/micz/ThunderAI/issues/1059">#1059</a>].</li>
