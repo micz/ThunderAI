@@ -1268,6 +1268,21 @@ export function extractJsonObject(inputString) {
   }
 }
 
+// Like extractJsonObject(), for an answer that may hold several objects: returns an array with
+// the objects of a JSON array, or with the only object when the answer is a single one.
+export function extractJsonObjects(inputString) {
+  const start = inputString.indexOf('{');
+  const isArray = start !== -1 && inputString.slice(0, start).trimEnd().endsWith('[');
+  if (!isArray) return [extractJsonObject(inputString)];
+  // Read up to the closing bracket: stopping at the last } would silently drop the last
+  // object of an answer that was cut off.
+  const items = parseJsonTolerant('[' + inputString.slice(start, inputString.lastIndexOf(']') + 1));
+  if (items.some(item => item === null || typeof item !== 'object' || Array.isArray(item))) {
+    throw new Error("The JSON array holds something other than objects.");
+  }
+  return items;
+}
+
 export function normalizeDateTimeString(str) {
   if (!str || typeof str !== 'string') return null;
   str = str.trim();
