@@ -9,7 +9,7 @@
   <li><i>[OpenAI Comp API, Google Gemini API, Claude API]</i> Fix: the replies were empty with the services that send no space after <i>data:</i> in the response stream, such as Proton Lumo [<a href="https://github.com/micz/ThunderAI/issues/1083">#1083</a>].</li>
   <li>Calendar Event and Task: the default prompts now ask the AI for a more readable description, with line breaks, paragraphs or plain-text lists where the content calls for it. If you saved a custom copy of the prompt, you get the new text only after <i>Reset to default</i> [<a href="https://github.com/micz/ThunderAI/issues/1086">#1086</a>, <a href="https://github.com/micz/ThunderAI/pull/1084">#1084</a>].</li>
   <li>Slovak (sk) translation added, thanks to <a href="https://github.com/yachtshop-sk">YACHTSHOP.SK</a>.</li>
-  <li>Markdown library updated.</li>
+  <li>Markdown and jsdiff libraries updated.</li>
   <li>...</li>
 </ul>
 <h2>Version 5.3.0 - 28/11/2026</h2>
