@@ -11,7 +11,7 @@
 
 ThunderAI is a Thunderbird add-on that brings AI directly into your mailbox: analyse, write, correct, translate, summarize, tag and optimize your emails, and turn them into calendar events or tasks — without leaving Thunderbird.
 
-You can connect it to a **cloud provider** (ChatGPT, OpenAI, Google Gemini, Claude) or keep everything **local** with Ollama or an OpenAI-compatible server.
+You can connect it to a **cloud provider** (ChatGPT, OpenAI, Google Gemini, Claude) or keep everything **local** with Ollama or a server compatible with the OpenAI API or the Open Responses API.
 
 You can also define, export and import your own **[custom prompts](https://micz.it/thunderbird-addon-thunderai/custom-prompts/)**, and use additional **[data placeholders](https://micz.it/thunderbird-addon-thunderai/data-placeholders/)** in any of them.
 
@@ -84,7 +84,8 @@ ThunderAI supports the **Thunderbird Enterprise Policies**: with `policies.json`
 | **Google Gemini** | required | Model, temperature, Top P, Top K, max output tokens, *System Instructions*, extra body data and *thinking budget* — leave the budget empty to let the model decide |
 | **Claude API** | required | Model, system prompt, max tokens, temperature, Top P, Top K, stop sequences, extended thinking budget and *effort*. The request adapts to the selected model, so the options that a model rejects are disabled instead of failing. Requires the permission *"Access your data for sites in the https://anthropic.com domain"* |
 | **Ollama** | optional | Runs fully locally: model, context size, temperature, reasoning level, system prompt, keep model loaded, extra options and forced JSON output, adapting to the selected model. The API key is needed only for the hosted API at ollama.com or for a server behind an authenticating proxy. The server must accept requests from the add-on, adding `OLLAMA_ORIGINS = moz-extension://*` to its environment variables — [more info about CORS](https://micz.it/thunderbird-addon-thunderai/ollama-cors-information/) |
-| **OpenAI Compatible** | optional | Any OpenAI-compatible server, local or remote, such as LM Studio. Ready-made configurations for **DeepSeek**, **Grok**, **Mistral**, **OpenRouter** and **Perplexity**, or set the host by hand. The *"v1"* compatibility segment can be turned off, the model name typed manually when the server exposes no models list, and extra JSON parameters and custom HTTP headers sent with every request |
+| **OpenAI Compatible** | optional | Any OpenAI-compatible server, local or remote, such as LM Studio. Ready-made configurations for **DeepSeek**, **Grok**, **Mistral** and **OpenRouter**, or set the host by hand. The *"v1"* compatibility segment can be turned off, the model name typed manually when the server exposes no models list, and extra JSON parameters and custom HTTP headers sent with every request |
+| **Open Responses API** | optional | Any service or server, local or remote, that implements the open [Open Responses](https://www.openresponses.org) standard. Ready-made configurations for **Perplexity**, **OpenRouter**, **Ollama** and **LM Studio**, or set the host by hand. Model, instructions, temperature, Top P, max output tokens, *reasoning effort* and *reasoning summary*, and optional storage of the responses on the service. The *"v1"* compatibility segment can be turned off, and extra JSON parameters and custom HTTP headers sent with every request |
 
 ## Documentation
 
