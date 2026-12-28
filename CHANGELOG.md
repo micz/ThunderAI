@@ -1,6 +1,10 @@
  # ![ThunderAI icon](images/icon-32px.png "ThunderAI") ThunderAI Release Notes
 
 
+<h2>Version 5.4.0 - ??/??/2026</h2>
+<ul>
+  <li>...</li>
+</ul>
 <h2>Version 5.3.1 - 28/12/2026</h2>
 <ul>
   <li>New <i>Open Responses API</i> connection, for the services that implement the open Responses API standard, such as Perplexity, OpenRouter, Ollama and LM Studio. Choose one of the available services or enter the server address. Advanced options: instructions, temperature, Top P, max output tokens, reasoning effort and summary, storing the responses, extra body data and extra headers [<a href="https://github.com/micz/ThunderAI/issues/1059">#1059</a>].</li>
