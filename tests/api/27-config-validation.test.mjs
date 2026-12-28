@@ -6,6 +6,7 @@
 //      google_gemini_api  google_gemini_api_key, google_gemini_model
 //      ollama_api         ollama_host, ollama_model
 //      openai_comp_api    openai_comp_host, openai_comp_model
+//      open_responses_api open_responses_host, open_responses_model
 //      anthropic_api      anthropic_api_key, anthropic_model, anthropic_version
 //  - validation is skipped when use_specific_api is true (config.api_type non-empty: the
 //    credentials come from the prompt config, not the global prefs);
@@ -14,8 +15,8 @@
 //    sends it the i18nStrings its error texts are built from ("Strings", error_stream_idle_timeout
 //    with the literal $SECONDS$ included) and api_stream_idle_timeout ("Stream idle timeout");
 //  - "Custom endpoint policy": the host of a custom endpoint (global or the prompt's own) is
-//    checked before the worker exists; refused, a config error with the localized message, and
-//    no question (nobody may be looking); allowed, the init carries approved_insecure_origins.
+//    checked before the worker exists; refused (plain http to another machine included, which
+//    nothing can approve), a config error with the localized message, and no question.
 //
 // Reached at level 1 without touching shipped code: a background context (the module reads the
 // preferences through mztaPrefs, so the core browser mock is installed - this is not a worker
@@ -52,6 +53,7 @@ const REQUIRED = {
     google_gemini_api: ['google_gemini_api_key', 'google_gemini_model'],
     ollama_api: ['ollama_host', 'ollama_model'],
     openai_comp_api: ['openai_comp_host', 'openai_comp_model'],
+    open_responses_api: ['open_responses_host', 'open_responses_model'],
     anthropic_api: ['anthropic_api_key', 'anthropic_model', 'anthropic_version'],
 };
 const FILE = {
@@ -59,10 +61,12 @@ const FILE = {
     google_gemini_api: 'model-worker-google_gemini.js',
     ollama_api: 'model-worker-ollama.js',
     openai_comp_api: 'model-worker-openai_comp.js',
+    open_responses_api: 'model-worker-open_responses.js',
     anthropic_api: 'model-worker-anthropic.js',
 };
 const VALUE = { chatgpt_api_key: 'sk-FAKE', google_gemini_api_key: 'FAKE-KEY', anthropic_api_key: 'sk-ant-FAKE',
-    ollama_host: 'http://localhost:11434', openai_comp_host: 'https://api.example.test', anthropic_version: '2023-06-01' };
+    ollama_host: 'http://localhost:11434', openai_comp_host: 'https://api.example.test', open_responses_host: 'https://api.example.test',
+    anthropic_version: '2023-06-01' };
 
 /** Global prefs with every required field of every provider filled, then `override` on top. */
 async function setPrefs(override = {}) {
@@ -152,29 +156,29 @@ k.test('specific-api-skips', 'use_specific_api (config.api_type set): no validat
     assert.equal(init.ollama_model, 'qwen3:8b');
 });
 
-// ---- spec 04 "Custom endpoint policy" [#1000]: checked before the worker exists, never asked --
+// ---- spec 04 "Custom endpoint policy" [#1000, #1062]: checked before the worker exists, never asked --
 
-const APPROVALS = '_approved_insecure_origins';
-
-for (const [llm, field] of [['ollama_api', 'ollama_host'], ['openai_comp_api', 'openai_comp_host']]) {
+for (const [llm, field] of [['ollama_api', 'ollama_host'], ['openai_comp_api', 'openai_comp_host'], ['open_responses_api', 'open_responses_host']]) {
     const slug = llm.replace(/_/g, '-');
-    k.test(`insecure-${slug}`, `${llm}: an unencrypted remote server not yet allowed is a config error, with no question and no worker`, async () => {
+    k.test(`insecure-${slug}`, `${llm}: plain http to another machine is a config error, with no question and no worker, whatever an old approval list says`, async () => {
         await setPrefs({ [field]: 'http://192.168.1.10:11434' });
-        await ctx.ctl.browser.storage.local.set({ [APPROVALS]: [] });
+        await ctx.ctl.browser.storage.local.set({ _approved_insecure_origins: ['http://192.168.1.10:11434'] });
         const before = created.length;
         const cmd = new mzta_specialCommand({ llm, config: {}, processingClient });
         await assert.rejects(cmd.initWorker(), e => e.isConfigError === true
             && e.message === browser.i18n.getMessage('endpoint_insecure_not_confirmed', ['http://192.168.1.10:11434']));
         assert.equal(created.length, before);
+        await ctx.ctl.browser.storage.local.remove('_approved_insecure_origins');
     });
 
-    k.test(`approved-${slug}`, `${llm}: once allowed, the worker gets the allowed origins in its init message`, async () => {
-        await setPrefs({ [field]: 'http://192.168.1.10:11434/' });
-        await ctx.ctl.browser.storage.local.set({ [APPROVALS]: ['http://192.168.1.10:11434'] });
-        const cmd = new mzta_specialCommand({ llm, config: {}, processingClient });
-        await cmd.initWorker();
-        assert.deepEqual(cmd.worker.posted[0].approved_insecure_origins, ['http://192.168.1.10:11434']);
-        await ctx.ctl.browser.storage.local.set({ [APPROVALS]: [] });
+    k.test(`allowed-${slug}`, `${llm}: loopback over http and a remote https server get a worker, with no approval list in the init`, async () => {
+        for (const host of ['http://localhost:11434', 'https://192.168.1.10:11434/']) {
+            await setPrefs({ [field]: host });
+            const cmd = new mzta_specialCommand({ llm, config: {}, processingClient });
+            await cmd.initWorker();
+            assert.equal(cmd.worker.posted[0][field], host);
+            assert.equal('approved_insecure_origins' in cmd.worker.posted[0], false);
+        }
     });
 
     k.test(`credentials-${slug}`, `${llm}: a user name or password in the address is a config error`, async () => {

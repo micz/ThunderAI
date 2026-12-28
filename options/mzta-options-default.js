@@ -37,7 +37,8 @@ export const valid_connection_types = [
     'google_gemini_api',
     'anthropic_api',
     'ollama_api',
-    'openai_comp_api'
+    'openai_comp_api',
+    'open_responses_api'
 ];
 
 export const integration_options_config = {
@@ -97,6 +98,33 @@ export const integration_options_config = {
         // A JSON object of request headers, sent with every request of the connection.
         extra_headers: ''
     },
+    // The Open Responses spec (POST {host}[/v1]/responses) [#1059]. Only spec fields are
+    // sent; see js/api/open_responses.js.
+    open_responses: {
+        host: '',
+        model: '',
+        api_key: '',
+        use_v1: true,
+        chat_name: 'Open Responses',
+        // Sent as the top-level `instructions` field (the system prompt) when not empty.
+        instructions: '',
+        // Kept as strings, not numbers: an empty pref must stay distinguishable
+        // from a legitimate 0, which is a valid value for both.
+        temperature: '',
+        top_p: '',
+        // 0 = not sent; otherwise at least 16, as for the OpenAI Responses integration.
+        max_output_tokens: 0,
+        // '' (not sent) or a value of the spec's enumeration, sent as reasoning.effort /
+        // reasoning.summary. An extra_body `reasoning` entry wins.
+        reasoning_effort: '',
+        reasoning_summary: '',
+        // Off: stateless, the whole history with every turn. On: store: true and the next
+        // turn continues with previous_response_id.
+        store: false,
+        extra_body: '',
+        // A JSON object of request headers, sent with every request of the connection.
+        extra_headers: ''
+    },
     google_gemini: {
         api_key: '',
         model: '',
@@ -149,6 +177,13 @@ export const integration_content_fields = {
         json: ['extra_body'],
         // Request headers carry no mail content, and may carry a secret.
         nonContent: ['host', 'model', 'api_key', 'chat_name', 'temperature', 'reasoning_effort', 'extra_headers']
+    },
+    open_responses: {
+        text: ['instructions'],
+        json: ['extra_body'],
+        // Request headers carry no mail content, and may carry a secret.
+        nonContent: ['host', 'model', 'api_key', 'chat_name', 'temperature', 'top_p',
+            'reasoning_effort', 'reasoning_summary', 'extra_headers']
     },
     google_gemini: {
         text: ['system_instruction'],
@@ -222,7 +257,7 @@ export const prefs_default = {
     reply_type: 'reply_all',
     // Empty means "no AI connection selected yet": a new user is guided to the setup wizard
     // instead of having a provider forced on them.
-    // Values: 'chatgpt_web', 'chatgpt_api', 'ollama_api', 'openai_comp_api', 'google_gemini_api', 'anthropic_api'
+    // Values: 'chatgpt_web', 'chatgpt_api', 'ollama_api', 'openai_comp_api', 'open_responses_api', 'google_gemini_api', 'anthropic_api'
     connection_type: '',
     chatgpt_web_model: '',
     chatgpt_web_tempchat: false,

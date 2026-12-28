@@ -33,7 +33,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       'google_gemini_api_key',
       'anthropic_api_key',
       'ollama_host',
-      'openai_comp_host'
+      'openai_comp_host',
+      'open_responses_host'
     ]);
     taLog = new taLogger("mzta-popup",prefs.do_debug);
     i18n.updateDocument();
@@ -137,6 +138,7 @@ function isConnectionConfigured(prefs){
         case 'anthropic_api':      return !!(prefs.anthropic_api_key || '').trim();
         case 'ollama_api':         return !!(prefs.ollama_host || '').trim();
         case 'openai_comp_api':    return !!(prefs.openai_comp_host || '').trim();
+        case 'open_responses_api': return !!(prefs.open_responses_host || '').trim();
         case 'chatgpt_web':
         default:                   return true;
     }

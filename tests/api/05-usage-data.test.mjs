@@ -31,6 +31,7 @@ const MODULES = {
     google_gemini: await import('../../js/api/google_gemini.js'),
     ollama: await import('../../js/api/ollama.js'),
     openai_comp: await import('../../js/api/openai_comp.js'),
+    open_responses: await import('../../js/api/open_responses.js'),
 };
 
 const TOKEN_FIELDS = ['input_tokens', 'output_tokens', 'total_tokens', 'cached_input_tokens', 'cache_creation_tokens',

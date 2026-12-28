@@ -252,7 +252,6 @@ export class OpenAIComp {
   reasoning_effort = '';
   extra_body = '';
   extra_headers = '';
-  approved_insecure_origins = [];
   // The redirect outcome of the last request (see checkRedirected() in api-retry.js):
   // null when it says nothing, {redirected: false} for a success with no redirect, or
   // {redirected: true, url, failed}. The caller saves it (js/mzta-endpoint-redirects.js);
@@ -269,7 +268,6 @@ export class OpenAIComp {
     reasoning_effort = '',
     extra_body = '',
     extra_headers = '',
-    approved_insecure_origins = [],
   } = {}) {
     this.host = (host || '').trim().replace(/\/+$/, "");
     this.model = model;
@@ -280,16 +278,13 @@ export class OpenAIComp {
     this.reasoning_effort = typeof reasoning_effort === 'string' ? reasoning_effort.trim() : '';
     this.extra_body = extra_body;
     this.extra_headers = extra_headers;
-    // The unencrypted origins the caller confirmed (js/mzta-endpoint-approvals.js):
-    // the endpoint is checked against them before every request [#1000].
-    this.approved_insecure_origins = Array.isArray(approved_insecure_origins) ? approved_insecure_origins : [];
   }
 
   // The error result of a request that must not be sent, or null. Same contract as a
   // network failure, so every caller already handles it; the callers that can show a
   // localized message check the endpoint themselves before getting here.
   _endpointRefused = () => {
-    const check = checkEndpoint(this.host, this.approved_insecure_origins);
+    const check = checkEndpoint(this.host);
     if (check.ok) return null;
     console.error("[ThunderAI] OpenAI Comp API request not sent: " + endpointProblemText(check.problem));
     return { ok: false, is_exception: true, is_aborted: false, endpoint_problem: check.problem,

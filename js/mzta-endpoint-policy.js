@@ -17,17 +17,19 @@
  */
 
 // The rules a custom API endpoint (Ollama, OpenAI Compatible) must follow before
-// any request is sent to it [#1000]:
+// any request is sent to it [#1000, #1062]:
 //  - only http: and https: URLs;
 //  - no user name or password in the URL;
-//  - plain http: only to a loopback host, or to an origin the user approved
-//    (js/mzta-endpoint-approvals.js keeps that list).
+//  - plain http: only to a loopback host. Everything that leaves this machine goes over
+//    an encrypted channel: there is no way to approve an unencrypted remote server. A
+//    remote http: address is upgraded to https: where it is entered
+//    (upgradeInsecureEndpoint()), and refused if it reaches a request anyway.
 //
 // Pure functions, with no WebExtension or DOM dependency: the API classes in js/api/
 // call them inside the Web Workers too. Nothing here ever logs a URL.
 //
-// The approach (an allowlist of approved http: origins, the loopback rule, refusing
-// credentials in the URL) follows Pedro Madruga's endpoint policy in his ThunderAI fork,
+// The approach (the loopback rule, refusing credentials in the URL) follows Pedro
+// Madruga's endpoint policy in his ThunderAI fork,
 // https://github.com/pmadruga/thunderai-sidebar/blob/12255dfc75a1b6eeeb0ab92e90865c14c29ee796/js/endpoint-policy.js
 // (GPL-3.0), adapted to this codebase.
 
@@ -35,7 +37,7 @@ export const ENDPOINT_PROBLEM = {
     INVALID: 'invalid',          // empty, or not a URL at all
     SCHEME: 'scheme',            // a URL, but neither http: nor https:
     CREDENTIALS: 'credentials',  // a user name or a password in the URL
-    INSECURE: 'insecure',        // http: to a non-loopback host not yet approved
+    INSECURE: 'insecure',        // http: to a non-loopback host
 };
 
 /**
@@ -82,41 +84,43 @@ export function isLoopbackHost(hostname) {
 
 /**
  * True when the endpoint is a valid http: URL to a host that is not loopback: the
- * requests would travel unencrypted to another machine, which the user has to
- * accept first. False for anything else, an unusable URL included (parseEndpoint()
- * says why that one cannot be used).
+ * requests would travel unencrypted to another machine, which is never allowed. False
+ * for anything else, an unusable URL included (parseEndpoint() says why that one cannot
+ * be used).
  *
  * @param {string|URL} value
  */
-export function needsInsecureConfirmation(value) {
+export function isInsecureRemoteEndpoint(value) {
     const parsed = parseEndpoint(value instanceof URL ? value.href : value);
     return parsed.ok && parsed.url.protocol === 'http:' && !isLoopbackHost(parsed.url.hostname);
 }
 
 /**
- * The origin an approval is stored under, or '' when the value is not a usable URL.
+ * The address with its plain http: scheme replaced by https: when it is an unencrypted
+ * remote endpoint (isInsecureRemoteEndpoint()), or the value unchanged otherwise. Only
+ * the scheme is rewritten, the rest of the text is kept as typed (surrounding spaces
+ * aside): an explicit port stays, so http://host:11434 becomes https://host:11434.
  *
  * @param {string} value
+ * @returns {string}
  */
-export function endpointOrigin(value) {
-    const parsed = parseEndpoint(value);
-    return parsed.ok ? parsed.url.origin : '';
+export function upgradeInsecureEndpoint(value) {
+    if (typeof value !== 'string' || !isInsecureRemoteEndpoint(value)) return value;
+    return value.trim().replace(/^http:/i, 'https:');
 }
 
 /**
  * Whether a request may be sent to this endpoint.
  *
  * @param {string} value the host as configured
- * @param {string[]} approvedOrigins the approved http: origins (URL.origin form)
  * @returns {{ok: true, url: URL} | {ok: false, problem: string, origin: string}}
- *   origin is set for ENDPOINT_PROBLEM.INSECURE only, so the caller can ask about it
+ *   origin is set for ENDPOINT_PROBLEM.INSECURE only, for the message
  */
-export function checkEndpoint(value, approvedOrigins = []) {
+export function checkEndpoint(value) {
     const parsed = parseEndpoint(value);
     if (!parsed.ok) return { ok: false, problem: parsed.problem, origin: '' };
     const url = parsed.url;
-    if (url.protocol === 'http:' && !isLoopbackHost(url.hostname)
-        && !(Array.isArray(approvedOrigins) && approvedOrigins.includes(url.origin))) {
+    if (url.protocol === 'http:' && !isLoopbackHost(url.hostname)) {
         return { ok: false, problem: ENDPOINT_PROBLEM.INSECURE, origin: url.origin };
     }
     return { ok: true, url };
@@ -134,7 +138,7 @@ export function maskUrlCredentials(text) {
 
 // English text of a problem, for the API classes' error results: a Web Worker has no
 // browser.i18n. The pages and the background show the localized messages of
-// js/mzta-endpoint-approvals.js instead, before a request is ever attempted.
+// js/mzta-endpoint-access.js instead, before a request is ever attempted.
 export function endpointProblemText(problem) {
     switch (problem) {
         case ENDPOINT_PROBLEM.SCHEME:
@@ -142,7 +146,7 @@ export function endpointProblemText(problem) {
         case ENDPOINT_PROBLEM.CREDENTIALS:
             return 'the server address must not contain a user name or password';
         case ENDPOINT_PROBLEM.INSECURE:
-            return 'the unencrypted (http://) connection to this server has not been confirmed in the ThunderAI settings';
+            return 'plain http:// is allowed only for a server on this computer (localhost): use https:// for any other server';
         default:
             return 'the server address is not a valid URL';
     }

@@ -23,12 +23,12 @@ name: Tom Select
 changelog: https://github.com/orchidjs/tom-select/releases
 
 file: js\lib\diff.js
-source: https://cdn.jsdelivr.net/npm/diff@9.0.0/dist/diff.js
+source: https://cdn.jsdelivr.net/npm/diff@10.0.1/dist/diff.js
 name: jsdiff
 changelog: https://github.com/kpdecker/jsdiff/blob/master/release-notes.md
 
 file: api_webchat/markdown-it.min.js
-source: https://cdn.jsdelivr.net/npm/markdown-it@15.0.3/dist/browser/markdown-it.umd.min.js
+source: https://cdn.jsdelivr.net/npm/markdown-it@15.2.2/dist/browser/markdown-it.umd.min.js
 name: markdown-it
 changelog: https://github.com/markdown-it/markdown-it/blob/master/CHANGELOG.md
 

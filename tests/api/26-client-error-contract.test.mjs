@@ -1,4 +1,4 @@
-// Spec 04 "Error contract between js/api/* and workers", for the five provider classes:
+// Spec 04 "Error contract between js/api/* and workers", for the six provider classes:
 //  - network-level exception (unreachable, DNS, CORS, per-attempt timeout once the retries are
 //    used up): fetchResponse() returns a plain object {ok: false, is_exception: true, is_aborted,
 //    error} with NO status and NO statusText, `error` already including the provider name;
@@ -21,6 +21,7 @@ const { Anthropic } = await import('../../js/api/anthropic.js');
 const { GoogleGemini } = await import('../../js/api/google_gemini.js');
 const { Ollama } = await import('../../js/api/ollama.js');
 const { OpenAIComp } = await import('../../js/api/openai_comp.js');
+const { OpenResponses } = await import('../../js/api/open_responses.js');
 const { OpenAI } = await import('../../js/api/openai_responses.js');
 
 const MSG = [{ role: 'user', content: 'Hi' }];
@@ -64,6 +65,16 @@ const PROVIDERS = {
         modelsUrl: 'https://api.example.test/v1/models',
         models: { object: 'list', data: [{ id: 'm', object: 'model' }] },
         error: apiFixture('openai_comp.json').error_401.body,
+    },
+    open_responses: {
+        name: /Open Responses/,
+        make: () => new OpenResponses({ host: 'https://api.example.test', model: 'm', apiKey: 'sk-FAKE', stream: true }),
+        custom: true,
+        chat: (c, rc) => c.fetchResponse(MSG, null, rc),
+        chatUrl: 'https://api.example.test/v1/responses',
+        modelsUrl: 'https://api.example.test/v1/models',
+        models: { object: 'list', data: [{ id: 'm', object: 'model' }] },
+        error: apiFixture('open_responses.json').error_400_model.body,
     },
     openai_responses: {
         name: /OpenAI/,
@@ -144,7 +155,9 @@ for (const [id, P] of Object.entries(PROVIDERS)) {
     k.test(id + '-models-no-list', `${id}: fetchModels() on a 200 with no model list`, async () => {
         net.expect(P.modelsUrl, () => jsonResponse({}));
         const r = await P.make().fetchModels({ maxRetries: 0 });
-        if (id === 'openai_comp') {
+        if (id === 'openai_comp' || id === 'open_responses') {
+            // /models is not part of the Open Responses spec: a server without a list gives
+            // an empty one, and the model is entered by hand.
             assert.deepEqual(r, { ok: true, response: [] });
         } else if (id === 'ollama') {
             assert.equal(r.ok, true);

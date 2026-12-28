@@ -257,7 +257,7 @@
         "message": "An der Cursorposition einfügen"
     },
     "chatgpt_win_working": {
-        "message": "Arbeit in Arbeit..."
+        "message": "In Arbeit..."
     },
     "chatgpt_win_job_completed": {
         "message": "Abgeschlossen!"
@@ -628,6 +628,69 @@
     "prefs_OptionText_openai_comp_extra_headers_info": {
         "message": "Zusätzliche HTTP-Header, die bei jeder Anfrage an diesen Dienst mitgesendet werden, als JSON-Objekt mit Textwerten, zum Beispiel {\"x-opencode-session\": \"thunderai\"} oder {\"api-key\": \"your-key\"}. Nützlich für Dienste und Gateways, die eigene Header verlangen. Die von ThunderAI gesetzten Header (Content-Type und Authorization, wenn ein API-Schlüssel gesetzt ist) können hier nicht überschrieben werden. Ein ungültiger Header wird ignoriert."
     },
+    "prefs_Connection_type_Open_Responses_API": {
+        "message": "Open Responses API"
+    },
+    "prefsInfoDesc_open_responses": {
+        "message": "Um diese Integration zu verwenden, benötigen Sie einen Dienst oder einen Server, der die Open Responses API implementiert, wie Perplexity, OpenRouter, Ollama oder LM Studio. Wählen Sie einen der verfügbaren Dienste aus oder geben Sie die Serveradresse ein und wählen Sie dann ein Modell. Bei einem lokalen Server müssen eventuell die CORS-Einstellungen konfiguriert werden, oder ThunderAI benötigt die Berechtigung, ihn zu erreichen."
+    },
+    "open_responses_api_request_failed": {
+        "message": "Open Responses API-Anfrage fehlgeschlagen"
+    },
+    "open_responses_empty_host": {
+        "message": "Sie haben keine Host-Adresse für die Open Responses API hinzugefügt. Bitte fügen Sie eine auf der Optionsseite ein."
+    },
+    "open_responses_empty_model": {
+        "message": "Sie haben kein Modell für die Open Responses API ausgewählt. Bitte wählen Sie eines auf der Optionsseite aus."
+    },
+    "open_responses_Models": {
+        "message": "Open Responses API-Modelle"
+    },
+    "open_responses_Models_Error_fetching": {
+        "message": "Fehler beim Abrufen der Open Responses API-Modelle. Sie können das Modell auch manuell hinzufügen."
+    },
+    "prefs_open_responses_AvailableServices_Info": {
+        "message": "Wählen Sie einen der Dienste aus, die die Open Responses API unterstützen, oder fügen Sie einen manuell ein."
+    },
+    "prefs_open_responses_API_Key": {
+        "message": "Open Responses API-Schlüssel"
+    },
+    "maybe_CORS_open_responses": {
+        "message": "Die Verwendung der Open Responses API mit einem lokalen Server kann erfordern, die CORS-Einstellungen auf dem Server zu konfigurieren."
+    },
+    "prefs_OptionText_open_responses_use_v1_info": {
+        "message": "Wenn aktiviert, wird das \"v1\"-Segment im Pfad der API-Aufrufe beibehalten, z.B. \"http://localhost:11434/v1/responses\"."
+    },
+    "prefs_OptionText_open_responses_instructions": {
+        "message": "Anweisungen"
+    },
+    "prefs_OptionText_open_responses_instructions_Info": {
+        "message": "Eine Systemnachricht, die bei jeder Anfrage als Parameter \"instructions\" gesendet wird, um dem Modell Kontext oder Richtlinien zu geben, die für jeden Prompt gelten. Leer lassen, um keine zu senden."
+    },
+    "prefs_OptionText_open_responses_top_p_Info": {
+        "message": "Nucleus Sampling: Das Modell berücksichtigt nur die Tokens, deren kumulative Wahrscheinlichkeit diesen Wert erreicht. Bereich von 0,0 bis 1,0. Leer lassen, um den Standardwert des Modells zu verwenden."
+    },
+    "prefs_OptionText_open_responses_reasoning_effort_Info": {
+        "message": "Wie viel Aufwand ein Reasoning-Modell vor der Antwort ins Nachdenken steckt, gesendet als \"reasoning.effort\". Belassen Sie es bei Diensten und Modellen, die dies nicht unterstützen, auf API-Standard. Ein hier nicht aufgeführter Wert, wie \"max\" bei Perplexity, kann über die zusätzlichen Body-Daten gesendet werden: {\"reasoning\": {\"effort\": \"max\"}}."
+    },
+    "prefs_OptionText_open_responses_reasoning_summary_concise": {
+        "message": "Knapp"
+    },
+    "prefs_OptionText_open_responses_reasoning_summary_Info": {
+        "message": "Fordert eine Zusammenfassung des Reasoning des Modells an, gesendet als \"reasoning.summary\" und im Chat als einklappbarer Block angezeigt. Nur einige Dienste und Modelle unterstützen dies: Lassen Sie es für die anderen deaktiviert."
+    },
+    "prefs_OptionText_open_responses_store": {
+        "message": "Antworten speichern"
+    },
+    "prefs_OptionText_open_responses_store_info": {
+        "message": "Wenn aktiviert, speichert der Dienst jede Antwort, und die nächste Nachricht im Chat knüpft daran an (\"previous_response_id\"), statt die gesamte Unterhaltung erneut zu senden. Nur für Dienste, die dies unterstützen: Ollama zum Beispiel nicht. Wenn deaktiviert, bittet ThunderAI den Dienst, die Antworten nicht zu speichern."
+    },
+    "prefs_OptionText_open_responses_extra_body_info": {
+        "message": "Zusätzliche Parameter, die bei jedem API-Aufruf mitgesendet werden, als JSON-Objekt. Nützlich für Optionen, die dieser Dienst unterstützt, ThunderAI aber nicht anbietet, wie die Websuche von Perplexity: {\"tools\": [{\"type\": \"web_search\"}]}. Die von ThunderAI gesetzten Parameter (model, input, stream, instructions...) können hier nicht überschrieben werden."
+    },
+    "prefs_OptionText_chat_show_usage_data_open_responses_note": {
+        "message": "Bei der Open Responses API hängt die Verfügbarkeit vom Dienst ab: Manche Server melden die Token-Nutzung nie."
+    },
     "prefs_extra_headers_error_name": {
         "message": "\"$header_name$\" ist kein gültiger Header-Name: Verwenden Sie nur Buchstaben, Ziffern und Zeichen wie - oder _.",
         "placeholders": {
@@ -909,7 +972,7 @@
         "message": "Ein neues Kalenderevent hinzufügen"
     },
     "prompt_get_calendar_event_full_text": {
-        "message": "Extrahieren Sie alle relevanten Details, die erforderlich sind, um ein Kalenderevent aus dem folgenden Text zu erstellen. Die extrahierten Informationen sollten Folgendes enthalten:\n- Ereignistitel\n- Ereignisbeschreibung (eine kurze Zusammenfassung des E-Mail-Kontexts, der Hauptthemen/Agenda, der Aktionspunkte sowie aller Videokonferenz-Links oder Zugangsdaten)\n- Startdatum und -uhrzeit (einschließlich Zeitzone, falls angegeben)\n- Enddatum und -uhrzeit (einschließlich Zeitzone, falls angegeben)\n- Ganztägig (falls erwähnt)\n- Ort (falls erwähnt, spezifisches Gebäude, Raum oder online mit Link)\n- Teilnehmer\n- Kategorien (falls erwähnt)\nStellen Sie sicher, dass die Daten klar und konsistent formatiert sind, sodass sie direkt für die Erstellung eines Kalenderevents verwendet werden können.\nFalls relative Zeitangaben enthalten sind, beachten Sie, dass Datum und Uhrzeit der E-Mail \"{%mail_datetime%}\" sind. Berechnen Sie das Startdatum und die Startzeit basierend auf diesem Bezugspunkt. Falls das berechnete Startdatum und die Startzeit vor \"{%current_datetime%}\" liegen, berechnen Sie Startdatum und -zeit erneut, wobei Sie \"{%current_datetime%}\" als Grundlage verwenden.\nFalls keine Dauer angegeben ist, setzen Sie sie auf eine Stunde.\nDas sind die Teilnehmer: {%author%}, {%recipients%}, {%cc_list%}. Falls vorhanden, meine Adresse ausschließen: {%account_email_address%}.\nDas sind die verfügbaren Kategorien: {%calendar_categories%}. Wählen Sie nur die aus, die zum Ereignis passen, mit ihrem genauen Namen; falls keine passt, verwenden Sie eine leere Liste.\nWenn es sich um ein ganztägiges Ereignis handelt, muss endDate ein Tag nach startDate liegen und die Zeit auf \"T000000\" eingestellt sein.\nFalls Sie eine oder mehrere der erforderlichen Informationen nicht erhalten können, antworten Sie mit einem leeren String.\nErstellen Sie eine Antwort ausschließlich im JSON-Format. Fügen Sie keinen zusätzlichen Text oder Erklärungen hinzu; geben Sie nur das JSON an. Verwenden Sie folgendes Format:\n{\n \"startDate\": \"YYYYMMDDTHHMMSS\",\n \"endDate\": \"YYYYMMDDTHHMMSS\",\n \"summary\": \"Zusammenfassung des Kalenderevents hier\",\n\"description\": \"Detaillierte Ereignisbeschreibung einschließlich Agenda, Aktionspunkten und relevanter Notizen aus der E-Mail.\",\n \"forceAllDay\": false,\n \"location\": \"Ort oder URL hier\",\n\"attendees\": [\"attendee1@example.com\", \"attendee2@example.com\", \"attendee3@example.com\"],\n\"categories\": [\"category1\", \"category2\"]\n}\nHier ist der Text: \"{%mail_text_body_or_selected%}\""
+        "message": "Extrahieren Sie alle relevanten Details, die erforderlich sind, um ein Kalenderevent aus dem folgenden Text zu erstellen. Die extrahierten Informationen sollten Folgendes enthalten:\n- Ereignistitel\n- Ereignisbeschreibung (eine kurze Zusammenfassung des E-Mail-Kontexts, der Hauptthemen/Agenda, der Aktionspunkte sowie aller Videokonferenz-Links oder Zugangsdaten; nur reiner Text, kein Markdown; wo es der Inhalt erfordert, Zeilenumbrüche, Absätze oder Listen in reinem Text zur besseren Lesbarkeit verwenden)\n- Startdatum und -uhrzeit (einschließlich Zeitzone, falls angegeben)\n- Enddatum und -uhrzeit (einschließlich Zeitzone, falls angegeben)\n- Ganztägig (falls erwähnt)\n- Ort (falls erwähnt, spezifisches Gebäude, Raum oder online mit Link)\n- Teilnehmer\n- Kategorien (falls erwähnt)\nStellen Sie sicher, dass die Daten klar und konsistent formatiert sind, sodass sie direkt für die Erstellung eines Kalenderevents verwendet werden können.\nFalls relative Zeitangaben enthalten sind, beachten Sie, dass Datum und Uhrzeit der E-Mail \"{%mail_datetime%}\" sind. Berechnen Sie das Startdatum und die Startzeit basierend auf diesem Bezugspunkt. Falls das berechnete Startdatum und die Startzeit vor \"{%current_datetime%}\" liegen, berechnen Sie Startdatum und -zeit erneut, wobei Sie \"{%current_datetime%}\" als Grundlage verwenden.\nFalls keine Dauer angegeben ist, setzen Sie sie auf eine Stunde.\nDas sind die Teilnehmer: {%author%}, {%recipients%}, {%cc_list%}. Falls vorhanden, meine Adresse ausschließen: {%account_email_address%}.\nDas sind die verfügbaren Kategorien: {%calendar_categories%}. Wählen Sie nur die aus, die zum Ereignis passen, mit ihrem genauen Namen; falls keine passt, verwenden Sie eine leere Liste.\nWenn es sich um ein ganztägiges Ereignis handelt, muss endDate ein Tag nach startDate liegen und die Zeit auf \"T000000\" eingestellt sein.\nFalls Sie eine oder mehrere der erforderlichen Informationen nicht erhalten können, antworten Sie mit einem leeren String.\nErstellen Sie eine Antwort ausschließlich im JSON-Format. Fügen Sie keinen zusätzlichen Text oder Erklärungen hinzu; geben Sie nur das JSON an. Verwenden Sie folgendes Format:\n{\n \"startDate\": \"YYYYMMDDTHHMMSS\",\n \"endDate\": \"YYYYMMDDTHHMMSS\",\n \"summary\": \"Zusammenfassung des Kalenderevents hier\",\n\"description\": \"Eine kurze Zusammenfassung des E-Mail-Kontexts, der Hauptthemen/Agenda, der Aktionspunkte sowie aller Videokonferenz-Links oder Zugangsdaten; nur reiner Text, kein Markdown; wo es der Inhalt erfordert, Zeilenumbrüche, Absätze oder Listen in reinem Text zur besseren Lesbarkeit verwenden\",\n \"forceAllDay\": false,\n \"location\": \"Ort oder URL hier\",\n\"attendees\": [\"attendee1@example.com\", \"attendee2@example.com\", \"attendee3@example.com\"],\n\"categories\": [\"category1\", \"category2\"]\n}\nHier ist der Text: \"{%mail_text_body_or_selected%}\""
     },
     "prefs_OptionText_get_calendar_event": {
         "message": "Ein neues Kalenderevent aus ausgewähltem Text hinzufügen"
@@ -1407,7 +1470,7 @@
         "message": "Zusätzliche Eigenschaften ausblenden"
     },
     "prompt_get_task_full_text": {
-        "message": "Extrahiere alle relevanten Details, die erforderlich sind, um eine Aufgabe aus dem folgenden Text zu erstellen. Die extrahierten Informationen sollten Folgendes umfassen:\n- Startdatum und -uhrzeit (einschließlich Zeitzone, falls angegeben)\n- Fälligkeitsdatum und -uhrzeit (einschließlich Zeitzone, falls angegeben)\n- Aufgabenbeschreibung\n- Beschreibung der Aufgabe (eine kurze Zusammenfassung des E-Mail-Kontexts, der Hauptthemen und Aktionspunkte)\n- Ort (falls erwähnt, spezifisches Gebäude, Raum oder online mit Link)\nStelle sicher, dass die Daten klar und einheitlich formatiert sind, sodass sie direkt zur Erstellung einer Aufgabe verwendet werden können.\nWenn relative Zeitangaben vorhanden sind, beachte, dass das Datum und die Uhrzeit der E-Mail \"{%mail_datetime%}\" sind. Berechne das Startdatum und die Startzeit basierend auf diesem Bezugspunkt. Falls das berechnete Startdatum und die Startzeit vor \"{%current_datetime%}\" liegen, berechne das Startdatum und die Startzeit erneut unter Verwendung von \"{%current_datetime%}\" als Ausgangspunkt.\nWenn du eine oder mehrere der erforderlichen Informationen nicht erhalten kannst, gib bitte einen leeren String zurück.\nErzeuge eine Antwort ausschließlich im JSON-Format. Füge keinen zusätzlichen Text oder Erklärungen hinzu – liefere nur das JSON. Verwende folgendes Format:\n{\n\"initialDate\": \"YYYYMMDDTHHMMSS\",\n\"dueDate\": \"YYYYMMDDTHHMMSS\",\n\"summary\": \"Aufgabenbeschreibung hier\",\n\"description\": \"Detaillierte Beschreibung der Aufgabe einschließlich Aktionspunkten und relevanter Notizen aus der E-Mail.\",\n\"location\": \"Ort oder URL hier\"\n}\nWenn keine Informationen über die Daten vorhanden sind, lasse sie weg.\nHier ist der Text: \"{%selected_text%}\""
+        "message": "Extrahiere alle relevanten Details, die erforderlich sind, um eine Aufgabe aus dem folgenden Text zu erstellen. Die extrahierten Informationen sollten Folgendes umfassen:\n- Startdatum und -uhrzeit (einschließlich Zeitzone, falls angegeben)\n- Fälligkeitsdatum und -uhrzeit (einschließlich Zeitzone, falls angegeben)\n- Aufgabenbeschreibung\n- Beschreibung der Aufgabe (eine kurze Zusammenfassung des E-Mail-Kontexts, der Hauptthemen und Aktionspunkte; nur reiner Text, kein Markdown; wo es der Inhalt erfordert, Zeilenumbrüche, Absätze oder Listen in reinem Text zur besseren Lesbarkeit verwenden)\n- Ort (falls erwähnt, spezifisches Gebäude, Raum oder online mit Link)\nStelle sicher, dass die Daten klar und einheitlich formatiert sind, sodass sie direkt zur Erstellung einer Aufgabe verwendet werden können.\nWenn relative Zeitangaben vorhanden sind, beachte, dass das Datum und die Uhrzeit der E-Mail \"{%mail_datetime%}\" sind. Berechne das Startdatum und die Startzeit basierend auf diesem Bezugspunkt. Falls das berechnete Startdatum und die Startzeit vor \"{%current_datetime%}\" liegen, berechne das Startdatum und die Startzeit erneut unter Verwendung von \"{%current_datetime%}\" als Ausgangspunkt.\nWenn du eine oder mehrere der erforderlichen Informationen nicht erhalten kannst, gib bitte einen leeren String zurück.\nErzeuge eine Antwort ausschließlich im JSON-Format. Füge keinen zusätzlichen Text oder Erklärungen hinzu – liefere nur das JSON. Verwende folgendes Format:\n{\n\"initialDate\": \"YYYYMMDDTHHMMSS\",\n\"dueDate\": \"YYYYMMDDTHHMMSS\",\n\"summary\": \"Aufgabenbeschreibung hier\",\n\"description\": \"Eine kurze Zusammenfassung des E-Mail-Kontexts, der Hauptthemen und Aktionspunkte; nur reiner Text, kein Markdown; wo es der Inhalt erfordert, Zeilenumbrüche, Absätze oder Listen in reinem Text zur besseren Lesbarkeit verwenden\",\n\"location\": \"Ort oder URL hier\"\n}\nWenn keine Informationen über die Daten vorhanden sind, lasse sie weg.\nHier ist der Text: \"{%selected_text%}\""
     },
     "prompt_proofread_this_full_text": {
         "message": "Bitte korrigieren Sie die folgende E-Mail und beheben Sie alle Rechtschreib- oder Grammatikfehler. Antworten Sie nur mit dem korrigierten Text, ohne zusätzliche Kommentare oder sonstigen Text.\n\n„{%selected_html%}“"
@@ -4079,16 +4142,8 @@
     "endpoint_error_credentials": {
         "message": "Die Serveradresse enthält einen Benutzernamen oder ein Passwort. Zu Ihrer Sicherheit akzeptiert ThunderAI diese nicht in der Adresse: Entfernen Sie sie und verwenden Sie das Feld für den API-Schlüssel, falls der Server einen benötigt."
     },
-    "endpoint_insecure_confirm": {
-        "message": "Der Server $origin$ verwendet eine unverschlüsselte Verbindung (http://).\n\nDer Inhalt Ihrer E-Mails und Ihr API-Schlüssel würden als Klartext über das Netzwerk übertragen: Jeder im Netzwerk zwischen Ihnen und dem Server könnte sie lesen oder verändern. Verwenden Sie https://, wann immer der Server es unterstützt.\n\nMöchten Sie die unverschlüsselte Verbindung zu diesem Server trotzdem zulassen?",
-        "placeholders": {
-            "origin": {
-                "content": "$1"
-            }
-        }
-    },
     "endpoint_insecure_not_confirmed": {
-        "message": "An $origin$ wurde nichts gesendet: Dieser Server verwendet eine unverschlüsselte Verbindung (http://), die nicht zugelassen wurde. Um sie zuzulassen, öffnen Sie die ThunderAI-Einstellungen dieser Verbindung und klicken Sie auf \"Jetzt testen\" oder \"Liste aktualisieren\". Andernfalls verwenden Sie eine https://-Adresse.",
+        "message": "An $origin$ wurde nichts gesendet: ThunderAI erlaubt eine unverschlüsselte Verbindung (http://) nur zu einem Server auf diesem Computer (localhost). Ändern Sie die Adresse in den ThunderAI-Einstellungen auf https://. Wenn der Server kein HTTPS unterstützt, stellen Sie ihn hinter einen Reverse-Proxy mit TLS oder erreichen Sie ihn über localhost.",
         "placeholders": {
             "origin": {
                 "content": "$1"
@@ -4096,7 +4151,13 @@
         }
     },
     "endpoint_insecure_note": {
-        "message": "Unverschlüsselte Verbindung (http://) noch nicht zugelassen: ThunderAI sendet nichts an diesen Server, bis Sie sie zulassen. Klicken Sie auf \"Jetzt testen\" oder \"Liste aktualisieren\", um sie zuzulassen, oder verwenden Sie eine https://-Adresse."
+        "message": "Unverschlüsselte Verbindung (http://) zu einem anderen Computer: ThunderAI erlaubt nicht, etwas an diesen Server zu senden. Verwenden Sie eine https://-Adresse. Wenn der Server kein HTTPS unterstützt, stellen Sie ihn hinter einen Reverse-Proxy mit TLS oder erreichen Sie ihn über localhost."
+    },
+    "endpoint_upgraded_note": {
+        "message": "Die Adresse wurde in https:// geändert: ThunderAI erlaubt das Senden von Daten an einen anderen Computer nur über eine verschlüsselte Verbindung. Wenn der Server kein HTTPS unterstützt, stellen Sie ihn hinter einen Reverse-Proxy mit TLS oder erreichen Sie ihn über localhost."
+    },
+    "endpoint_tls_hint": {
+        "message": "Wenn der Server kein HTTPS unterstützt, stellen Sie ihn hinter einen Reverse-Proxy mit TLS oder erreichen Sie ihn über localhost."
     },
     "api_error_redirect": {
         "message": "Der Server hat mit einer Weiterleitung geantwortet, der nicht gefolgt werden konnte: Geben Sie die endgültige Adresse des Servers direkt in den Einstellungen ein."
@@ -4127,18 +4188,6 @@
                 "content": "$1"
             }
         }
-    },
-    "prefs_insecure_origins_title": {
-        "message": "Zugelassene unverschlüsselte Server"
-    },
-    "prefs_insecure_origins_info": {
-        "message": "Server, die Sie über eine unverschlüsselte Verbindung (http://) zugelassen haben. Entfernen Sie einen, um bei der nächsten Verwendung erneut gefragt zu werden."
-    },
-    "prefs_insecure_origins_empty": {
-        "message": "Keine"
-    },
-    "prefs_insecure_origins_remove": {
-        "message": "Entfernen"
     },
     "placeholder_calendar_categories": {
         "message": "Vorhandene Thunderbird-Kalenderkategorien (JSON-Array; [] wenn Sparks nicht verfügbar ist)"

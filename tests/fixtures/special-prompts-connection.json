@@ -18,7 +18,7 @@
     },
     "get_calendar_event": {
       "api_type": "ollama_api",
-      "ollama_host": "http://ollama.example.org:11434",
+      "ollama_host": "https://ollama.example.org:11434",
       "ollama_model": "llama-org",
       "ollama_model:locked": false,
       "ollama_think": "true"

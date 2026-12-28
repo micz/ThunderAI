@@ -28,7 +28,7 @@ import { mztaPrefs } from './mzta-prefs.js';
      createProviderWorker,
      ProcessingWorker
  } from './mzta-processing-worker.js';
- import { resolveEndpointAccess } from './mzta-endpoint-approvals.js';
+ import { resolveEndpointAccess } from './mzta-endpoint-access.js';
  import { saveEndpointRedirect } from './mzta-endpoint-redirects.js';
 
  // Fallback timeout (ms) for a special command if the special_command_timeout
@@ -52,6 +52,10 @@ import { mztaPrefs } from './mzta-prefs.js';
         case 'openai_comp_api':
             if (!prefs.openai_comp_host)  return browser.i18n.getMessage('OpenAIComp_empty_host');
             if (!prefs.openai_comp_model) return browser.i18n.getMessage('OpenAIComp_empty_model');
+            break;
+        case 'open_responses_api':
+            if (!prefs.open_responses_host)  return browser.i18n.getMessage('open_responses_empty_host');
+            if (!prefs.open_responses_model) return browser.i18n.getMessage('open_responses_empty_model');
             break;
         case 'anthropic_api':
             if (!prefs.anthropic_api_key) return browser.i18n.getMessage('anthropic_empty_apikey');
@@ -95,6 +99,7 @@ import { mztaPrefs } from './mzta-prefs.js';
             google_gemini_api: './workers/model-worker-google_gemini.js',
             ollama_api: './workers/model-worker-ollama.js',
             openai_comp_api: './workers/model-worker-openai_comp.js',
+            open_responses_api: './workers/model-worker-open_responses.js',
             anthropic_api: './workers/model-worker-anthropic.js',
         };
 
@@ -198,18 +203,16 @@ import { mztaPrefs } from './mzta-prefs.js';
             workerInitMessage[prefKey] = value;
         }
 
-        // A custom endpoint is checked before the worker exists [#1000]. Nobody may be
-        // looking (the automatic processing of incoming mail), so nothing is asked here:
-        // an unencrypted server not yet confirmed fails like a missing setting, and the
-        // message sends the user to the settings, where the confirmation is asked.
+        // A custom endpoint is checked before the worker exists [#1000, #1062]: an unusable
+        // address, or plain http:// to another machine, fails like a missing setting, and
+        // the message tells the user what to change in the settings.
         if (Object.prototype.hasOwnProperty.call(options_config, 'host')) {
-            const access = await resolveEndpointAccess(workerInitMessage[`${integration}_host`]);
+            const access = resolveEndpointAccess(workerInitMessage[`${integration}_host`]);
             if (!access.ok) {
                 const err = new Error(access.message);
                 err.isConfigError = true;
                 throw err;
             }
-            workerInitMessage.approved_insecure_origins = access.approvedOrigins;
         }
 
         this.worker = await createProviderWorker(new URL(this.worker_path, import.meta.url), {

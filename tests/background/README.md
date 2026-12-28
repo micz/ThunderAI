@@ -158,7 +158,7 @@ are the shipped texts), `mzta_specialCommand`, `mzta_Menus`, the preferences.
 ## The fake Worker
 
 `fake-worker.mjs` installs a fake `Worker` on `globalThis`, where `js/mzta-special-commands.js` finds
-it. It accepts only the five model workers of `js/workers/`, as modules, and **throws** on any other
+it. It accepts only the six model workers of `js/workers/`, as modules, and **throws** on any other
 construction (recorded in `unexpected`); records every message posted (cloned); refuses a post or a
 delivery after `terminate()`; delivers worker messages with `w.deliver(...)`, in order, through the
 caller's own `onmessage`. A context's `workers.respond` answers each `chatMessage`: `answering(fn)`

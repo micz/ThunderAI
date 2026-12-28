@@ -244,6 +244,7 @@ message-input {
 #appHeaderApi.tint_anthropic_api     { --tint-border: rgba(168,20,80,.40);  --tint-pill: rgba(168,20,80,.14);  --tint-accent: rgb(168,20,80); }
 #appHeaderApi.tint_ollama_api        { --tint-border: rgba(31,122,46,.40);  --tint-pill: rgba(31,122,46,.14);  --tint-accent: rgb(31,122,46); }
 #appHeaderApi.tint_openai_comp_api   { --tint-border: rgba(122,43,191,.40); --tint-pill: rgba(122,43,191,.14); --tint-accent: rgb(122,43,191); }
+#appHeaderApi.tint_open_responses_api   { --tint-border: rgba(13,128,128,.40); --tint-pill: rgba(13,128,128,.14); --tint-accent: rgb(13,128,128); }
 
 #appHeaderModel {
     color: var(--accent-soft-ink);
@@ -267,6 +268,7 @@ message-input {
     #appHeaderApi.tint_anthropic_api     { --tint-border: rgba(168,20,80,.55);  --tint-pill: rgba(168,20,80,.30);  --tint-accent: rgb(216,150,177); }
     #appHeaderApi.tint_ollama_api        { --tint-border: rgba(31,122,46,.55);  --tint-pill: rgba(31,122,46,.30);  --tint-accent: rgb(154,196,161); }
     #appHeaderApi.tint_openai_comp_api   { --tint-border: rgba(122,43,191,.55); --tint-pill: rgba(122,43,191,.30); --tint-accent: rgb(195,163,226); }
+    #appHeaderApi.tint_open_responses_api   { --tint-border: rgba(13,128,128,.55); --tint-pill: rgba(13,128,128,.30); --tint-accent: rgb(140,214,214); }
 }
 
 #appHeaderApi[hidden] {

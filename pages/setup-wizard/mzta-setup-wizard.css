@@ -177,6 +177,7 @@ body {
 .wiz_provider_card.tint_anthropic_api     { --tint-bg: rgba(168,20,80,.08);  --tint-bg-soft: rgba(168,20,80,.035);  --tint-border: rgba(168,20,80,.40);  --tint-accent: rgb(168,20,80); }
 .wiz_provider_card.tint_ollama_api        { --tint-bg: rgba(31,122,46,.08);  --tint-bg-soft: rgba(31,122,46,.035);  --tint-border: rgba(31,122,46,.40);  --tint-accent: rgb(31,122,46); }
 .wiz_provider_card.tint_openai_comp_api   { --tint-bg: rgba(122,43,191,.08); --tint-bg-soft: rgba(122,43,191,.035); --tint-border: rgba(122,43,191,.40); --tint-accent: rgb(122,43,191); }
+.wiz_provider_card.tint_open_responses_api   { --tint-bg: rgba(13,128,128,.08); --tint-bg-soft: rgba(13,128,128,.035); --tint-border: rgba(13,128,128,.40); --tint-accent: rgb(13,128,128); }
 
 /* The injected connection-type <select> row is not shown in the wizard: the
    provider is chosen through the cards on step 0. The <select> stays in the
@@ -249,6 +250,7 @@ body {
 #wiz_step_done.tint_anthropic_api     { --tint-accent: rgb(168,20,80); }
 #wiz_step_done.tint_ollama_api        { --tint-accent: rgb(31,122,46); }
 #wiz_step_done.tint_openai_comp_api   { --tint-accent: rgb(122,43,191); }
+#wiz_step_done.tint_open_responses_api   { --tint-accent: rgb(13,128,128); }
 
 /* --- Injected connection rows: text scale for the narrow card ------------
    connection-ui.js emits most description text as a bare text node inside
@@ -280,6 +282,7 @@ body {
     .wiz_provider_card.tint_anthropic_api     { --tint-bg: rgba(168,20,80,.20);  --tint-bg-soft: rgba(168,20,80,.09);  --tint-border: rgba(168,20,80,.55);  --tint-accent: rgb(216,150,177); }
     .wiz_provider_card.tint_ollama_api        { --tint-bg: rgba(31,122,46,.20);  --tint-bg-soft: rgba(31,122,46,.09);  --tint-border: rgba(31,122,46,.55);  --tint-accent: rgb(154,196,161); }
     .wiz_provider_card.tint_openai_comp_api   { --tint-bg: rgba(122,43,191,.20); --tint-bg-soft: rgba(122,43,191,.09); --tint-border: rgba(122,43,191,.55); --tint-accent: rgb(195,163,226); }
+    .wiz_provider_card.tint_open_responses_api   { --tint-bg: rgba(13,128,128,.20); --tint-bg-soft: rgba(13,128,128,.09); --tint-border: rgba(13,128,128,.55); --tint-accent: rgb(140,214,214); }
 
     #wiz_step_done.tint_chatgpt_web       { --tint-accent: rgb(222,177,140); }
     #wiz_step_done.tint_chatgpt_api       { --tint-accent: rgb(120,171,244); }
@@ -287,6 +290,7 @@ body {
     #wiz_step_done.tint_anthropic_api     { --tint-accent: rgb(216,150,177); }
     #wiz_step_done.tint_ollama_api        { --tint-accent: rgb(154,196,161); }
     #wiz_step_done.tint_openai_comp_api   { --tint-accent: rgb(195,163,226); }
+    #wiz_step_done.tint_open_responses_api   { --tint-accent: rgb(140,214,214); }
 }
 
 /* Shown in place of the whole wizard when the policy forbids it and the page was reached

@@ -4,7 +4,7 @@
 // cannot reveal anything, the "Fetch models" handlers return early, and runConnectionTest()
 // answers connTest_managed_api_key instead of sending the marker to the provider.
 //
-// All four provider keys locked; connection_type is only an initial value, so the test can
+// All five provider keys locked; connection_type is only an initial value, so the test can
 // switch providers to test each one.
 
 import { test, after } from 'node:test';
@@ -15,6 +15,7 @@ const KEYS = {
     chatgpt_api_key: { conn: 'chatgpt_api', fetch: 'btnUpdateChatGPTModels' },
     google_gemini_api_key: { conn: 'google_gemini_api', fetch: 'btnUpdateGoogleGeminiModels' },
     openai_comp_api_key: { conn: 'openai_comp_api', fetch: 'btnUpdateOpenAICompModels' },
+    open_responses_api_key: { conn: 'open_responses_api', fetch: 'btnUpdateOpenResponsesModels' },
     anthropic_api_key: { conn: 'anthropic_api', fetch: 'btnUpdateAnthropicModels' },
 };
 const ctx = await openPage('options', {
@@ -24,15 +25,17 @@ const ctx = await openPage('options', {
         google_gemini_api_key: 'AIza-org-SECRET-2',
         openai_comp_api_key: 'sk-org-SECRET-3',
         anthropic_api_key: 'sk-ant-org-SECRET-4',
+        open_responses_api_key: 'pplx-org-SECRET-5',
     },
-    local: { openai_comp_host: 'http://llm.user.example:8080', ollama_host: 'http://ollama.user.example:11434' },
+    local: { openai_comp_host: 'http://llm.user.example:8080', ollama_host: 'http://ollama.user.example:11434',
+        open_responses_host: 'http://responses.user.example:8000', open_responses_model: 'm' },
 });
 after(() => ctx.close());
 const { MANAGED_SECRET_MARKER } = ctx.mods;
 
 test('the real key never reached the page', () => {
     const html = ctx.document.documentElement.outerHTML;
-    for (const secret of ['SECRET-1', 'SECRET-2', 'SECRET-3', 'SECRET-4']) {
+    for (const secret of ['SECRET-1', 'SECRET-2', 'SECRET-3', 'SECRET-4', 'SECRET-5']) {
         assert.equal(html.includes(secret), false, secret + ' in the DOM');
     }
     const sent = JSON.stringify(ctx.fetchCalls);

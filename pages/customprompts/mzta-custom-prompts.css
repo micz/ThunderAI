@@ -1083,6 +1083,7 @@ mark.search_hit {
 .api_panel:has(tr[id$="_tr"].conntype_chatgpt_api)       { background: rgba(10,83,214,.08) !important;  --tint-line: rgba(10,83,214,.25); --tint-border: rgba(10,83,214,.40); --tint-accent: rgb(10,83,214); }
 .api_panel:has(tr[id$="_tr"].conntype_ollama_api)        { background: rgba(31,122,46,.08) !important;  --tint-line: rgba(31,122,46,.25); --tint-border: rgba(31,122,46,.40); --tint-accent: rgb(31,122,46); }
 .api_panel:has(tr[id$="_tr"].conntype_openai_comp_api)   { background: rgba(122,43,191,.08) !important; --tint-line: rgba(122,43,191,.25); --tint-border: rgba(122,43,191,.40); --tint-accent: rgb(122,43,191); }
+.api_panel:has(tr[id$="_tr"].conntype_open_responses_api)   { background: rgba(13,128,128,.08) !important; --tint-line: rgba(13,128,128,.25); --tint-border: rgba(13,128,128,.40); --tint-accent: rgb(13,128,128); }
 .api_panel:has(tr[id$="_tr"].conntype_google_gemini_api) { background: rgba(150,120,12,.08) !important; --tint-line: rgba(150,120,12,.25); --tint-border: rgba(150,120,12,.40); --tint-accent: rgb(150,120,12); }
 .api_panel:has(tr[id$="_tr"].conntype_anthropic_api)     { background: rgba(168,20,80,.08) !important;  --tint-line: rgba(168,20,80,.25); --tint-border: rgba(168,20,80,.40); --tint-accent: rgb(168,20,80); }
 
@@ -1091,6 +1092,7 @@ mark.search_hit {
     .api_panel:has(tr[id$="_tr"].conntype_chatgpt_api)       { background: rgba(10,83,214,.20) !important;  --tint-line: rgba(10,83,214,.45); --tint-border: rgba(10,83,214,.55); --tint-accent: rgb(120,171,244); }
     .api_panel:has(tr[id$="_tr"].conntype_ollama_api)        { background: rgba(31,122,46,.20) !important;  --tint-line: rgba(31,122,46,.45); --tint-border: rgba(31,122,46,.55); --tint-accent: rgb(154,196,161); }
     .api_panel:has(tr[id$="_tr"].conntype_openai_comp_api)   { background: rgba(122,43,191,.20) !important; --tint-line: rgba(122,43,191,.45); --tint-border: rgba(122,43,191,.55); --tint-accent: rgb(195,163,226); }
+    .api_panel:has(tr[id$="_tr"].conntype_open_responses_api)   { background: rgba(13,128,128,.20) !important; --tint-line: rgba(13,128,128,.45); --tint-border: rgba(13,128,128,.55); --tint-accent: rgb(140,214,214); }
     .api_panel:has(tr[id$="_tr"].conntype_google_gemini_api) { background: rgba(150,120,12,.20) !important; --tint-line: rgba(150,120,12,.45); --tint-border: rgba(150,120,12,.55); --tint-accent: rgb(208,194,140); }
     .api_panel:has(tr[id$="_tr"].conntype_anthropic_api)     { background: rgba(168,20,80,.20) !important;  --tint-line: rgba(168,20,80,.45); --tint-border: rgba(168,20,80,.55); --tint-accent: rgb(216,150,177); }
 }

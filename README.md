@@ -123,7 +123,7 @@ Some behaviours are still checked by hand in Thunderbird. For the API answers th
 
 ## Privacy and Permissions
 
-You can find all the information on [this page](https://micz.it/thunderbird-addon-thunderai/privacy-permissions/).
+The privacy policy is in [`PRIVACY.md`](PRIVACY.md), with a summary on the [Privacy](https://micz.it/thunderbird-addon-thunderai/privacy/) page. The permissions ThunderAI uses, and what each one is for, are listed on the [Permissions](https://micz.it/thunderbird-addon-thunderai/permissions/) page.
 
 ## Support this addon!
 

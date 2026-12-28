@@ -75,10 +75,6 @@ import {
   showLockedPermissionWarning
 } from '../pages/_lib/permission-toggle.js';
 import {
-  getUserApprovedInsecureOrigins,
-  revokeInsecureOrigin
-} from '../js/mzta-endpoint-approvals.js';
-import {
   getQNoteStatus,
   requestQNoteAccess,
   QNOTE_REASONS
@@ -208,6 +204,7 @@ const CONN_TINT_RGB = {
   anthropic_api:     '168, 20, 80',
   ollama_api:        '31, 122, 46',
   openai_comp_api:   '122, 43, 191',
+  open_responses_api: '13, 128, 128',
 };
 
 function getConnectionTypeColor(value) {
@@ -291,10 +288,13 @@ function disable_ChatShowUsageData(prefs_opt){
   const visible = types.some(t => supportsUsageData(t));
   row.style.display = visible ? '' : 'none';
 
-  // The note about server-dependent availability belongs to the OpenAI Compatible
-  // endpoints alone, so it follows the types actually in use rather than the row.
+  // The note about server-dependent availability belongs to the OpenAI Compatible and
+  // Open Responses endpoints alone, so it follows the types actually in use rather than
+  // the row.
   let note = document.getElementById('chat_show_usage_data_openai_comp_note');
   if(note) note.style.display = types.includes('openai_comp_api') ? '' : 'none';
+  let note_or = document.getElementById('chat_show_usage_data_open_responses_note');
+  if(note_or) note_or.style.display = types.includes('open_responses_api') ? '' : 'none';
 }
 
 // Show the "Manage settings" link for a feature only when its flag is enabled;
@@ -573,10 +573,10 @@ function onQNoteToggle(event){
   }
 }
 
-const CONN_TYPES = ["chatgpt_web", "chatgpt_api", "ollama_api", "openai_comp_api", "google_gemini_api", "anthropic_api"];
+const CONN_TYPES = ["chatgpt_web", "chatgpt_api", "ollama_api", "openai_comp_api", "open_responses_api", "google_gemini_api", "anthropic_api"];
 
 // Setup guide on micz.it behind the "Full guide" link of the provider setup callout.
-// Every provider has one, translated in all the micz.it languages.
+// Translated in all the micz.it languages. Open Responses has none yet: its link is hidden.
 const CONN_GUIDE_PATH = {
   chatgpt_web:       'thunderbird-addon-thunderai/guides/chatgpt-web/',
   chatgpt_api:       'thunderbird-addon-thunderai/guides/openai-api/',
@@ -791,35 +791,6 @@ async function updateMessageStorageSize() {
   } catch (e) {
     taLog.error('Could not read the message storage size: ' + e);
     document.getElementById('message_storage_size').textContent = '';
-  }
-}
-
-// The unencrypted (http:) servers the user allowed [#1000], each with a button that
-// withdraws the permission: the next request to it is blocked until confirmed again.
-// Only the user's own: the servers the enterprise policy sets are never asked about.
-async function renderInsecureOrigins() {
-  const list = document.getElementById('insecure_origins_list');
-  const origins = await getUserApprovedInsecureOrigins();
-  list.replaceChildren();
-  if (origins.length === 0) {
-    const empty = document.createElement('li');
-    empty.textContent = browser.i18n.getMessage('prefs_insecure_origins_empty');
-    list.appendChild(empty);
-    return;
-  }
-  for (const origin of origins) {
-    const item = document.createElement('li');
-    const name = document.createElement('span');
-    name.textContent = origin;
-    const btn = document.createElement('button');
-    btn.className = 'btn_small';
-    btn.textContent = browser.i18n.getMessage('prefs_insecure_origins_remove');
-    btn.addEventListener('click', async () => {
-      await revokeInsecureOrigin(origin);
-      await renderInsecureOrigins();
-    });
-    item.append(name, btn);
-    list.appendChild(item);
   }
 }
 
@@ -1139,15 +1110,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('btn_options_setup_wizard').addEventListener('click', async (e) => {
       e.preventDefault();
       await openSetupWizard();
-  });
-
-  // Unencrypted servers the user allowed: refreshed when a connection panel of this page
-  // (or any other page) adds or removes one.
-  renderInsecureOrigins();
-  browser.storage.onChanged.addListener((changes, area) => {
-    if (area === 'local' && Object.prototype.hasOwnProperty.call(changes, '_approved_insecure_origins')) {
-      renderInsecureOrigins();
-    }
   });
 
   // The saved spam reports, summaries and translations

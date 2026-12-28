@@ -118,7 +118,7 @@ test('on mzta-background.js: the cut is the migration block, the message storage
     calls.forEach((c, i) => assert.ok(c.length > 0, 'statement at line ' + seq.statements[i].line + ' calls nothing'));
     const all = calls.flat().map(c => c.slice(0, -1)).sort();
     assert.deepEqual(all, ['isSyncDrained', 'loadManaged', 'migrateCalendarNoSelection', 'migrateCustomPromptIdCollisions',
-        'migrateCustomPromptsStorage', 'migrateDefaultPromptsPropStorage', 'migrateEnabledToShowIn', 'migrateMenuOrderAlphabetic',
+        'migrateCustomPromptsStorage', 'migrateDefaultPromptsPropStorage', 'migrateEnabledToShowIn', 'migrateInsecureEndpoints', 'migrateMenuOrderAlphabetic',
         'migrateMessageDataToIndexedDB', 'migrateOllamaThinkLevel', 'migratePrefsToLocal', 'reconcileIfNew']);
     // The rebuild comes right after the move of the legacy records (spec 01 "Per-Message Data Storage").
     const at = name => seq.statements.findIndex(s => s.text.includes(name + '('));

@@ -26,6 +26,7 @@ export const WORKER_FILES = {
     google_gemini_api: 'model-worker-google_gemini.js',
     ollama_api: 'model-worker-ollama.js',
     openai_comp_api: 'model-worker-openai_comp.js',
+    open_responses_api: 'model-worker-open_responses.js',
     anthropic_api: 'model-worker-anthropic.js',
 };
 

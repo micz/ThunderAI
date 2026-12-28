@@ -20,13 +20,13 @@ The contract is the spec, as everywhere in the suite:
 - [`claude-spec/02-prompts.md`](../../claude-spec/02-prompts.md): "Alphabetic-to-Position Migration"
   and "Enabled-to-show_in Migration" (here only as steps of the sequence; see below);
 - [`claude-spec/04-api-integrations.md`](../../claude-spec/04-api-integrations.md): the Ollama `think`
-  paragraphs (`migrateOllamaThinkLevel()`), and "When a policy locks the override off" (the migration
+  paragraphs (`migrateOllamaThinkLevel()`), "Custom endpoint policy" (`migrateInsecureEndpoints()`), and "When a policy locks the override off" (the migration
   block runs before `loadManaged()`, so the background must not message itself);
 - [`claude-spec/08-managed-configuration.md`](../../claude-spec/08-managed-configuration.md)
   "Interaction points": only its unmanaged statement about `migrateCalendarNoSelection()`.
 
 The modules under test are `js/mzta-prefs-migration.js` (`migratePrefsToLocal()`, `isSyncDrained()`,
-`migrateOllamaThinkLevel()`), the two #129 migrations of `js/mzta-utils.js`
+`migrateOllamaThinkLevel()`, `migrateInsecureEndpoints()`), the two #129 migrations of `js/mzta-utils.js`
 (`migrateCustomPromptsStorage()`, `migrateDefaultPromptsPropStorage()`), and
 `migrateCalendarNoSelection()`, `migrateEnabledToShowIn()`, `migrateCustomPromptIdCollisions()` and
 `migrateMenuOrderAlphabetic()` of `js/mzta-prompts.js`, `migrateMessageDataToIndexedDB()` of
@@ -57,6 +57,7 @@ mock's options. The run takes about 15 s, most of it spent in the interruption t
 | `04-prompts-129` | the two #129 migrations: copy then remove, a local copy kept with the stale sync copy removed, nothing to do | 01 "Storage", 05 "Preference access" |
 | `05-calendar-no-selection` | `migrateCalendarNoSelection()`: the stored `need_selected` (missing and out-of-domain values included) × the stored preference, with the behaviour read back through `getSpecialPrompts()`; its flag | 05 `calendar_no_selection` row, 08 "Interaction points" |
 | `06-message-data` | `migrateMessageDataToIndexedDB()` alone: the field mapping, each record also under its mirror key (the very record IndexedDB holds), `createdAt` from the field's `ts`, the record's `ts`, the time of the migration, `size`, the metadata left empty, a malformed field dropped and logged, the flag set first, then the mirror keys, the legacy keys removed after the commit, the flag removed, the version stored last; the next start (same version) one targeted read, never enumerating `storage.local`, writing nothing; the same version after a downgrade not scanning, a flag left behind forcing a scan; IndexedDB unopenable or failing (keys and flag kept, the mirror key written first kept, the version not stored), the retry, Thunderbird closing at each of the five writes; after a downgrade and an update, the keys written again migrated without overwriting a newer record of the mirror; nothing to migrate, a stale flag | 01 "Per-Message Data Storage" |
+| `07-insecure-endpoints` | `migrateInsecureEndpoints()` alone: a remote `http://` host upgraded to `https://` in the global preferences and in the three prompt payloads, loopback, `https://` and other schemes kept, `_approved_insecure_origins` removed; the next start writing nothing; one read of named keys; values of an unexpected shape left alone; a failing write caught | 04 "Custom endpoint policy" |
 | `10-sequence-upgrade` | **the sequence** on a 5.0.x profile: the upgrade end to end (its `msg:` record moved to IndexedDB and to its mirror key, no key or flag left, the version stored), then a second and a third start (nothing written, `storage.local` never enumerated, `storage.sync` never touched, IndexedDB unchanged); a start after an eviction (the IndexedDB snapshot dropped, `storage.local` kept) rebuilding the database exactly as it was from the mirror, with one enumeration and no write, and the start after it quiet; and, statically, that nothing before the preference copy awaits or touches storage | all of the above, 01 "Storage", "Per-Message Data Storage" |
 | `11-sequence-failure` | the sequence when storage fails: the copy failing (the guarded migrations skipped; the unguarded data migration still moves the `msg:` record), `storage.sync` unreadable at every call, every write after the copy failing. Each time the sequence completes (the add-on starts), nothing is lost, and the next starts end where clean starts end | 05 "Overview" / 02 (the one-shot flags), 01 "Per-Message Data Storage" |
 | `12-sequence-partial` | the sequence from partial states: the oldest (pre-#129) profile over three starts, a payload in both areas, and **Thunderbird closing at each storage write of the first start in turn**, followed by normal starts | 05 "Overview", 01, 02 |
@@ -100,10 +101,10 @@ that order themselves, because they would then test the copy. Instead, `sequence
    are resolved from the file's own `import` statements and imported, in the worker, from the real
    modules.
 
-Today the cut is nine statements: the migration block near the top (the copy, the
+Today the cut is ten statements: the migration block near the top (the copy, the
 `isSyncDrained()`-guarded #129 pair, the three `_prefs_migration_ok`-guarded migrations, the
-unguarded `migrateCustomPromptIdCollisions()` and `migrateMessageDataToIndexedDB()`, which have no
-flag and run at every start), the policy load, and the guarded `migrateMenuOrderAlphabetic()` just
+unguarded `migrateCustomPromptIdCollisions()`, `migrateInsecureEndpoints()` and
+`migrateMessageDataToIndexedDB()`, which have no flag and run at every start), the policy load, and the guarded `migrateMenuOrderAlphabetic()` just
 before the menus are loaded. Each
 migration that can reject is awaited with a `.catch()` that logs (spec 05 "Overview"); the cut runs
 that too, so a failure inside one shows as a completed sequence, as in Thunderbird. A migration added, moved or re-guarded in the

@@ -22,7 +22,7 @@ test('the setup wizard buttons are live and open the wizard', async () => {
 });
 
 test('the API key fields keep their eye toggle', () => {
-    for (const f of ['chatgpt_api_key', 'google_gemini_api_key', 'openai_comp_api_key', 'anthropic_api_key']) {
+    for (const f of ['chatgpt_api_key', 'google_gemini_api_key', 'openai_comp_api_key', 'open_responses_api_key', 'anthropic_api_key']) {
         assert.equal(ctx.$('#toggle_' + f).classList.contains('managed_secret'), false, f);
         assert.match(ctx.$('#pwd-icon_' + f).getAttribute('src'), /pwd-show/, f);
     }

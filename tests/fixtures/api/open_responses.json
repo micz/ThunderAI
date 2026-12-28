@@ -1,0 +1,109 @@
+{
+  "_about": "Documented Open Responses inputs (spec 04 'Open Responses'). Each entry follows the wire format of its `source`: the Open Responses specification and reference (https://www.openresponses.org/specification, https://www.openresponses.org/reference, OpenAPI 2026-04-24) or the provider's own documentation. Ids, texts and counts are illustrative; no field the source does not define was added. Every key is an obvious fake.",
+  "text_stream": {
+    "source": "https://www.openresponses.org/reference (streaming events: response.created, response.in_progress, response.output_item.added, response.content_part.added, response.output_text.delta, response.output_text.done, response.content_part.done, response.output_item.done, response.completed with response.usage)",
+    "events": [
+      { "type": "response.created", "sequence_number": 0, "response": { "id": "resp_fake_or_1", "object": "response", "status": "in_progress", "model": "qwen3:8b", "output": [], "usage": null } },
+      { "type": "response.in_progress", "sequence_number": 1, "response": { "id": "resp_fake_or_1", "object": "response", "status": "in_progress", "model": "qwen3:8b", "output": [], "usage": null } },
+      { "type": "response.output_item.added", "sequence_number": 2, "output_index": 0, "item": { "id": "msg_fake_1", "type": "message", "status": "in_progress", "role": "assistant", "content": [] } },
+      { "type": "response.content_part.added", "sequence_number": 3, "item_id": "msg_fake_1", "output_index": 0, "content_index": 0, "part": { "type": "output_text", "text": "", "annotations": [] } },
+      { "type": "response.output_text.delta", "sequence_number": 4, "item_id": "msg_fake_1", "output_index": 0, "content_index": 0, "delta": "Dear Anna, " },
+      { "type": "response.output_text.delta", "sequence_number": 5, "item_id": "msg_fake_1", "output_index": 0, "content_index": 0, "delta": "thank you for " },
+      { "type": "response.output_text.delta", "sequence_number": 6, "item_id": "msg_fake_1", "output_index": 0, "content_index": 0, "delta": "your message." },
+      { "type": "response.output_text.done", "sequence_number": 7, "item_id": "msg_fake_1", "output_index": 0, "content_index": 0, "text": "Dear Anna, thank you for your message." },
+      { "type": "response.content_part.done", "sequence_number": 8, "item_id": "msg_fake_1", "output_index": 0, "content_index": 0, "part": { "type": "output_text", "text": "Dear Anna, thank you for your message.", "annotations": [] } },
+      { "type": "response.output_item.done", "sequence_number": 9, "output_index": 0, "item": { "id": "msg_fake_1", "type": "message", "status": "completed", "role": "assistant", "content": [{ "type": "output_text", "text": "Dear Anna, thank you for your message.", "annotations": [] }] } },
+      { "type": "response.completed", "sequence_number": 10, "response": { "id": "resp_fake_or_1", "object": "response", "status": "completed", "model": "qwen3:8b", "output": [], "usage": { "input_tokens": 31, "input_tokens_details": { "cached_tokens": 0 }, "output_tokens": 9, "output_tokens_details": { "reasoning_tokens": 0 }, "total_tokens": 40 } } }
+    ]
+  },
+  "reasoning_stream": {
+    "source": "https://www.openresponses.org/reference (a reasoning item streaming its raw content with response.reasoning.delta / response.reasoning.done, then the message)",
+    "events": [
+      { "type": "response.created", "sequence_number": 0, "response": { "id": "resp_fake_or_2", "object": "response", "status": "in_progress", "model": "gpt-oss:20b", "output": [], "usage": null } },
+      { "type": "response.output_item.added", "sequence_number": 1, "output_index": 0, "item": { "id": "rs_fake_2", "type": "reasoning", "summary": [] } },
+      { "type": "response.reasoning.delta", "sequence_number": 2, "item_id": "rs_fake_2", "output_index": 0, "content_index": 0, "delta": "The user wants " },
+      { "type": "response.reasoning.delta", "sequence_number": 3, "item_id": "rs_fake_2", "output_index": 0, "content_index": 0, "delta": "a short reply." },
+      { "type": "response.reasoning.done", "sequence_number": 4, "item_id": "rs_fake_2", "output_index": 0, "content_index": 0, "text": "The user wants a short reply." },
+      { "type": "response.output_item.done", "sequence_number": 5, "output_index": 0, "item": { "id": "rs_fake_2", "type": "reasoning", "summary": [], "content": [{ "type": "reasoning_text", "text": "The user wants a short reply." }] } },
+      { "type": "response.output_item.added", "sequence_number": 6, "output_index": 1, "item": { "id": "msg_fake_2", "type": "message", "status": "in_progress", "role": "assistant", "content": [] } },
+      { "type": "response.output_text.delta", "sequence_number": 7, "item_id": "msg_fake_2", "output_index": 1, "content_index": 0, "delta": "Noted, " },
+      { "type": "response.output_text.delta", "sequence_number": 8, "item_id": "msg_fake_2", "output_index": 1, "content_index": 0, "delta": "thanks." },
+      { "type": "response.completed", "sequence_number": 9, "response": { "id": "resp_fake_or_2", "object": "response", "status": "completed", "model": "gpt-oss:20b", "output": [], "usage": { "input_tokens": 40, "input_tokens_details": { "cached_tokens": 12 }, "output_tokens": 30, "output_tokens_details": { "reasoning_tokens": 22 }, "total_tokens": 70 } } }
+    ]
+  },
+  "reasoning_item_only": {
+    "source": "https://www.openresponses.org/reference (ReasoningBody: a reasoning item whose summary arrives only in response.output_item.done, no reasoning delta)",
+    "events": [
+      { "type": "response.created", "sequence_number": 0, "response": { "id": "resp_fake_or_3", "object": "response", "status": "in_progress", "model": "openai/gpt-5.5", "output": [], "usage": null } },
+      { "type": "response.output_item.done", "sequence_number": 1, "output_index": 0, "item": { "id": "rs_fake_3", "type": "reasoning", "summary": [{ "type": "summary_text", "text": "Checked the request; " }, { "type": "summary_text", "text": "answering briefly." }], "encrypted_content": "gAAAA-FAKE-OPAQUE" } },
+      { "type": "response.output_text.delta", "sequence_number": 2, "item_id": "msg_fake_3", "output_index": 1, "content_index": 0, "delta": "Done." },
+      { "type": "response.completed", "sequence_number": 3, "response": { "id": "resp_fake_or_3", "object": "response", "status": "completed", "model": "openai/gpt-5.5", "output": [], "usage": { "input_tokens": 12, "input_tokens_details": { "cached_tokens": 0 }, "output_tokens": 18, "output_tokens_details": { "reasoning_tokens": 16 }, "total_tokens": 30 } } }
+    ]
+  },
+  "perplexity_stream": {
+    "source": "https://docs.perplexity.ai/api-reference/agent-post (Agent API, POST /v1/responses alias of /v1/agent: the standard events plus Perplexity's own response.reasoning.started / response.reasoning.search_queries / response.reasoning.search_results / response.reasoning.stopped events and a search_results output item; usage with a cost object)",
+    "events": [
+      { "type": "response.created", "sequence_number": 0, "response": { "id": "resp_fake_pplx_1", "object": "response", "status": "in_progress", "model": "openai/gpt-5.5", "output": [] } },
+      { "type": "response.in_progress", "sequence_number": 1, "response": { "id": "resp_fake_pplx_1", "object": "response", "status": "in_progress", "model": "openai/gpt-5.5", "output": [] } },
+      { "type": "response.reasoning.started", "sequence_number": 2 },
+      { "type": "response.reasoning.search_queries", "sequence_number": 3, "queries": ["thunderbird release date"] },
+      { "type": "response.reasoning.search_results", "sequence_number": 4, "results": [{ "title": "Thunderbird release notes", "url": "https://example.org/thunderbird" }] },
+      { "type": "response.reasoning.stopped", "sequence_number": 5 },
+      { "type": "response.output_item.done", "sequence_number": 6, "output_index": 0, "item": { "type": "search_results", "results": [{ "title": "Thunderbird release notes", "url": "https://example.org/thunderbird" }] } },
+      { "type": "response.output_item.added", "sequence_number": 7, "output_index": 1, "item": { "id": "msg_fake_pplx_1", "type": "message", "status": "in_progress", "role": "assistant", "content": [] } },
+      { "type": "response.output_text.delta", "sequence_number": 8, "item_id": "msg_fake_pplx_1", "output_index": 1, "content_index": 0, "delta": "The next release " },
+      { "type": "response.output_text.delta", "sequence_number": 9, "item_id": "msg_fake_pplx_1", "output_index": 1, "content_index": 0, "delta": "is due in July [1]." },
+      { "type": "response.output_text.done", "sequence_number": 10, "item_id": "msg_fake_pplx_1", "output_index": 1, "content_index": 0, "text": "The next release is due in July [1]." },
+      { "type": "response.output_item.done", "sequence_number": 11, "output_index": 1, "item": { "id": "msg_fake_pplx_1", "type": "message", "status": "completed", "role": "assistant", "content": [{ "type": "output_text", "text": "The next release is due in July [1]." }] } },
+      { "type": "response.completed", "sequence_number": 12, "response": { "id": "resp_fake_pplx_1", "object": "response", "status": "completed", "model": "openai/gpt-5.5", "output": [], "usage": { "input_tokens": 120, "input_tokens_details": { "cached_tokens": 0 }, "output_tokens": 15, "output_tokens_details": { "reasoning_tokens": 0 }, "total_tokens": 135, "cost": { "currency": "USD", "total_cost": 0.0012 } } } }
+    ]
+  },
+  "failed_stream": {
+    "source": "https://www.openresponses.org/specification (response.failed: the error on response.error, code and message)",
+    "events": [
+      { "type": "response.created", "sequence_number": 0, "response": { "id": "resp_fake_failed_1", "object": "response", "status": "in_progress", "model": "qwen3:8b", "output": [] } },
+      { "type": "response.output_text.delta", "sequence_number": 1, "item_id": "msg_fake_f", "output_index": 0, "content_index": 0, "delta": "Partial" },
+      { "type": "response.failed", "sequence_number": 2, "response": { "id": "resp_fake_failed_1", "object": "response", "status": "failed", "model": "qwen3:8b", "output": [], "error": { "code": "server_error", "message": "The model failed to generate a response." } } }
+    ]
+  },
+  "failed_stream_top_level_error": {
+    "source": "https://docs.perplexity.ai/api-reference/agent-post (Agent API ResponseFailedEvent: the error at the top level of the event, ErrorInfo code / message / type)",
+    "events": [
+      { "type": "response.created", "sequence_number": 0, "response": { "id": "resp_fake_failed_2", "object": "response", "status": "in_progress", "model": "openai/gpt-5.5", "output": [] } },
+      { "type": "response.failed", "sequence_number": 1, "error": { "code": "model_error", "message": "Upstream model unavailable.", "type": "server_error" } }
+    ]
+  },
+  "incomplete_stream": {
+    "source": "https://www.openresponses.org/reference (response.incomplete: response.incomplete_details.reason)",
+    "events": [
+      { "type": "response.created", "sequence_number": 0, "response": { "id": "resp_fake_incomplete_1", "object": "response", "status": "in_progress", "model": "qwen3:8b", "output": [] } },
+      { "type": "response.output_text.delta", "sequence_number": 1, "item_id": "msg_fake_i", "output_index": 0, "content_index": 0, "delta": "Partial" },
+      { "type": "response.incomplete", "sequence_number": 2, "response": { "id": "resp_fake_incomplete_1", "object": "response", "status": "incomplete", "model": "qwen3:8b", "output": [], "incomplete_details": { "reason": "max_output_tokens" } } }
+    ]
+  },
+  "error_event_stream": {
+    "source": "https://www.openresponses.org/reference (error streaming event: the payload under error, type / code / message / param) and https://docs.perplexity.ai/api-reference/gateway-responses-post ('the stream emits an error event followed by response.failed')",
+    "events": [
+      { "type": "response.created", "sequence_number": 0, "response": { "id": "resp_fake_error_1", "object": "response", "status": "in_progress", "model": "qwen3:8b", "output": [] } },
+      { "type": "response.output_text.delta", "sequence_number": 1, "item_id": "msg_fake_e", "output_index": 0, "content_index": 0, "delta": "Partial" },
+      { "type": "error", "sequence_number": 2, "error": { "type": "server_error", "code": "server_error", "message": "Internal error while streaming.", "param": null } },
+      { "type": "response.failed", "sequence_number": 3, "response": { "id": "resp_fake_error_1", "object": "response", "status": "failed", "model": "qwen3:8b", "output": [], "error": { "code": "server_error", "message": "Internal error while streaming." } } }
+    ]
+  },
+  "error_400_model": {
+    "source": "https://www.openresponses.org/specification (HTTP error body: error.message / type / param / code)",
+    "body": { "error": { "message": "The model 'nope' does not exist.", "type": "invalid_request_error", "param": "model", "code": "model_not_found" } }
+  },
+  "error_429": {
+    "source": "https://www.openresponses.org/specification (error type too_many_requests, HTTP 429)",
+    "body": { "error": { "message": "Rate limit exceeded.", "type": "too_many_requests", "param": null, "code": "rate_limit_exceeded" } }
+  },
+  "response_body": {
+    "source": "https://docs.perplexity.ai/docs/agent-api/openai-compatibility (a non-streamed response: output with a search_results item and a message item with output_text, usage)",
+    "body": { "id": "resp_fake_body_1", "object": "response", "status": "completed", "model": "openai/gpt-5.5", "output": [{ "type": "search_results", "results": [{ "title": "Example", "url": "https://example.org" }] }, { "id": "msg_fake_body_1", "type": "message", "status": "completed", "role": "assistant", "content": [{ "type": "output_text", "text": "Hello" }, { "type": "output_text", "text": " there." }] }], "usage": { "input_tokens": 5, "input_tokens_details": { "cached_tokens": 0 }, "output_tokens": 3, "output_tokens_details": { "reasoning_tokens": 0 }, "total_tokens": 8 } }
+  },
+  "failed_body": {
+    "source": "https://www.openresponses.org/reference (a non-streamed ResponseResource with status failed and its error)",
+    "body": { "id": "resp_fake_body_2", "object": "response", "status": "failed", "model": "qwen3:8b", "output": [], "error": { "code": "model_error", "message": "The model could not be loaded." } }
+  }
+}

@@ -246,7 +246,7 @@ self.onmessage = async function(event) {
                 let parsedLines = [];
                 try{
                     parsedLines = lines
-                        .map((line) => line.replace(/^data: /, "").trim()) // Remove the "data: " prefix
+                        .map((line) => line.replace(/^data: ?/, "").trim()) // Remove the "data:" prefix, the space after it is optional
                         .filter((line) => line !== "" ) // Remove empty lines
                         // .map((line) => JSON.parse(line)); // Parse the JSON string
                         .map((line) => {

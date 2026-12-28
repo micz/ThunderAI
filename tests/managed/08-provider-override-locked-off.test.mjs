@@ -34,7 +34,7 @@ before(async () => {
     ctx = await startBackground({ policy: POLICY, local: STORED });
 });
 
-const OVERRIDE_FIELD = /^(chatgpt|ollama|openai_comp|google_gemini|anthropic)_/;
+const OVERRIDE_FIELD = /^(chatgpt|ollama|openai_comp|open_responses|google_gemini|anthropic)_/;
 const overrideFields = p => Object.keys(p).filter(k => OVERRIDE_FIELD.test(k) && k !== 'chatgpt_web_model' &&
     k !== 'chatgpt_web_project' && k !== 'chatgpt_web_custom_gpt');
 const byId = (list, id) => list.find(p => p.id === id);

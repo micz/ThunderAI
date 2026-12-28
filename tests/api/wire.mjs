@@ -74,10 +74,13 @@ export function manualStream({ status = 200, statusText = '', headers = {}, cont
     };
 }
 
-/** One SSE event: `event: <name>` (optional) and `data: <json>`, terminated by a blank line. */
-export function sse(data, event = null, eol = '\n') {
+/**
+ * One SSE event: `event: <name>` (optional) and `data: <json>`, terminated by a blank line.
+ * `space: ''` leaves out the optional space after `data:`, as some services do (#1083).
+ */
+export function sse(data, event = null, eol = '\n', { space = ' ' } = {}) {
     const payload = typeof data === 'string' ? data : JSON.stringify(data);
-    return (event ? 'event: ' + event + eol : '') + 'data: ' + payload + eol + eol;
+    return (event ? 'event: ' + event + eol : '') + 'data:' + space + payload + eol + eol;
 }
 
 /** One NDJSON line (Ollama's /api/chat stream). */

@@ -153,9 +153,6 @@ self.onmessage = async function(event) {
                 config[newKey] = event.data[key];
             }
         }
-        // Checked again by the class before every request: a worker has no UI to ask
-        // with, so it only knows the origins the window or the background approved.
-        config.approved_insecure_origins = event.data.approved_insecure_origins;
         openai_comp = new OpenAIComp(config);
         do_debug = event.data.do_debug;
         i18nStrings = event.data.i18nStrings;
@@ -294,7 +291,7 @@ self.onmessage = async function(event) {
                 let parsedLines = [];
                 try{
                     parsedLines = lines
-                        .map((line) => line.replace(/^data: /, "").trim()) // Remove the "data: " prefix
+                        .map((line) => line.replace(/^data: ?/, "").trim()) // Remove the "data:" prefix, the space after it is optional
                         .map((line) => line.replace(/^: OPENROUTER PROCESSING/, "").trim()) // Remove the ": OPENROUTER PROCESSING " prefix
                         .filter((line) => line !== "" && line !== "[DONE]") // Remove empty lines and "[DONE]"
                         // .map((line) => JSON.parse(line)); // Parse the JSON string

@@ -114,7 +114,8 @@ import { sanitizeBlockHtml } from './js/mzta-richtext.js';
 import {
     migratePrefsToLocal,
     isSyncDrained,
-    migrateOllamaThinkLevel
+    migrateOllamaThinkLevel,
+    migrateInsecureEndpoints
 } from './js/mzta-prefs-migration.js';
 import { mztaManaged, MANAGED_SECRET_MARKER } from './js/mzta-managed.js';
 import {
@@ -242,6 +243,12 @@ if (_prefs_migration_ok) await migrateOllamaThinkLevel();
 // Not guarded and with no flag: it runs at every start, since a new version can ship an id a user
 // already has, and it reads only _custom_prompt, which the #129 pair above has already moved.
 await migrateCustomPromptIdCollisions().catch(e => console.error("[ThunderAI] migrateCustomPromptIdCollisions error: " + e));
+// Upgrades every saved plain http:// address of another machine to https:// and removes the
+// approvals of unencrypted servers of older versions [#1062] (claude-spec/04-api-integrations.md
+// "Custom endpoint policy"). Not guarded and with no flag: it runs at every start, writes only
+// what changed, and catches its own failures. After the #129 pair, so the prompt payloads it
+// reads are already in storage.local.
+await migrateInsecureEndpoints();
 // Moves the per-message data (spam reports, summaries, translations) from the msg: records of
 // storage.local to their mirror keys and to IndexedDB (claude-spec/01-architecture.md "Per-Message
 // Data Storage"). Not guarded by _prefs_migration_ok: it owns its state, the add-on version it last
@@ -2821,6 +2828,44 @@ async function openChatGPT(promptText, action, curr_tabId, prompt_name = '', do_
             await ready4.openWindow(win_options4);
         }
         break;  // openai_comp_api - END
+        case 'open_responses_api':
+        {
+            // We are using the Open Responses API
+    
+            let rand_call_id_or = '_open_responses_api_' + generateCallID();
+
+    
+            const ready_or = addReadyListener("open_responses_api_ready_"+rand_call_id_or, (message, createdTab) => {
+                let mailMessageId_or = -1;
+                if(mailMessage) mailMessageId_or = mailMessage.id;
+
+                // check if the config is present, or give a message error
+                if (prefs.open_responses_host == '') {
+                    browser.tabs.sendMessage(createdTab.id, { command: "api_error", error: browser.i18n.getMessage('open_responses_empty_host')});
+                    ready_or.cleanup();
+                    return;
+                }
+                if (prefs.open_responses_model == '') {
+                    browser.tabs.sendMessage(createdTab.id, { command: "api_error", error: browser.i18n.getMessage('open_responses_empty_model')});
+                    ready_or.cleanup();
+                    return;
+                }
+
+                browser.tabs.sendMessage(createdTab.id, { command: "api_send", prompt: promptText, action: action, tabId: curr_tabId, mailMessageId: mailMessageId_or, do_custom_text: do_custom_text, prompt_info: prompt_info});
+                taLog.log('[Open Responses API] Connection succeded!');
+                ready_or.cleanup();
+            });
+
+            let win_options_or = {
+                url: browser.runtime.getURL('api_webchat/index.html?llm='+prefs.connection_type+'&call_id='+rand_call_id_or+'&ph_def_val='+(prefs.placeholders_use_default_value?'1':'0')+'&prompt_id='+encodeURIComponent(prompt_info.id) + '&prompt_name=' + encodeURIComponent(i18nConditionalGet(prompt_info.name))),
+                type: "popup",
+            }
+
+            applyWindowPositionAndSize(win_options_or, prefs);
+
+            await ready_or.openWindow(win_options_or);
+        }
+        break;  // open_responses_api - END
 
         case 'anthropic_api':
         {
