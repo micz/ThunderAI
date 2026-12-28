@@ -1,7 +1,7 @@
  # ![ThunderAI icon](images/icon-32px.png "ThunderAI") ThunderAI Release Notes
 
 
-<h2>Version 5.3.1 - ??/??/2026</h2>
+<h2>Version 5.3.1 - 28/12/2026</h2>
 <ul>
   <li>New <i>Open Responses API</i> connection, for the services that implement the open Responses API standard, such as Perplexity, OpenRouter, Ollama and LM Studio. Choose one of the available services or enter the server address. Advanced options: instructions, temperature, Top P, max output tokens, reasoning effort and summary, storing the responses, extra body data and extra headers [<a href="https://github.com/micz/ThunderAI/issues/1059">#1059</a>].</li>
   <li><i>[OpenAI Comp API]</i> The Perplexity service preset has been removed: Perplexity no longer accepts OpenAI-compatible requests. If you use Perplexity, switch your connection type to <i>Open Responses API</i> and choose the Perplexity service; your current settings are not changed automatically [<a href="https://github.com/micz/ThunderAI/issues/1059">#1059</a>].</li>
@@ -10,7 +10,6 @@
   <li>Calendar Event and Task: the default prompts now ask the AI for a more readable description, with line breaks, paragraphs or plain-text lists where the content calls for it. If you saved a custom copy of the prompt, you get the new text only after <i>Reset to default</i> [<a href="https://github.com/micz/ThunderAI/issues/1086">#1086</a>, <a href="https://github.com/micz/ThunderAI/pull/1084">#1084</a>].</li>
   <li>Slovak (sk) translation added, thanks to <a href="https://github.com/yachtshop-sk">YACHTSHOP.SK</a>.</li>
   <li>Markdown-it and jsdiff libraries updated.</li>
-  <li>...</li>
 </ul>
 <h2>Version 5.3.0 - 28/11/2026</h2>
 <ul>
