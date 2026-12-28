@@ -650,7 +650,7 @@
         "message": "Fehler beim Abrufen der Open Responses API-Modelle. Sie können das Modell auch manuell hinzufügen."
     },
     "prefs_open_responses_AvailableServices_Info": {
-        "message": "Wählen Sie einen der Dienste aus, die die Open Responses API unterstützen, oder fügen Sie einen manuell ein."
+        "message": "Wählen Sie einen Dienst aus, der die Open Responses API unterstützt, oder tragen Sie manuell einen ein."
     },
     "prefs_open_responses_API_Key": {
         "message": "Open Responses API-Schlüssel"
