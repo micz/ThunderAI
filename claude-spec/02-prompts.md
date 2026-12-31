@@ -389,6 +389,14 @@ resolves the connection of the prompt it runs. Any other id gives `null`, and so
 that `buildSummaryPrompt()` pastes into `prompt_summarize`, never run as prompts of their own, so
 they have no connection to resolve.
 
+### Calendar event: several events in one answer
+
+The shipped `prompt_get_calendar_event_full_text` asks for one JSON object, or for a JSON array of such objects when the text describes several separate events. `extractJsonObjects()` (`js/mzta-utils.js`) reads both forms and always returns an array, so a saved prompt that only asks for a single object keeps working. An array that was cut off, or that holds anything but objects, is an error, so no event is dropped silently. A prompt saved before this feature is never rewritten: it asks for one event until the user adds the sentence or resets the prompt.
+
+`js/mzta-menus.js` then handles each event on its own, in the order of the answer: dates, reminder, categories, timezone, link to the original email, and one `openCalendarEventDialog` request to Sparks. Sparks answers as soon as the dialog is open, without waiting for it to be closed, so the dialogs of all the events are open together and the user saves or cancels each one. If a dialog cannot be opened, the remaining events are still handled; the first error is shown in a single alert after the last event.
+
+Email and clipboard share this path. Tasks are not covered: `prompt_get_task` still reads a single object with `extractJsonObject()`.
+
 ### Calendar event / task: link to the original email
 
 With `calendar_append_email_link` (events) or `task_append_email_link` (tasks) on, `js/mzta-menus.js` appends a link to the source email to the `description` of the parsed object (`calendar_event_data_obj` / `task_data_obj`), after date normalization and the timezone block, just before `JSON.stringify` and the hand-off to Sparks. It is done **by code, after the response**: the link is never sent to the AI, the prompt texts (`prompt_get_calendar_event_full_text`, `prompt_get_task_full_text`) do not mention it, and the AI JSON contract is unchanged.
@@ -426,7 +434,7 @@ The rules can live in the optional rules textarea **or** directly in the main pr
 
 The `reminderMinutes` check runs on the **template** (`curr_prompt.text`), not on the resolved `fullPrompt`: an email body that happens to contain the word must not suppress the instruction, and the settings-page warning checks the same live text. The default prompt texts (`prompt_get_calendar_event_full_text`, `prompt_get_task_full_text`) are unchanged. `prompt_get_calendar_event_from_clipboard` shares the calendar case block, so it is covered. The rules are appended **after** placeholder resolution, so `{%…%}` in them is sent verbatim — which is why the rules textarea has no placeholder highlighting/autocomplete.
 
-**Accepting (response side).** In `js/mzta-menus.js`, after `extractJsonObject()` and the date normalization (inside the same `try` for tasks), `normalizeReminderMinutes(data_obj, enabled, this.logger)`:
+**Accepting (response side).** In `js/mzta-menus.js`, after `extractJsonObjects()` (events, each one) or `extractJsonObject()` (tasks) and the date normalization (inside the same `try` for tasks), `normalizeReminderMinutes(data_obj, enabled, this.logger)`:
 - checkbox **off** → field **deleted**, whatever its value (Thunderbird defaults); nothing else is checked;
 - checkbox **on**:
   - valid = a non-negative integer, or a string of digits (converted), `<= REMINDER_MINUTES_MAX` (40320, 4 weeks); `1.5`, `"-5"`, `40321`, `true`, `"abc"` are invalid;
