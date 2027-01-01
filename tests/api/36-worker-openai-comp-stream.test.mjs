@@ -15,6 +15,7 @@
 //    with a thinking chunk, then thinking + text, then a plain string): the thinking goes to the
 //    reasoning block, the text to the answer and the history, never "[object Object]", and the
 //    usage is still read; a choice carrying a whole `message` instead of a `delta` is read too.
+//  - "Reading the stream": the space after `data:` is optional, for [DONE] too (#1083, Proton Lumo).
 // Inputs: fixtures/api/openai_comp.json (DeepSeek and OpenRouter streams, a server without usage),
 // plus deltas built from the field names spec 04 lists. Realm: no browser global.
 
@@ -193,6 +194,32 @@ k.test('whole-message', 'a choice with a whole message (no delta): its reasoning
         ['newToken', '{"spam": false}'],
         ['tokensDone', 'Hmm.'],
     ]);
+});
+
+k.test('no-space', 'no space after "data:", [DONE] included (#1083): the same messages as the stream with the space', async () => {
+    const run = async space => {
+        const text = FX.deepseek_reasoner_stream.chunks.map(c => sse(c, null, '\n', { space })).join('')
+            + sse('[DONE]', null, '\n', { space });
+        assert.ok(text.endsWith('data:' + space + '[DONE]\n\n'));
+        net.expect({ method: 'POST', url: CHAT }, () => streamResponse([text]));
+        const t = startTurn(w, 'no space');
+        await t.done;
+        return t.posted();
+    };
+    // The usage id counts the responses of the worker, so it is the one thing that differs.
+    const strip = msgs => msgs.map(m => m.type === 'usage' ? { ...m, messageId: null } : m);
+    const spaced = await run(' ');
+    const unspaced = await run('');
+    assert.deepEqual(shape(unspaced).map(([type, v]) => type === 'usage' ? [type] : [type, v]), [
+        ['newThinkingToken', 'The user greets me.'],
+        ['newThinkingToken', ' Answer briefly.'],
+        ['newToken', 'Hi'],
+        ['newToken', ' there!'],
+        ['usage'],
+        ['tokensDone', 'The user greets me. Answer briefly.'],
+    ]);
+    assert.deepEqual(strip(unspaced), strip(spaced));
+    assert.equal(consoleText(con).includes('JSON parse warning'), false, 'no line was skipped, [DONE] included');
 });
 
 k.test('no-browser', 'no browser global was needed', () => {

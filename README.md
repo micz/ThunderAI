@@ -11,7 +11,7 @@
 
 ThunderAI is a Thunderbird add-on that brings AI directly into your mailbox: analyse, write, correct, translate, summarize, tag and optimize your emails, and turn them into calendar events or tasks — without leaving Thunderbird.
 
-You can connect it to a **cloud provider** (ChatGPT, OpenAI, Google Gemini, Claude) or keep everything **local** with Ollama or an OpenAI-compatible server.
+You can connect it to a **cloud provider** (ChatGPT, OpenAI, Google Gemini, Claude) or keep everything **local** with Ollama or a server compatible with the OpenAI API or the Open Responses API.
 
 You can also define, export and import your own **[custom prompts](https://micz.it/thunderbird-addon-thunderai/custom-prompts/)**, and use additional **[data placeholders](https://micz.it/thunderbird-addon-thunderai/data-placeholders/)** in any of them.
 
@@ -84,7 +84,8 @@ ThunderAI supports the **Thunderbird Enterprise Policies**: with `policies.json`
 | **Google Gemini** | required | Model, temperature, Top P, Top K, max output tokens, *System Instructions*, extra body data and *thinking budget* — leave the budget empty to let the model decide |
 | **Claude API** | required | Model, system prompt, max tokens, temperature, Top P, Top K, stop sequences, extended thinking budget and *effort*. The request adapts to the selected model, so the options that a model rejects are disabled instead of failing. Requires the permission *"Access your data for sites in the https://anthropic.com domain"* |
 | **Ollama** | optional | Runs fully locally: model, context size, temperature, reasoning level, system prompt, keep model loaded, extra options and forced JSON output, adapting to the selected model. The API key is needed only for the hosted API at ollama.com or for a server behind an authenticating proxy. The server must accept requests from the add-on, adding `OLLAMA_ORIGINS = moz-extension://*` to its environment variables — [more info about CORS](https://micz.it/thunderbird-addon-thunderai/ollama-cors-information/) |
-| **OpenAI Compatible** | optional | Any OpenAI-compatible server, local or remote, such as LM Studio. Ready-made configurations for **DeepSeek**, **Grok**, **Mistral**, **OpenRouter** and **Perplexity**, or set the host by hand. The *"v1"* compatibility segment can be turned off, the model name typed manually when the server exposes no models list, and extra JSON parameters and custom HTTP headers sent with every request |
+| **OpenAI Compatible** | optional | Any OpenAI-compatible server, local or remote, such as LM Studio. Ready-made configurations for **DeepSeek**, **Grok**, **Mistral** and **OpenRouter**, or set the host by hand. The *"v1"* compatibility segment can be turned off, the model name typed manually when the server exposes no models list, and extra JSON parameters and custom HTTP headers sent with every request |
+| **Open Responses API** | optional | Any service or server, local or remote, that implements the open [Open Responses](https://www.openresponses.org) standard. Ready-made configurations for **Perplexity**, **OpenRouter**, **Ollama** and **LM Studio**, or set the host by hand. Model, instructions, temperature, Top P, max output tokens, *reasoning effort* and *reasoning summary*, and optional storage of the responses on the service. The *"v1"* compatibility segment can be turned off, and extra JSON parameters and custom HTTP headers sent with every request |
 
 ## Documentation
 
@@ -144,17 +145,18 @@ ThunderAI is released under the **GNU General Public License v3.0**. See [LICENS
 - Croatian - Hrvatski (hr): [Maurizio Domba Cerin](https://github.com/mdomba), Petar Jedvaj <img src="https://micz.it/weblate/thunderai/hr.svg">
 - Czech - Čeština (cs): [Jaroslav Staněk](https://hosted.weblate.org/user/jaroush/), [Fjuro](https://hosted.weblate.org/user/Fjuro/) <img src="https://micz.it/weblate/thunderai/cs.svg">
 - French - Français (fr): [Noam](https://github.com/noam-sc), Generated automatically <img src="https://micz.it/weblate/thunderai/fr.svg">
-- German - Deutsch (de): Generated automatically <img src="https://micz.it/weblate/thunderai/de.svg">
-- Greek - Elliniká (Ελληνικά) (el): [ChristosK.](https://github.com/christoskaterini) <img src="https://micz.it/weblate/thunderai/el.svg">
+- German - Deutsch (de): [Adrian-1611](https://hosted.weblate.org/user/adrian-1611/), Generated automatically <img src="https://micz.it/weblate/thunderai/de.svg">
+- Greek - Elliniká (Ελληνικά) (el): [ChristosK.](https://github.com/christoskaterini), [Christos Kanotidis](https://hosted.weblate.org/user/christoskanotidis/) <img src="https://micz.it/weblate/thunderai/el.svg">
 - Hungarian - Magyar (hu): [Roland S](https://hosted.weblate.org/user/simaphonesave/), [Benedek Vigh (冯白诺)](https://github.com/fengbainuo) <img src="https://micz.it/weblate/thunderai/hu.svg">
 - Indonesian - Bahasa Indonesia (id): [Arif Budiman](https://github.com/arifpedia) <img src="https://micz.it/weblate/thunderai/id.svg">
 - Italian - Italiano (it): [Mic](https://github.com/micz) <img src="https://micz.it/weblate/thunderai/it.svg">
 - Japanese - Nihongo (日本語) (ja): [Taichi Ito](https://github.com/watya1), Generated automatically <img src="https://micz.it/weblate/thunderai/ja.svg">
 - Polish - Polski (pl): [Michał Stankiewicz](https://github.com/stankiewiczmichal), [makkacprzak](https://github.com/makkacprzak), [LukaszJal](https://github.com/LukaszJal), [neexpl](https://github.com/neexpl), Generated automatically <img src="https://micz.it/weblate/thunderai/pl.svg">
-- Portuguese - Português (pt): [Silvério Santos](https://github.com/SantosSi), [Afonso Nóbrega](https://github.com/nobrega8), [Antonio Lucena de Faria](https://github.com/mystratex) <img src="https://micz.it/weblate/thunderai/pt.svg">
+- Portuguese - Português (pt): [Silvério Santos](https://github.com/SantosSi), [Afonso Nóbrega](https://github.com/nobrega8), [Carlos Alberto Eusébio Correia](https://hosted.weblate.org/user/carlos.alberto.correia/), [Antonio Lucena de Faria](https://github.com/mystratex) <img src="https://micz.it/weblate/thunderai/pt.svg">
 - Russian - Russkiy (русский) (ru): [Maksim_220 Кабанов](https://hosted.weblate.org/user/law820314/), [G S (TAra)](https://hosted.weblate.org/user/gebekovasmobile/), [Konstantin Spirin](https://hosted.weblate.org/user/PouncePanda/) <img src="https://micz.it/weblate/thunderai/ru.svg">
+- Slovak - Slovenčina (sk): [YACHTSHOP.SK](https://github.com/yachtshop-sk), MIRT M <img src="https://micz.it/weblate/thunderai/sk.svg">
 - Spanish - Español (es): [Gerardo Sobarzo](https://github.com/gerald-CL), [Andrés Rendón Hernández](https://github.com/arendon1), [Erick Limon](https://github.com/ErickLimonG) <img src="https://micz.it/weblate/thunderai/es.svg">
-- Swedish - Svenska (sv): [Andreas Pettersson](https://github.com/andy-moz), [Luna Jernberg](https://github.com/bittin) <img src="https://micz.it/weblate/thunderai/sv.svg">
+- Swedish - Svenska (sv): [Andreas Pettersson](https://github.com/andy-moz), [Daniel Nylander](https://hosted.weblate.org/user/yeagersthlm2/), [Luna Jernberg](https://github.com/bittin) <img src="https://micz.it/weblate/thunderai/sv.svg">
 - Turkish - Türkçe (tr): [Cahit Cengizhan](https://github.com/cahitcengizhan), [Müslüm Barış Korkmazer](https://github.com/babico) <img src="https://micz.it/weblate/thunderai/tr.svg">
 <!-- translations:end -->
 <br>
