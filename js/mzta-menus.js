@@ -312,6 +312,7 @@ export class mzta_Menus {
                    }
                    msg_text.selection = clipboardText;
                    msg_text.text = clipboardText;
+                   msg_text.from_clipboard = true;
                 } catch (e) {
                    console.error("Clipboard read error:", e);
                    sendTabMessageSafe(tabs[0].id, { command: "sendAlert", curr_tab_type: tabs[0].type, message: browser.i18n.getMessage('clipboard_read_error') });
@@ -446,6 +447,20 @@ export class mzta_Menus {
                     }
                 }
                 this.logger.log("mail_plain_text_part: " + JSON.stringify(msg_text.plain_part));
+            }
+
+            // {%mail_links%} with a selection: the links it touches, which its HTML cannot give (a
+            // selection made inside a link's text is cloned without its <a>). Asked only when the
+            // token is present, never for the clipboard text. null without a selection: the
+            // resolver then reads the body, as it does if the request fails.
+            if (!msg_text.from_clipboard && placeholdersUtils.hasPlaceholder(text_prompt.text, 'mail_links')) {
+                try {
+                    const selected = await browser.tabs.sendMessage(tabs[0].id, { command: "getSelectedLinks" });
+                    msg_text.selection_links = selected?.links;
+                    msg_text.base_href = selected?.base_href;
+                } catch (e) {
+                    this.logger.log("mail_links: unable to read the links of the selection: " + e);
+                }
             }
 
             // Calendar categories: Sparks is asked once per extraction, before the prompt is

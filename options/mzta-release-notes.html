@@ -10,6 +10,7 @@
     <div id="miczRelNotes"><h1>ThunderAI Release Notes</h1>
       <h2>Version 5.4.0 - ??/??/2026</h2>
       <ul>
+        <li>New <i>{%mail_links%}</i> placeholder: the links of the message, or of the selected text, as a JSON list of the displayed text and the real address, hidden links included and marked. It gives a prompt that uses the plain text body the link targets, for instance to detect phishing. <i>{%mail_links:N%}</i> lists up to N links instead of 30, and a last entry tells how many were left out. No default prompt uses it: the full addresses are sent to the AI provider, and they can hold personal tokens or meeting passwords [<a href="https://github.com/micz/ThunderAI/issues/1072">#1072</a>].</li>
         <li>...</li>
       </ul>
       <h2>Version 5.3.1 - 28/12/2026</h2>

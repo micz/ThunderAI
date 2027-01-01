@@ -21,7 +21,9 @@ import {
     sanitizeMailHeaders,
     joinAddressList,
     truncateText,
-    getSparksCapabilities
+    getSparksCapabilities,
+    getMailLinks,
+    mailLinksFromDescriptions
  } from './mzta-utils.js';
 
 /*  ================= PLACEHOLDERS PROPERTIES ========================================
@@ -354,6 +356,19 @@ const defaultPlaceholders = [
         type: 0,
         is_default: "1",
         is_dynamic: "0",
+        enabled: 1,
+    },
+    {
+        // The targets of the message's links, as JSON. {%mail_links:50%} lists up to 50 of them
+        // instead of 30. They can carry personal tokens or meeting passwords, so no shipped
+        // prompt uses this placeholder.
+        id: 'mail_links',
+        name: "__MSG_placeholder_mail_links__",
+        default_value: "[]",
+        type: 0,
+        is_default: "1",
+        is_dynamic: "1",
+        param_optional: "1",
         enabled: 1,
     },
     {
@@ -843,6 +858,25 @@ export const placeholdersUtils = {
                 case 'mail_html_body_or_selected':
                     finalSubs['mail_html_body_or_selected'] = placeholdersUtils.failSafePlaceholders(selection_html || msg_text?.html);
                     break;
+                case 'mail_links': {
+                    // From the full HTML, before any length limit of the other placeholders.
+                    // selection_links: what the selection touches, read by js/mzta-menus.js (an
+                    // array, [] included, when there is a selection; null when there is none or
+                    // a blank one, whose selection_html can still hold a <br>). Clipboard text
+                    // has no links, and the HTML in hand is the mail on screen, not its source.
+                    const max_links = parseInt(currPH.custom_value, 10);
+                    const has_limit = max_links > 0;
+                    const limit = has_limit ? max_links : undefined;
+                    const source_html = msg_text?.selection_links === null ? msg_text.html : (selection_html || msg_text?.html);
+                    let links = [];
+                    if (!msg_text?.from_clipboard) {
+                        links = Array.isArray(msg_text?.selection_links)
+                            ? mailLinksFromDescriptions(msg_text.selection_links, limit)
+                            : getMailLinks(source_html, limit, msg_text?.base_href);
+                    }
+                    finalSubs['mail_links' + (has_limit ? ':' + currPH.custom_value : '')] = JSON.stringify(links);
+                    break;
+                }
                 case 'author':
                     finalSubs['author'] = placeholdersUtils.failSafePlaceholders(sanitizeMailHeaders(curr_message.author));
                     break;

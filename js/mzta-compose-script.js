@@ -729,6 +729,27 @@ switch (message.command) {
     return Promise.resolve(div.innerHTML);
   }
 
+  case "getSelectedLinks": {
+    // For {%mail_links%}. links: the ones the selection touches, as mztaDescribeLink() gives
+    // them; null without a selection, a collapsed caret included. getSelectedHtml cannot say: a
+    // selection made inside a link's text clones that text without its <a>. base_href: the
+    // address the relative links of the body are resolved on, which getFullHtml loses (<base>).
+    const base_href = document.baseURI;
+    const selection = window.getSelection();
+    if (!selection || selection.rangeCount === 0 || selection.isCollapsed) {
+      return Promise.resolve({ links: null, base_href });
+    }
+    const range = selection.getRangeAt(0);
+    const injected = MZTA_INJECTED_SELECTORS.join(', ');
+    const links = mztaFindLinks(document.body)
+      .filter(link => range.intersectsNode(link) && !link.closest(injected))
+      .map(mztaDescribeLink);
+    // A blank selection (a space, the empty paragraph of a reply) is none for the _or_selected
+    // placeholders, which read the body: so does this one. Unless it holds a link, as an image does.
+    const blank = links.length === 0 && selection.toString().trim() === '';
+    return Promise.resolve({ links: blank ? null : links, base_href });
+  }
+
   case "replaceSelectedText": {
     const selectedText = window.getSelection().toString();
     let force_insert = false;

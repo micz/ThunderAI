@@ -1391,6 +1391,10 @@
     "message": "Mail body or selected HTML",
     "description": "Display name of the {%mail_html_body_or_selected%} data placeholder (selected HTML if any, otherwise the HTML body), shown in placeholder suggestions while editing prompts."
   },
+  "placeholder_mail_links": {
+    "message": "Links of the mail or of the selected text, as a JSON list of displayed text and real address. The full addresses, which can hold personal tokens or meeting passwords, are sent to the AI provider",
+    "description": "Display name, explanation and privacy note of the {%mail_links%} data placeholder, shown in placeholder suggestions while editing prompts."
+  },
   "placeholder_mail_plain_text_part": {
     "message": "Original plain text part of the mail, without any conversion from the HTML part (best for business and automated mail; may be empty or a stub on newsletters)",
     "description": "Display name and explanation of the {%mail_plain_text_part%} data placeholder, shown in placeholder suggestions while editing prompts; 'plain text part' refers to the email's MIME part."
