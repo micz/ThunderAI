@@ -13,6 +13,7 @@
 //  - "Workers and UI": onRetry posts {type:'newRetryAttempt', payload: {attempt, maxRetries,
 //    delayMs, status, reason}};
 //  - "Logging" / "Wiring in the workers": with debug on, never the API key in the console.
+//  - "Reading the stream": the space after `data:` is optional (#1083).
 // Stream input: the documented Messages API events (fixtures/api/anthropic.json), cut so that an
 // event is split across two chunks and one chunk holds several events. Realm: worker-realm.mjs -
 // no browser global.
@@ -137,6 +138,29 @@ k.test('utf8-split', 'a multi-byte character split across two chunks arrives who
     const t = startTurn(w, 'utf8');
     await t.done;
     assert.deepEqual(t.posted().filter(m => m.type === 'newToken').map(m => m.payload.token), [text]);
+});
+
+k.test('no-space', 'no space after "data:" (#1083): the same messages as the stream with the space', async () => {
+    const run = async space => {
+        const text = FX.stream_thinking.events.map(e => sse(e.data, e.event, '\n', { space })).join('');
+        assert.equal(text.includes('data: {'), space === ' ');
+        net.expect({ method: 'POST', url: MSG_URL }, () => streamResponse([text]));
+        const t = startTurn(w, 'no space');
+        await t.done;
+        return t.posted();
+    };
+    // The usage id counts the responses of the worker, so it is the one thing that differs.
+    const strip = msgs => msgs.map(m => m.type === 'usage' ? { ...m, messageId: null } : m);
+    const spaced = await run(' ');
+    const unspaced = await run('');
+    assert.deepEqual(shape(unspaced).map(([type, v]) => type === 'usage' ? [type] : [type, v]), [
+        ['newThinkingToken', 'I need to find the GCD of 1071 and 462.\n\n'],
+        ['newThinkingToken', '1071 = 2 × 462 + 147'],
+        ['newToken', 'The GCD is **21**.'],
+        ['usage'],
+        ['tokensDone', 'I need to find the GCD of 1071 and 462.\n\n1071 = 2 × 462 + 147'],
+    ]);
+    assert.deepEqual(strip(unspaced), strip(spaced));
 });
 
 k.test('no-browser', 'the worker ran three turns with no browser global', () => {

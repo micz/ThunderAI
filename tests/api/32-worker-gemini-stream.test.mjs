@@ -7,6 +7,7 @@
 //    replaces the previous; it can ride on a chunk with no candidates, so it is read before the
 //    candidates guard; output = candidates + thoughts;
 //  - "Emitting to the chat window": usage immediately before tokensDone, one id per response;
+//  - "Reading the stream": the space after `data:` is optional (#1083);
 //  - "Workers and UI": a retried status is forwarded as newRetryAttempt;
 //  - "Logging": the key is in the request URL, and neither the key nor the URL is logged.
 // Turn 1 replays the CAPTURE captured/gemini-503-retry-then-stream.txt: the 503 with its body,
@@ -134,6 +135,30 @@ k.test('utf8-split', 'a multi-byte character split across two chunks arrives who
     const t = startTurn(w, 'utf8');
     await t.done;
     assert.deepEqual(t.posted().filter(m => m.type === 'newToken').map(m => m.payload.token), [text]);
+});
+
+k.test('no-space', 'no space after "data:" (#1083): the same messages as the stream with the space', async () => {
+    const run = async space => {
+        const text = [...FX.stream_thoughts.chunks, FX.usage_only_chunk.chunk].map(c => sse(c, null, '\r\n', { space })).join('');
+        assert.equal(text.includes('data: {'), space === ' ');
+        net.expect(isStream, () => streamResponse([text]));
+        const t = startTurn(w, 'no space');
+        await t.done;
+        return t.posted();
+    };
+    // The usage id counts the responses of the worker, so it is the one thing that differs.
+    const strip = msgs => msgs.map(m => m.type === 'usage' ? { ...m, messageId: null } : m);
+    const spaced = await run(' ');
+    const unspaced = await run('');
+    assert.deepEqual(shape(unspaced).map(([type, v]) => type === 'usage' ? [type] : [type, v]), [
+        ['newThinkingToken', '**Planning the answer**\nThe user asks for a greeting.'],
+        ['newThinkingToken', ' Keeping it short.'],
+        ['newToken', 'Hello'],
+        ['newToken', ' there!'],
+        ['usage'],
+        ['tokensDone', '**Planning the answer**\nThe user asks for a greeting. Keeping it short.'],
+    ]);
+    assert.deepEqual(strip(unspaced), strip(spaced));
 });
 
 k.test('no-browser', 'no browser global was needed', () => {

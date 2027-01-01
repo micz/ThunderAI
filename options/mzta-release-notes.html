@@ -8,19 +8,20 @@
   <body>
     <div id="miczBackPrefs"><a href="mzta-options.html">__MSG_backToOptionsText__</a></div>
     <div id="miczRelNotes"><h1>ThunderAI Release Notes</h1>
-      <h2>Version 5.4.0 - ??/??/2027</h2>
+      <h2>Version 5.4.0 - ??/??/2026</h2>
       <ul>
         <li>The Calendar Event settings can choose a default calendar for new events, with matching Sparks support. When Sparks gives no calendar list, for instance an older Sparks, an alert says the default calendar could not be checked. It requires ThunderAI Sparks 3.3.0 or later.</li>
         <li>...</li>
       </ul>
-      <h2>Version 5.3.1 - ??/??/2026</h2>
+      <h2>Version 5.3.1 - 28/12/2026</h2>
       <ul>
         <li>New <i>Open Responses API</i> connection, for the services that implement the open Responses API standard, such as Perplexity, OpenRouter, Ollama and LM Studio. Choose one of the available services or enter the server address. Advanced options: instructions, temperature, Top P, max output tokens, reasoning effort and summary, storing the responses, extra body data and extra headers [<a href="https://github.com/micz/ThunderAI/issues/1059">#1059</a>].</li>
         <li><i>[OpenAI Comp API]</i> The Perplexity service preset has been removed: Perplexity no longer accepts OpenAI-compatible requests. If you use Perplexity, switch your connection type to <i>Open Responses API</i> and choose the Perplexity service; your current settings are not changed automatically [<a href="https://github.com/micz/ThunderAI/issues/1059">#1059</a>].</li>
         <li><i>[Ollama API, OpenAI Comp API]</i> <b>Breaking change:</b> data sent to another computer now always travels over an encrypted connection. A plain <i>http://</i> address of another computer (a LAN address, <i>*.local</i>, <i>0.0.0.0</i>…) is changed to <i>https://</i>, both in the saved settings and when you type it. You can no longer allow unencrypted servers, and the policy cannot either. Plain <i>http://</i> keeps working for a server on this computer (<i>localhost</i>, <i>127.0.0.1</i>, <i>[::1]</i>). If your server does not support HTTPS, put it behind a reverse proxy with TLS (such as Caddy or nginx), or reach it through <i>localhost</i> [<a href="https://github.com/micz/ThunderAI/issues/1062">#1062</a>].</li>
+        <li><i>[OpenAI Comp API, Google Gemini API, Claude API]</i> Fix: the replies were empty with the services that send no space after <i>data:</i> in the response stream, such as Proton Lumo [<a href="https://github.com/micz/ThunderAI/issues/1083">#1083</a>].</li>
+        <li>Calendar Event and Task: the default prompts now ask the AI for a more readable description, with line breaks, paragraphs or plain-text lists where the content calls for it. If you saved a custom copy of the prompt, you get the new text only after <i>Reset to default</i> [<a href="https://github.com/micz/ThunderAI/issues/1086">#1086</a>, <a href="https://github.com/micz/ThunderAI/pull/1084">#1084</a>].</li>
         <li>Slovak (sk) translation added, thanks to <a href="https://github.com/yachtshop-sk">YACHTSHOP.SK</a>.</li>
-        <li>Markdown library updated.</li>
-        <li>...</li>
+        <li>Markdown-it and jsdiff libraries updated.</li>
       </ul>
       <h2>Version 5.3.0 - 28/11/2026</h2>
       <ul>

@@ -1101,7 +1101,11 @@ is kept whole (without it the two halves each become U+FFFD, at positions that d
 provider's chunking). Lines are split on `
 ` and the incomplete tail stays in a buffer for the next
 chunk, so an event split across two chunks and a chunk holding several events are both read as
-sent.
+sent. In all the SSE workers (every one but Ollama's, which reads NDJSON) the space after `data:` is
+**optional**, as the SSE format allows: some services, such as Proton Lumo, send `data:{...}` and
+`data:[DONE]` ([#1083](https://github.com/micz/ThunderAI/issues/1083)). The OpenAI-compatible worker
+also accepts a line with no `data:` prefix at all (a whole JSON completion), so it must not filter
+the lines on that prefix.
 
 ### Worker Lifecycle & Timeout (`mzta_specialCommand`)
 

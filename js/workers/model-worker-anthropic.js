@@ -268,9 +268,9 @@ self.onmessage = async function(event) {
                     // string, so stringifying would only re-quote it.
                     if (taLog.do_debug) taLog.log("line: " + cleanLine);
 
-                    // Remove "data: " and parse the JSON
-                    if (cleanLine.startsWith('data: ')) {
-                        const jsonPart = cleanLine.replace(/^data: /, '');
+                    // Remove "data:" (the space after it is optional) and parse the JSON
+                    if (cleanLine.startsWith('data:')) {
+                        const jsonPart = cleanLine.replace(/^data: ?/, '');
                         let parsedData = null;
 
                         try {
